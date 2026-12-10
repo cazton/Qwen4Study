@@ -1,0 +1,364 @@
+{
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nCard Game\n\nIn the most popular card game in Berland, a deck of $ n \\times m $ cards is used. Each card has two parameters: suit and rank. Suits in the game are numbered from $ 1 $ to $ n $ , and ranks are numbered from $ 1 $ to $ m $ . There is exactly one card in the deck for each combination of suit and rank.\n\nA card with suit $ a $ and rank $ b $ can beat a card with suit $ c $ and rank $ d $ in one of two cases:\n\n- $ a = 1 $ , $ c \\ne 1 $ (a card of suit $ 1 $ can beat a card of any other suit);\n- $ a = c $ , $ b > d $ (a card can beat any other card of the same suit but of a lower rank).\n\nTwo players play the game. Before the game starts, they receive exactly half of the deck each. The first player wins if for every card of the second player, he can choose his card that can beat it, and there is no card that is chosen twice (i. e. there exists a matching of the first player's cards with the second player's cards such that in each pair the first player's card beats the second player's card). Otherwise, the second player wins.\n\nYour task is to calculate the number of ways to distribute the cards so that the first player wins. Two ways are considered different if there exists a card such that in one way it belongs to the first player and in the other way it belongs to the second player. The number of ways can be very large, so print it modulo $ 998244353 $ .\n\nInput\nThe only line contains two integers $ n $ and $ m $ ( $ 1 \\le n, m \\le 500 $ ).\n\nAdditional constraint on the input: $ m $ is even.\n\nOutput\nPrint a single integer — the number of ways to distribute the cards so that the first player wins, taken modulo $ 998244353 $ .\n\nExample 1\nInput\n1 4\nOutput\n2\n\nExample 2\nInput\n2 2\nOutput\n2\n\nExample 3\nInput\n3 6\nOutput\n1690\n\nExample 4\nInput\n5 4\nOutput\n568\n\nExample 5\nInput\n500 500\nOutput\n84693741"
+      }
+    ]
+  },
+  "provenance": {
+    "source_url": "https://www.luogu.com.cn/problem/CF2025E",
+    "original_problem_url": "https://codeforces.com/problemset/problem/2025/E",
+    "statement": {
+      "name": "Card Game",
+      "background": "",
+      "description": "In the most popular card game in Berland, a deck of $ n \\times m $ cards is used. Each card has two parameters: suit and rank. Suits in the game are numbered from $ 1 $ to $ n $ , and ranks are numbered from $ 1 $ to $ m $ . There is exactly one card in the deck for each combination of suit and rank.\n\nA card with suit $ a $ and rank $ b $ can beat a card with suit $ c $ and rank $ d $ in one of two cases:\n\n- $ a = 1 $ , $ c \\ne 1 $ (a card of suit $ 1 $ can beat a card of any other suit);\n- $ a = c $ , $ b > d $ (a card can beat any other card of the same suit but of a lower rank).\n\nTwo players play the game. Before the game starts, they receive exactly half of the deck each. The first player wins if for every card of the second player, he can choose his card that can beat it, and there is no card that is chosen twice (i. e. there exists a matching of the first player's cards with the second player's cards such that in each pair the first player's card beats the second player's card). Otherwise, the second player wins.\n\nYour task is to calculate the number of ways to distribute the cards so that the first player wins. Two ways are considered different if there exists a card such that in one way it belongs to the first player and in the other way it belongs to the second player. The number of ways can be very large, so print it modulo $ 998244353 $ .",
+      "formatI": "The only line contains two integers $ n $ and $ m $ ( $ 1 \\le n, m \\le 500 $ ).\n\nAdditional constraint on the input: $ m $ is even.",
+      "formatO": "Print a single integer — the number of ways to distribute the cards so that the first player wins, taken modulo $ 998244353 $ .",
+      "hint": "",
+      "locale": "en"
+    },
+    "samples": [
+      [
+        "1 4",
+        "2"
+      ],
+      [
+        "2 2",
+        "2"
+      ],
+      [
+        "3 6",
+        "1690"
+      ],
+      [
+        "5 4",
+        "568"
+      ],
+      [
+        "500 500",
+        "84693741"
+      ]
+    ],
+    "limits": {
+      "time": [
+        2000
+      ],
+      "memory": [
+        512000
+      ]
+    },
+    "matched_samples": 5,
+    "source_html_sha256": "40775149d8f63e54ce6805d4f21ac62101fa44cf7ce32b76236ccbc9f00c9fc5"
+  },
+  "case_hashes": [
+    {
+      "number": 1,
+      "input_sha256": "f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 2,
+      "input_sha256": "6767d5f988fc2165a5d987988f42011e21322be30147e250bad9bf0aac53f25b",
+      "expected_sha256": "747e28377e58b2347bebf2bfccc3dba0a5c42231d2626b8946ccb1f785cf905a"
+    },
+    {
+      "number": 3,
+      "input_sha256": "aca8cbbe96ba89bf0fd068d4b4069213909923c48085dca9e63b124bc1544bcb",
+      "expected_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "number": 4,
+      "input_sha256": "0210d51797921a617229eea6331ca1ee037b676ebc25e1a146e54c5c6dbf4881",
+      "expected_sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
+    },
+    {
+      "number": 5,
+      "input_sha256": "f65ceaae246de02135c1326ff5188bdd166c9749c021c91e49c0b9a79f9c7262",
+      "expected_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "number": 6,
+      "input_sha256": "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5",
+      "expected_sha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25"
+    },
+    {
+      "number": 7,
+      "input_sha256": "ece3d232c1ca9ef8a80b6fdb1585b8f5cf653b9dd023b0521c8da64db859ffac",
+      "expected_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    },
+    {
+      "number": 8,
+      "input_sha256": "ce434a743148081fcb8cbbaf67ac1f09cbe2dcf9515fadb668d7a6e555825600",
+      "expected_sha256": "1326faec3eb42dc72ddffe46daf3940b932f48b9799f6cbf28e80504e7b34958"
+    },
+    {
+      "number": 9,
+      "input_sha256": "77c185504ee5b5306f538b5a41fa91b6fd2e085789ec5ebe3ff09faec3af7671",
+      "expected_sha256": "64873e08a3235c773b82d1765ab9e18b396a5bf59fc0859d51e8bae5d80625ea"
+    },
+    {
+      "number": 10,
+      "input_sha256": "cbbc6c7ac2f08dfcd704b57e1e4c21bb9e942dfd217528c5558af4eabcbc7625",
+      "expected_sha256": "0fd464a6f675e52a067acfe36b9f3884e76bc3c67ffcc0e5cb5be5cd763469ce"
+    },
+    {
+      "number": 11,
+      "input_sha256": "f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 12,
+      "input_sha256": "d774aa7655071c0c8e65f52bf6a4dbdf7629769ec767fb916ae9f8508211ad8d",
+      "expected_sha256": "086f1e5d424854b91b1342df2a3c292364a5e59809a8491bc1d08bcb12948831"
+    },
+    {
+      "number": 13,
+      "input_sha256": "aca8cbbe96ba89bf0fd068d4b4069213909923c48085dca9e63b124bc1544bcb",
+      "expected_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "number": 14,
+      "input_sha256": "f65ceaae246de02135c1326ff5188bdd166c9749c021c91e49c0b9a79f9c7262",
+      "expected_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "number": 15,
+      "input_sha256": "0b6693b0fa788f42f92edb0721ac4da7e1b22ea0c796913a2c5e83b6271cfaf5",
+      "expected_sha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25"
+    },
+    {
+      "number": 16,
+      "input_sha256": "ece3d232c1ca9ef8a80b6fdb1585b8f5cf653b9dd023b0521c8da64db859ffac",
+      "expected_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    },
+    {
+      "number": 17,
+      "input_sha256": "1f2bbb6596fac0e3a9683e8412c862103a7c31244cae330a31ca602bc922e69a",
+      "expected_sha256": "c84be7e33baaf0180bfab69b1afb542446302ea80ee5a38c7d53caeefacd6116"
+    },
+    {
+      "number": 18,
+      "input_sha256": "1ff1273ff0843500f56e865a8db4eef6b86f93e801c74545141fe0de19fff83e",
+      "expected_sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    {
+      "number": 19,
+      "input_sha256": "c74ca9fbdc8f2a3d035d2dabe6e476e33e61bb7741f94b8c4d947186c36d866f",
+      "expected_sha256": "7ef97be1c7cb2d665b8b9f75ee41270f4f8a38a7fc03a50dac4e0b8c75b03dc5"
+    },
+    {
+      "number": 20,
+      "input_sha256": "501ddf83f5c6affb4bdc50a6a3f4feab9f41898825e236599893739a52e1196c",
+      "expected_sha256": "a31f57290e84407f08aa10d715f9fe29a39e036235daef523e19634ac05e42af"
+    },
+    {
+      "number": 21,
+      "input_sha256": "1f13afc525321dd5484c6f1c26fe6b6b21635ece57a05a39c5dcafc464730123",
+      "expected_sha256": "d84fbbedafe4c7c64b8dd719568537ab0a0660901486b42e3c68be028e3a9320"
+    },
+    {
+      "number": 22,
+      "input_sha256": "ed2a04b0116860b10f73365b5f73d46f81f3a75d5ad5366598a647c567d4ee24",
+      "expected_sha256": "2142e71c05ed1e634af4c177357d9e79b584eda2df5adf8d7643175e4830b85f"
+    },
+    {
+      "number": 23,
+      "input_sha256": "c0dee6af4756f33c59b52722ec08d0bd42d46629ff4618b85f0ac7dd626e4f54",
+      "expected_sha256": "64c46542fb6ed8065f67a72bf4781fc43c50edecc5b12879687a36ebc8570d53"
+    },
+    {
+      "number": 24,
+      "input_sha256": "e8418e153faf4f68a83732d01e985e4660307e6548c74c1e9b5872039f42f9bf",
+      "expected_sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "number": 25,
+      "input_sha256": "e8418e153faf4f68a83732d01e985e4660307e6548c74c1e9b5872039f42f9bf",
+      "expected_sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "number": 26,
+      "input_sha256": "e8418e153faf4f68a83732d01e985e4660307e6548c74c1e9b5872039f42f9bf",
+      "expected_sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "number": 27,
+      "input_sha256": "eae528b76c3f4b1ceeadecf7a68ff81e965bdab1d81c01e360dc6a9f5550f64b",
+      "expected_sha256": "4c985ef9bfc35f73754d14f50dac742b0404818dec0c41ce44572b6a4343328c"
+    },
+    {
+      "number": 28,
+      "input_sha256": "5bbcd64370cb3b6db25f06072a4fc99282233b5986a63740871cfe317f934bdb",
+      "expected_sha256": "919e5784a969e3ab9c3a550b69787d0dd18c26f6b72b06d2955a38c65b0c0411"
+    },
+    {
+      "number": 29,
+      "input_sha256": "a2b4291f7645d00a896c9d42e6e1ef0e9a5e9aa35da29c08a6a5387042fbcabd",
+      "expected_sha256": "f46d55788ebc5bada8b93df4f8657b257b60e8204a090b66b0fd1547b473348b"
+    },
+    {
+      "number": 30,
+      "input_sha256": "f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 31,
+      "input_sha256": "d2b2d3838eaa735dfd0cffd865b7dac2382a175a9aed7e1708422f049220957e",
+      "expected_sha256": "0900e56f645f3febf916dee6a846461cee62ccd5a817fcfbca19196d8a2e3f67"
+    },
+    {
+      "number": 32,
+      "input_sha256": "eae528b76c3f4b1ceeadecf7a68ff81e965bdab1d81c01e360dc6a9f5550f64b",
+      "expected_sha256": "4c985ef9bfc35f73754d14f50dac742b0404818dec0c41ce44572b6a4343328c"
+    },
+    {
+      "number": 33,
+      "input_sha256": "be7258afbd950213799f3d36e2d6c56684a523e79cf409656f4ab69c67231f79",
+      "expected_sha256": "9a568ec6c4a76882ac0a530b83f55a32b4eeb0dcf66b6483b2d20c17c972dc7d"
+    },
+    {
+      "number": 34,
+      "input_sha256": "e8418e153faf4f68a83732d01e985e4660307e6548c74c1e9b5872039f42f9bf",
+      "expected_sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "number": 35,
+      "input_sha256": "a2b4291f7645d00a896c9d42e6e1ef0e9a5e9aa35da29c08a6a5387042fbcabd",
+      "expected_sha256": "f46d55788ebc5bada8b93df4f8657b257b60e8204a090b66b0fd1547b473348b"
+    },
+    {
+      "number": 36,
+      "input_sha256": "e8418e153faf4f68a83732d01e985e4660307e6548c74c1e9b5872039f42f9bf",
+      "expected_sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "number": 37,
+      "input_sha256": "f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 38,
+      "input_sha256": "5bbcd64370cb3b6db25f06072a4fc99282233b5986a63740871cfe317f934bdb",
+      "expected_sha256": "919e5784a969e3ab9c3a550b69787d0dd18c26f6b72b06d2955a38c65b0c0411"
+    },
+    {
+      "number": 39,
+      "input_sha256": "f12fb261f4c2e0bbad096ca556d45fd23231a353a28551b3445cb1cd37cd3ad4",
+      "expected_sha256": "4ec48e2794d2e37223e0a3c11bd2937020e6274071fc5035f659de78608b61b8"
+    },
+    {
+      "number": 40,
+      "input_sha256": "ed2a04b0116860b10f73365b5f73d46f81f3a75d5ad5366598a647c567d4ee24",
+      "expected_sha256": "2142e71c05ed1e634af4c177357d9e79b584eda2df5adf8d7643175e4830b85f"
+    },
+    {
+      "number": 41,
+      "input_sha256": "f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 42,
+      "input_sha256": "d8dc6c6585211eaebc8ca530110ebbb374b8153d56dd236814acd0cf6fadd9b3",
+      "expected_sha256": "fdafcd5ae79c308bcf548342aba707a7e48ea71dd9d87c94b2f3d532e25bbf83"
+    },
+    {
+      "number": 43,
+      "input_sha256": "5bbcd64370cb3b6db25f06072a4fc99282233b5986a63740871cfe317f934bdb",
+      "expected_sha256": "919e5784a969e3ab9c3a550b69787d0dd18c26f6b72b06d2955a38c65b0c0411"
+    },
+    {
+      "number": 44,
+      "input_sha256": "f65ceaae246de02135c1326ff5188bdd166c9749c021c91e49c0b9a79f9c7262",
+      "expected_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "number": 45,
+      "input_sha256": "ed2a04b0116860b10f73365b5f73d46f81f3a75d5ad5366598a647c567d4ee24",
+      "expected_sha256": "2142e71c05ed1e634af4c177357d9e79b584eda2df5adf8d7643175e4830b85f"
+    },
+    {
+      "number": 46,
+      "input_sha256": "e8418e153faf4f68a83732d01e985e4660307e6548c74c1e9b5872039f42f9bf",
+      "expected_sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "number": 47,
+      "input_sha256": "eae528b76c3f4b1ceeadecf7a68ff81e965bdab1d81c01e360dc6a9f5550f64b",
+      "expected_sha256": "4c985ef9bfc35f73754d14f50dac742b0404818dec0c41ce44572b6a4343328c"
+    },
+    {
+      "number": 48,
+      "input_sha256": "ce31356820e98dd6ab0dd0096b468c46526a82556287e2b397969dc81e6b732d",
+      "expected_sha256": "53eb849205125fc2f447c12b5782bc2f241efd0c30273d7193cc4e22e572b959"
+    },
+    {
+      "number": 49,
+      "input_sha256": "166778bc6a26dfa8af4e4ffad77a2a86a4bbcf7766c719884b9b8bf108bc8edb",
+      "expected_sha256": "acde59d2da43491a3b165decc8fa1da91550235df89c3f1ec1363ea5135ed4c2"
+    },
+    {
+      "number": 50,
+      "input_sha256": "b4ab75c19b1e7cfef9fb7ef4d4c29cedd66203d50ecbca8ffeff99b97f305511",
+      "expected_sha256": "add9755267a58a47992d31ee69a78eba0395fc3863c52d1476f143b152f0dc3f"
+    },
+    {
+      "number": 51,
+      "input_sha256": "f4de5be50487ebdfe7ab4d35d82a0c8cfdf9e4c745102909492f7805672a3dd7",
+      "expected_sha256": "7a0c02b0c9d5b023a170efa5cb0e0f27cd619b74738c3da4dbb131bb53a05c8e"
+    },
+    {
+      "number": 52,
+      "input_sha256": "f251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 53,
+      "input_sha256": "eae528b76c3f4b1ceeadecf7a68ff81e965bdab1d81c01e360dc6a9f5550f64b",
+      "expected_sha256": "4c985ef9bfc35f73754d14f50dac742b0404818dec0c41ce44572b6a4343328c"
+    },
+    {
+      "number": 54,
+      "input_sha256": "5bbcd64370cb3b6db25f06072a4fc99282233b5986a63740871cfe317f934bdb",
+      "expected_sha256": "919e5784a969e3ab9c3a550b69787d0dd18c26f6b72b06d2955a38c65b0c0411"
+    },
+    {
+      "number": 55,
+      "input_sha256": "bd2694d2518b957ba772e47c714284b99a4c95f46f86b6e138986fb12861815c",
+      "expected_sha256": "d10d218026685526c46973f3ca88b996aff8b6bc39d9e7dfc1af1b6d03057ba5"
+    },
+    {
+      "number": 56,
+      "input_sha256": "3a6cf2bae369c8dd2339bffbc0c26f2a4059804bbc10af678830ab74f5c1c6c0",
+      "expected_sha256": "fb49120367198eb4172c5ab0a9dd53a033b4edba13ce2be4d7ac74a7e146fecc"
+    },
+    {
+      "number": 57,
+      "input_sha256": "29c927c1e81912e015dc073b0603597373addb571506cc320ae00e3ae74f8a11",
+      "expected_sha256": "72ccd50ca88d761e4ac9055980ec95084e856379454ec7fac4bff821ac1ab984"
+    },
+    {
+      "number": 58,
+      "input_sha256": "c3ea07290959316fd239fd8e86472cb4047044bdff6ac3cc956b7169945217aa",
+      "expected_sha256": "8882b621d462defcb797700e0d33b6158fe6e6a7e2cde6651e543bcc407e08dd"
+    },
+    {
+      "number": 59,
+      "input_sha256": "2f746eac5b7adc7a191c264a5c4a0668718b50a750579ba3a31dbf5ef127e686",
+      "expected_sha256": "507dff8dfdc65327fdcf45c7449052b756ac0b7333425472aabbb1900ab25efd"
+    },
+    {
+      "number": 60,
+      "input_sha256": "34655f844588d34c90d6ad21a7f3a6ed05d42cc2e6c7b09c89d31821566ea89f",
+      "expected_sha256": "96dd084adee7dc2f6cb213e1265d61d7aef85251e4eccf7ad83d42c2f6eb7ea2"
+    }
+  ]
+}

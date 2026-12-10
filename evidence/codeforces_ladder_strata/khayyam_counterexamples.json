@@ -1,0 +1,43 @@
+{
+  "problem": "2034F1",
+  "oracle_method": "Exhaustively enumerate distinct red/blue draw sequences, which have equal probability. Simulate both the draw and the doubling rule. Sum and divide modulo the prime.",
+  "complete_small_inputs": 317,
+  "arms": {
+    "stock": {
+      "mismatches": 0,
+      "witnesses": []
+    },
+    "trained_loop": {
+      "mismatches": 317,
+      "witnesses": [
+        {
+          "red_blue_scrolls": [
+            1,
+            1,
+            []
+          ],
+          "correct_modular_value": 3,
+          "expected_value_numerator": 6,
+          "expected_value_denominator": 2,
+          "model_modular_value": 499122178
+        },
+        {
+          "red_blue_scrolls": [
+            1,
+            1,
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ],
+          "correct_modular_value": 4,
+          "expected_value_numerator": 8,
+          "expected_value_denominator": 2,
+          "model_modular_value": 499122179
+        }
+      ]
+    }
+  }
+}

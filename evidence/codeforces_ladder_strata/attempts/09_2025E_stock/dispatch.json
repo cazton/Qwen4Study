@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-10T01:58:41.193179+00:00",
+  "arm": "stock",
+  "problem": {
+    "display_number": 9,
+    "id": "2025E",
+    "name": "Card Game",
+    "rating": 2200,
+    "tags": [
+      "combinatorics",
+      "dp",
+      "fft",
+      "greedy",
+      "math"
+    ],
+    "problem_url": "https://codeforces.com/problemset/problem/2025/E",
+    "english_statement_url": "https://www.luogu.com.cn/problem/CF2025E",
+    "problem_record_sha256": "fbfae91d3ba950e93771cf0a0f937143cbb93e497e24c00797b5ce5b19d95aeb",
+    "test_archive_sha256": "b2953ae7be79ee1a290d631b208c4cbc6e746fa1364168473924e86ddb9c9858",
+    "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2025E.zip",
+    "archive_cases": 60,
+    "sample_cases": 5,
+    "samples_repeated_in_archive": 5
+  },
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nCard Game\n\nIn the most popular card game in Berland, a deck of $ n \\times m $ cards is used. Each card has two parameters: suit and rank. Suits in the game are numbered from $ 1 $ to $ n $ , and ranks are numbered from $ 1 $ to $ m $ . There is exactly one card in the deck for each combination of suit and rank.\n\nA card with suit $ a $ and rank $ b $ can beat a card with suit $ c $ and rank $ d $ in one of two cases:\n\n- $ a = 1 $ , $ c \\ne 1 $ (a card of suit $ 1 $ can beat a card of any other suit);\n- $ a = c $ , $ b > d $ (a card can beat any other card of the same suit but of a lower rank).\n\nTwo players play the game. Before the game starts, they receive exactly half of the deck each. The first player wins if for every card of the second player, he can choose his card that can beat it, and there is no card that is chosen twice (i. e. there exists a matching of the first player's cards with the second player's cards such that in each pair the first player's card beats the second player's card). Otherwise, the second player wins.\n\nYour task is to calculate the number of ways to distribute the cards so that the first player wins. Two ways are considered different if there exists a card such that in one way it belongs to the first player and in the other way it belongs to the second player. The number of ways can be very large, so print it modulo $ 998244353 $ .\n\nInput\nThe only line contains two integers $ n $ and $ m $ ( $ 1 \\le n, m \\le 500 $ ).\n\nAdditional constraint on the input: $ m $ is even.\n\nOutput\nPrint a single integer — the number of ways to distribute the cards so that the first player wins, taken modulo $ 998244353 $ .\n\nExample 1\nInput\n1 4\nOutput\n2\n\nExample 2\nInput\n2 2\nOutput\n2\n\nExample 3\nInput\n3 6\nOutput\n1690\n\nExample 4\nInput\n5 4\nOutput\n568\n\nExample 5\nInput\n500 500\nOutput\n84693741"
+      }
+    ],
+    "loop_passes": 1
+  }
+}

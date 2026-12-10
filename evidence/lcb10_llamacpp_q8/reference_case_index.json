@@ -1,0 +1,82 @@
+[
+  {
+    "id": "3697",
+    "title": "minimum-increments-for-target-multiples-in-an-array",
+    "difficulty": "hard",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 3,
+    "cases_sha256": "beae4b04b037f8bb38cf8a4704afb27e15ef3883333caf64e1743c4a254f0f09"
+  },
+  {
+    "id": "3714",
+    "title": "maximum-and-minimum-sums-of-at-most-size-k-subsequences",
+    "difficulty": "medium",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 3,
+    "cases_sha256": "1167ddfc99b0b28677c8821bc6d715cc038a39602906643dedbdeb705722235f"
+  },
+  {
+    "id": "3750",
+    "title": "closest-equal-element-queries",
+    "difficulty": "medium",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 2,
+    "cases_sha256": "0cb9b1f00bb1a744272c6b18d488e22d867f1562cb228c61bf8e69c27c4c710a"
+  },
+  {
+    "id": "3751",
+    "title": "maximum-frequency-after-subarray-operation",
+    "difficulty": "medium",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 2,
+    "cases_sha256": "d116c44b09084e9e95764585fb403584aa13e484dd6af5616e1251c9d1f03dec"
+  },
+  {
+    "id": "3764",
+    "title": "maximum-sum-with-at-most-k-elements",
+    "difficulty": "medium",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 2,
+    "cases_sha256": "a51261a46c9dd522e612ec9db4e7eb5e28f1026117a41160cdcfffb00a6abff7"
+  },
+  {
+    "id": "3770",
+    "title": "lexicographically-smallest-generated-string",
+    "difficulty": "hard",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 3,
+    "cases_sha256": "453eb62344b25f49b3bdf8df6879052878f91eeb7624b529a74491f7d6ecd2ea"
+  },
+  {
+    "id": "3783",
+    "title": "permutations-iv",
+    "difficulty": "hard",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 3,
+    "cases_sha256": "7bdebf6062f8330c89d6c81407902b1b22d9d000848195da000bb34136fe255b"
+  },
+  {
+    "id": "abc388_c",
+    "title": "Various Kagamimochi",
+    "difficulty": "medium",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 3,
+    "cases_sha256": "8eb8069335e7b8b397c8dad59aa308683cdab088bbe89a575ea2c59e93e6a596"
+  },
+  {
+    "id": "abc388_e",
+    "title": "Simultaneous Kagamimochi",
+    "difficulty": "hard",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 3,
+    "cases_sha256": "1f7936f9c8c6ff3380c3dc061f3cd7f25e0c7030062eb3da14cb78098d018984"
+  },
+  {
+    "id": "abc394_f",
+    "title": "Alkane",
+    "difficulty": "hard",
+    "dataset_file": "test6.jsonl",
+    "public_tests": 3,
+    "cases_sha256": "fcd936d77417365f50a0599d1f9e388c30c826e3414143a1e080ef7a6ba81570"
+  }
+]

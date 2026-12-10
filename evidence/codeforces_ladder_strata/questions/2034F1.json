@@ -1,0 +1,348 @@
+{
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nKhayyam's Royal Decree (Easy Version)\n\nThis is the easy version of the problem. The only differences between the two versions are the constraints on $ k $ and the sum of $ k $ .\n\nIn ancient Persia, [Khayyam](https://en.wikipedia.org/wiki/Omar_Khayyam), a clever merchant and mathematician, is playing a game with his prized treasure chest containing $ n $ red rubies worth $ 2 $ dinars each and $ m $ blue sapphires worth $ 1 $ dinar each. He also has a satchel, which starts empty, and $ k $ scrolls with pairs $ (r_1, b_1), (r_2, b_2), \\ldots, (r_k, b_k) $ that describe special conditions.\n\n ![](https://espresso.codeforces.com/3576d678d9cd8a4cfa1efad5eb4bc61b9ecbcf4d.webp)The game proceeds for $ n + m $ turns as follows:\n\n1. Khayyam draws a gem uniformly at random from the chest.\n2. He removes the gem from the chest and places it in his satchel.\n3. If there exists a scroll $ i $ ( $ 1 \\leq i \\leq k $ ) such that the chest contains exactly $ r_i $ red rubies and $ b_i $ blue sapphires, Khayyam receives a royal decree that doubles the value of all the gems in his satchel as a reward for achieving a special configuration.\n\nNote that the value of some gems might be affected by multiple decrees, and in that case the gems' value is doubled multiple times.\n\nDetermine the expected value of Khayyam's satchel at the end of the game, modulo $ 998,244,353 $ .\n\nFormally, let $ M = 998,244,353 $ . It can be shown that the exact answer can be expressed as an irreducible fraction $ \\frac{p}{q} $ , where $ p $ and $ q $ are integers and $ q \\not \\equiv 0 \\pmod{M} $ . Output the integer equal to $ p \\cdot q^{-1} \\bmod M $ . In other words, output such an integer $ x $ that $ 0 \\le x < M $ and $ x \\cdot q \\equiv p \\pmod{M} $ .\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 500 $ ). The description of the test cases follows.\n\nThe first line of each test case contains three integers $ n $ , $ m $ , and $ k $ ( $ 1 \\leq n, m \\leq 2 \\cdot 10^5 $ , $ 0 \\leq k \\leq 500 $ ) — the number of red rubies, the number of blue sapphires, and the number of scrolls describing special conditions, respectively.\n\nEach of the next $ k $ lines contains two integers $ r_i $ , $ b_i $ ( $ 0 \\leq r_i \\leq n $ , $ 0 \\leq b_i \\leq m $ , $ 1 \\leq r_i + b_i \\leq n+m-1 $ ). It is guaranteed that the pairs $ (r_i, b_i) $ are distinct.\n\nIt is guaranteed that the sum of $ n $ and the sum of $ m $ over all test cases do not exceed $ 2 \\cdot 10^5 $ , and the sum of $ k $ over all test cases does not exceed $ 500 $ .\n\nOutput\nFor each test case, print a single integer: the expected value of Khayyam's satchel at the end of the process, modulo $ 998,244,353 $ .\n\nExample 1\nInput\n5\n3 4 0\n1 1 1\n1 0\n3 3 2\n1 1\n2 2\n3 3 2\n2 1\n1 2\n10 4 5\n1 0\n8 0\n6 4\n0 2\n7 4\nOutput\n10\n499122180\n798595498\n149736666\n414854846\n\nIn the first test case, at the end of the process, there will always be $ 3 $ red rubies and $ 4 $ blue sapphires. None of the special conditions described in the scrolls are met, so the value of Khayyam's satchel remains unchanged. The total value of the satchel at the end is always $ 2 \\cdot 3 + 1 \\cdot 4 = 10 $ .\n\nIn the second test case, consider the following two cases:\n\n- With probability $ 1/2 $ , Khayyam draws a red ruby, and the value of his satchel becomes $ 2 $ . Then with probability $ 1 $ , he draws a blue sapphire, and the value of his satchel becomes $ 3 $ .\n- With probability $ 1/2 $ , Khayyam draws a blue sapphire, and the value of his satchel becomes $ 1 $ . At this point, the chest contains $ r_1 = 1 $ red rubies and $ b_1 = 0 $ blue sapphires, which match the special condition described in a scroll. As a result, the value of the satchel is doubled to $ 2 \\cdot 1 = 2 $ . Then with probability $ 1 $ , he draws a red ruby, and the value of his satchel becomes $ 4 $ .\n\nThus, the expected value at the end is $ \\frac{1}{2} \\cdot 3 + \\frac{1}{2} \\cdot 4 = \\frac{7}{2} $ , which is $ 499,122,180 $ modulo $ 998,244,353 $ ."
+      }
+    ]
+  },
+  "provenance": {
+    "source_url": "https://www.luogu.com.cn/problem/CF2034F1",
+    "original_problem_url": "https://codeforces.com/problemset/problem/2034/F1",
+    "statement": {
+      "name": "Khayyam's Royal Decree (Easy Version)",
+      "background": "",
+      "description": "This is the easy version of the problem. The only differences between the two versions are the constraints on $ k $ and the sum of $ k $ .\n\nIn ancient Persia, [Khayyam](https://en.wikipedia.org/wiki/Omar_Khayyam), a clever merchant and mathematician, is playing a game with his prized treasure chest containing $ n $ red rubies worth $ 2 $ dinars each and $ m $ blue sapphires worth $ 1 $ dinar each. He also has a satchel, which starts empty, and $ k $ scrolls with pairs $ (r_1, b_1), (r_2, b_2), \\ldots, (r_k, b_k) $ that describe special conditions.\n\n ![](https://espresso.codeforces.com/3576d678d9cd8a4cfa1efad5eb4bc61b9ecbcf4d.webp)The game proceeds for $ n + m $ turns as follows:\n\n1. Khayyam draws a gem uniformly at random from the chest.\n2. He removes the gem from the chest and places it in his satchel.\n3. If there exists a scroll $ i $ ( $ 1 \\leq i \\leq k $ ) such that the chest contains exactly $ r_i $ red rubies and $ b_i $ blue sapphires, Khayyam receives a royal decree that doubles the value of all the gems in his satchel as a reward for achieving a special configuration.\n\nNote that the value of some gems might be affected by multiple decrees, and in that case the gems' value is doubled multiple times.\n\nDetermine the expected value of Khayyam's satchel at the end of the game, modulo $ 998,244,353 $ .\n\nFormally, let $ M = 998,244,353 $ . It can be shown that the exact answer can be expressed as an irreducible fraction $ \\frac{p}{q} $ , where $ p $ and $ q $ are integers and $ q \\not \\equiv 0 \\pmod{M} $ . Output the integer equal to $ p \\cdot q^{-1} \\bmod M $ . In other words, output such an integer $ x $ that $ 0 \\le x < M $ and $ x \\cdot q \\equiv p \\pmod{M} $ .",
+      "formatI": "Each test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 500 $ ). The description of the test cases follows.\n\nThe first line of each test case contains three integers $ n $ , $ m $ , and $ k $ ( $ 1 \\leq n, m \\leq 2 \\cdot 10^5 $ , $ 0 \\leq k \\leq 500 $ ) — the number of red rubies, the number of blue sapphires, and the number of scrolls describing special conditions, respectively.\n\nEach of the next $ k $ lines contains two integers $ r_i $ , $ b_i $ ( $ 0 \\leq r_i \\leq n $ , $ 0 \\leq b_i \\leq m $ , $ 1 \\leq r_i + b_i \\leq n+m-1 $ ). It is guaranteed that the pairs $ (r_i, b_i) $ are distinct.\n\nIt is guaranteed that the sum of $ n $ and the sum of $ m $ over all test cases do not exceed $ 2 \\cdot 10^5 $ , and the sum of $ k $ over all test cases does not exceed $ 500 $ .",
+      "formatO": "For each test case, print a single integer: the expected value of Khayyam's satchel at the end of the process, modulo $ 998,244,353 $ .",
+      "hint": "In the first test case, at the end of the process, there will always be $ 3 $ red rubies and $ 4 $ blue sapphires. None of the special conditions described in the scrolls are met, so the value of Khayyam's satchel remains unchanged. The total value of the satchel at the end is always $ 2 \\cdot 3 + 1 \\cdot 4 = 10 $ .\n\nIn the second test case, consider the following two cases:\n\n- With probability $ 1/2 $ , Khayyam draws a red ruby, and the value of his satchel becomes $ 2 $ . Then with probability $ 1 $ , he draws a blue sapphire, and the value of his satchel becomes $ 3 $ .\n- With probability $ 1/2 $ , Khayyam draws a blue sapphire, and the value of his satchel becomes $ 1 $ . At this point, the chest contains $ r_1 = 1 $ red rubies and $ b_1 = 0 $ blue sapphires, which match the special condition described in a scroll. As a result, the value of the satchel is doubled to $ 2 \\cdot 1 = 2 $ . Then with probability $ 1 $ , he draws a red ruby, and the value of his satchel becomes $ 4 $ .\n\nThus, the expected value at the end is $ \\frac{1}{2} \\cdot 3 + \\frac{1}{2} \\cdot 4 = \\frac{7}{2} $ , which is $ 499,122,180 $ modulo $ 998,244,353 $ .",
+      "locale": "en"
+    },
+    "samples": [
+      [
+        "5\n3 4 0\n1 1 1\n1 0\n3 3 2\n1 1\n2 2\n3 3 2\n2 1\n1 2\n10 4 5\n1 0\n8 0\n6 4\n0 2\n7 4",
+        "10\n499122180\n798595498\n149736666\n414854846"
+      ]
+    ],
+    "limits": {
+      "time": [
+        2000
+      ],
+      "memory": [
+        256000
+      ]
+    },
+    "matched_samples": 0,
+    "source_html_sha256": "ba1f465e36f6eadec733557d5cacfe8197fbf40287dd7f5a5f69016405527cd8"
+  },
+  "case_hashes": [
+    {
+      "number": 1,
+      "input_sha256": "dffc957d27d16b438b146feb622818a2f2f4632f51b3c45de1df1df9475ee565",
+      "expected_sha256": "8fd4ac7a18d02f153054c3ccf89d5ff1fdb5da3fbca68a693dd2753294685436"
+    },
+    {
+      "number": 2,
+      "input_sha256": "2f2bfe9b84b50f6a857f570009277db8d7bbea609047ebbbb70607cd0d730b53",
+      "expected_sha256": "6008c17e7e6611c154db29561316a791b3b09aaf16d8d0872139a29f2ddc8692"
+    },
+    {
+      "number": 3,
+      "input_sha256": "8dd4c4e62a9d5d8a0a28771ad617177a8ff88d860956ebc05a9e0cb043b7342b",
+      "expected_sha256": "4c2010383909b1959a54667c9a1b788e6a2a841b1f2043fba1f9fefa56401b9c"
+    },
+    {
+      "number": 4,
+      "input_sha256": "1ae6ec58853b4186aa3fd8786050c81636ac44db43d2c4f6c4c4f60d8d1bfd26",
+      "expected_sha256": "3a27b3f4c2c14762a86ba047dc709de49e4c9fd0c33f2dca194ea7eaf96cb2ff"
+    },
+    {
+      "number": 5,
+      "input_sha256": "5c83e9374e82accfbe79c427b8ac2edba0fdf36183f1faf8eb8853b8493c13e0",
+      "expected_sha256": "7691689b74b6df34d4090b12e4560ebe947113947851c4da94f8cb323e7b350f"
+    },
+    {
+      "number": 6,
+      "input_sha256": "91da2cbc87f3f5fcadc75cfdd5ac11c0bf3318d1372373ea801ee0e4662e59e3",
+      "expected_sha256": "707d6dfd6e0349e9756868246e577165007dc81dec4112974fa2d05004cdc89f"
+    },
+    {
+      "number": 7,
+      "input_sha256": "8ed26e6bffec251eb21a9df5b1026f65a76be6a250e4ca27678a4ee4ab1151e1",
+      "expected_sha256": "26b046fff9315d8870840c57be4f4c4f38e29aa6624e6109687d6dc27cdbf61a"
+    },
+    {
+      "number": 8,
+      "input_sha256": "944ec07be5fbf420d94ab2099fd6d8f4db0cf4c3d9042b0783125ab63b119e52",
+      "expected_sha256": "2e79909d450b590d33a3d728513ecb8c813edd4df62e43cd1ff047873d67b8fc"
+    },
+    {
+      "number": 9,
+      "input_sha256": "dd69e554b468aa29ed4034b8bab17239703d4cb89301a09101f3eaaeaeb8d5ce",
+      "expected_sha256": "cbb9b80bd02ab98115506f43b3a6d573b94f5e5324f0ca8c95c70581b55b63c1"
+    },
+    {
+      "number": 10,
+      "input_sha256": "e0332e205e6415e51cd2556069b3783c4e6b7bcd67d677cef2d3384ef88ff2ba",
+      "expected_sha256": "494aecc4dd8e0b0b57d6934a959cd0d4d27a736834817ec04a854cb960937b8e"
+    },
+    {
+      "number": 11,
+      "input_sha256": "c9da207bb87666b743c92b77ae9af971ad6248dd66893e5e89ee8619081dd13d",
+      "expected_sha256": "d729603b2c20779367ccdbcd16d68465f3a7cc68f094d5ef7eb25347f010aa42"
+    },
+    {
+      "number": 12,
+      "input_sha256": "193105b2471a01fed721d03a9b9885196a54554540f6589bd22b150a7706daf1",
+      "expected_sha256": "ace48f291d23b69b0f587be860201cae307bb1abe5c1ee881b3a18a3190562c3"
+    },
+    {
+      "number": 13,
+      "input_sha256": "a252f28f0dd54b599c6f71bcc0f1969e71f6a464845d0567355d5f999e52fefb",
+      "expected_sha256": "20c9ca6e8010dc84c728628eb6c326a5fd7ee7e9588010feace21b863c5e7dfe"
+    },
+    {
+      "number": 14,
+      "input_sha256": "a0ff5b7321c821ba568536b14e4b921d6dd9468b97becdb328a034165c72f9ba",
+      "expected_sha256": "6c40045b8c00abb1c4086b04f43b5176925d25807a16d290fef7cfc8e6833360"
+    },
+    {
+      "number": 15,
+      "input_sha256": "2ddf32e836a8a81b4a4aedcce00dceefda08f562b8adc9b1aad404fdd5a73fe9",
+      "expected_sha256": "99d88cf1b9765d45df3880e86486c8f1877fbd99244efb4666821666de3e4dae"
+    },
+    {
+      "number": 16,
+      "input_sha256": "9497a901b9c4d814711eaa609f0dde08668f5d9d31052a098354e8a96bf95cc8",
+      "expected_sha256": "b09a3c54861253b4bcdda493ff6dc6aa816e217945bab41bd3fcbaa0e343c264"
+    },
+    {
+      "number": 17,
+      "input_sha256": "99e2e737dc64444331a4f13e6107c9ce04408fa29f890c97b5ebdeae25b849f2",
+      "expected_sha256": "c05c0defe85a9811c9e08e1742cd9c04097cf3a17342b3d6942c32d9e6876a5f"
+    },
+    {
+      "number": 18,
+      "input_sha256": "e19dc43a0ac1b8fc1e6c261791e16ca0936a2d5e62b6ceb72ebcf72b6c00baed",
+      "expected_sha256": "1ca6e8066bd7023727ae995989eefd56e874217a504d8a58ceef3319ad2a5f81"
+    },
+    {
+      "number": 19,
+      "input_sha256": "c8679b781b20e7884ecc7da0a513288394f4194a68812efa9044c1f2b048526e",
+      "expected_sha256": "c825073fa5db50785ebaded2d633ef6ab20f43686b727c7c2f966585071bedd4"
+    },
+    {
+      "number": 20,
+      "input_sha256": "d04981934cd6a140ef81696d98b61ca4cdd4f5cb4f75a4514525e7754deac728",
+      "expected_sha256": "df3c5cb9d4f9d4e17a6e1da657c0634184f5af8f1a7a1a37b19391787b308e0e"
+    },
+    {
+      "number": 21,
+      "input_sha256": "6cce9dbb107dad3cf2c463ae23db53c971e1d11bcd6beb3ec9142639139bcef6",
+      "expected_sha256": "4b330dc9f0e4d3c4d099c1da7c510483bb5773acb42432bfe390e5bf34cd0a43"
+    },
+    {
+      "number": 22,
+      "input_sha256": "0a31aa50a42dccebf85d780312b6d684d14c0b3eb27c9f2838b887b9ec2adefc",
+      "expected_sha256": "d7e7837f0594856c5506948ecb747171774b168c18523a7e2925ad96e6fa5d0e"
+    },
+    {
+      "number": 23,
+      "input_sha256": "4badcf9eac15e1215a730ef5a7af274504ba4e0105377e4a14367734e0cdd2d4",
+      "expected_sha256": "39b67f9185bb8de64a7f9e01defa8c459219bdbfd8134b8f44c62ddab0ad35c7"
+    },
+    {
+      "number": 24,
+      "input_sha256": "ae378c3ca9e3e4b9c74929e5f91ce70dbcbc29f5b3b989edde107d4db3542f55",
+      "expected_sha256": "ce5d1940c44e44294e9f85fa3883de64c2d06f738459ba227416eee859b0c26c"
+    },
+    {
+      "number": 25,
+      "input_sha256": "ce3f226d5d72a93c70804063d9622fbf7bd46ef679b1ca89df3904ffe349e19d",
+      "expected_sha256": "140d22091923dcf544d4491389223b6a98b397a01dbb2cc4bafd182420b7e3b6"
+    },
+    {
+      "number": 26,
+      "input_sha256": "fddb651f009d42e50f75e561858045b767bfa480a45cff20aa31f7bf8070d626",
+      "expected_sha256": "fbf2c84adb9945d2a762c07803e2e32387e10ef9d81c16044312d9c0ce4f5156"
+    },
+    {
+      "number": 27,
+      "input_sha256": "51273b7bebf7c13362bc2797532b8e8bc633e2ca284c41914e883cb30b0fe358",
+      "expected_sha256": "9296aae70dc13fa501e26d32e37279fd67dbc413c7ec009679b1eddcbde04b7d"
+    },
+    {
+      "number": 28,
+      "input_sha256": "61854985369bcb0111cc3fe9099e8be1d86e9a29134fc4a814d067bd910f723c",
+      "expected_sha256": "1579bb0cb44998c4ee6a5b114c278ae5cc33d3e059b062cbf61a79d66b0a821b"
+    },
+    {
+      "number": 29,
+      "input_sha256": "2f86ada554ca2f2b06d3b7226bb47cbb126d5aac1cd0d37fad0c0591d20424b4",
+      "expected_sha256": "1e6ffd8a95fab538ddd645a767e8cc505722d5c8aaf008969f2ed8ab753ff61e"
+    },
+    {
+      "number": 30,
+      "input_sha256": "575b68d037ba1da3c509b073f58861cb412b423652adc62bf63c23aed5a5f018",
+      "expected_sha256": "d6194ab68a3a3adfc488020be9bdb552e119bd165c415c754bffa362feeb7a92"
+    },
+    {
+      "number": 31,
+      "input_sha256": "c78d6ae28ce05e5550004921b3947d0554beb67c7c9024305d318275160d34ab",
+      "expected_sha256": "4246562132486e2af53de1bb9d8def3cde2258e483e749b1d09f6b7fcc9e6623"
+    },
+    {
+      "number": 32,
+      "input_sha256": "1c7f74d2846574f13676e633fad4664007a2d5abe5601efa9d9bd85dec201c2f",
+      "expected_sha256": "41f0d717a4e22370e4ce8bc7de4d1e79083d8de7c5770884f47abb622eacc2b8"
+    },
+    {
+      "number": 33,
+      "input_sha256": "0924f1812e66bf808f23e7acb9ab14cd7a5a4b2ea93bc75543c18e2a5964e610",
+      "expected_sha256": "63a3adeac056295a6140b0ad68fd3fe152d946ac591918b10a5587f15bc5661a"
+    },
+    {
+      "number": 34,
+      "input_sha256": "9d7a745e5fd90d79f1a554c32e0165f36821da870b60ea57cc1383a0f3b3abe8",
+      "expected_sha256": "e01c37f0d89452615638a7fac80414a7a435293eacde06a06a577830b8e474e8"
+    },
+    {
+      "number": 35,
+      "input_sha256": "26b81cf57cfb370a9e8ca174fe7a7581c27f9471493c0bb0ae8467ac605ce074",
+      "expected_sha256": "c78ad89406756a15dcdac14fa9c3be9066ebe19b9703e41114a87e01029cbb4e"
+    },
+    {
+      "number": 36,
+      "input_sha256": "a0f0dd4a724ba5b7d267bcc4d247dd7b6e1788080f8a015e70fbe59a4d351a20",
+      "expected_sha256": "c525f04f63dcc67b3ff10aecc9501e8d8759d29c54fc7da341501cf2131b427d"
+    },
+    {
+      "number": 37,
+      "input_sha256": "f3b26c7686ff9e398e7b2aa3c7d5a4585d6da0353cdea54cc11c2d30c13a79c3",
+      "expected_sha256": "205998b78eb01f88ff139945dcde4635dc876d6ac3e26252fdfdb9b9eededbd4"
+    },
+    {
+      "number": 38,
+      "input_sha256": "ee3305c50cce80666aa7e1fa0fd707a62b0f960df58b315e1d3f3ea4262a5349",
+      "expected_sha256": "9b5798be12776b0f3af386769aeb93b9202963b5d3d7d987cea9195c3b106375"
+    },
+    {
+      "number": 39,
+      "input_sha256": "dea68973384e7469ebb6f4e8c22c61f9b4d3b9f0cd078c21784f04156ab0d68d",
+      "expected_sha256": "e9fe655f1de5a3ee38ff1c168465fbfbfbd160469390e3b3fad480bdef7c5a8b"
+    },
+    {
+      "number": 40,
+      "input_sha256": "575b68d037ba1da3c509b073f58861cb412b423652adc62bf63c23aed5a5f018",
+      "expected_sha256": "d6194ab68a3a3adfc488020be9bdb552e119bd165c415c754bffa362feeb7a92"
+    },
+    {
+      "number": 41,
+      "input_sha256": "46df4f18591a2ecfcd6334978b839d336dfdc2d4c6be63e99dbdeb345fc20b4a",
+      "expected_sha256": "91a456ab10ae6ae0aae6b1dcf9dfaa6438768ea006022ee2783399055b37c717"
+    },
+    {
+      "number": 42,
+      "input_sha256": "bffb74e9ef7be593dc79dd49e75b9d6958520eca7f6835605721adc8d12b692a",
+      "expected_sha256": "2693684883f49f0a7f815d9dfff184f7f83290a20a1e25f5aa2c1994908dce8a"
+    },
+    {
+      "number": 43,
+      "input_sha256": "faaaaaa85fa104316117a07afec366243b5b243d9931bfddc818fd4689fc2ee5",
+      "expected_sha256": "ac91b64a2af2738c1264036c39bcfd8dc7fc619b853232c0ed5292f5f1040261"
+    },
+    {
+      "number": 44,
+      "input_sha256": "e273a2d859509ff8cf067f52f8641a30b3355ec7ba4b9b2fb82f8f4cbfbac0c0",
+      "expected_sha256": "dc8664056f1c4d81883193aa4c92fe1b9c5d82b365d00967afee88c6e3804bb9"
+    },
+    {
+      "number": 45,
+      "input_sha256": "93c921b6c16620afa86d75a911514fa5d7564043756d8a6701782620442ffbe2",
+      "expected_sha256": "f1afbae1e7d4c5b52144bd23b75a0683e0f8c10525c35f6fea333723007aeb33"
+    },
+    {
+      "number": 46,
+      "input_sha256": "56f296bfda2aa1a903ba5a39843155231a6443aa09cd6263b734ed9b7894f753",
+      "expected_sha256": "66717a55db9be01a42b34f7532d40ac941c05e515a934542949f1e825fc73415"
+    },
+    {
+      "number": 47,
+      "input_sha256": "44c57eace19d49455e9a43eb08404da34d8ed80384956f8435303948c9e3dae7",
+      "expected_sha256": "e01c37f0d89452615638a7fac80414a7a435293eacde06a06a577830b8e474e8"
+    },
+    {
+      "number": 48,
+      "input_sha256": "80d3b766e394facaa39757c7b31a2585536e3c921b944ea9d67368b63425c843",
+      "expected_sha256": "52e7a2ccaa2648d6db83f8950ba91118cde248852a5016caee7a1c5ab6be9794"
+    },
+    {
+      "number": 49,
+      "input_sha256": "51273b7bebf7c13362bc2797532b8e8bc633e2ca284c41914e883cb30b0fe358",
+      "expected_sha256": "9296aae70dc13fa501e26d32e37279fd67dbc413c7ec009679b1eddcbde04b7d"
+    },
+    {
+      "number": 50,
+      "input_sha256": "65f76c0c46ee03f30278970a4edf52c46faef9dc8e940a9b4733f421f7eeadfe",
+      "expected_sha256": "b74563e6024d8ddc757457c1efc116adc44f229c2046cdcd799d39c894823dc9"
+    },
+    {
+      "number": 51,
+      "input_sha256": "9f1bbf8cf3a8950cde8efe979108d9f99cb9612d76e456eb261e978a6f1418fc",
+      "expected_sha256": "858ad121a45065389c1930be6c84c3315b6eb1e6fd92912a2d9d52801646ab2f"
+    },
+    {
+      "number": 52,
+      "input_sha256": "8a58099a0e14e8b1346e00bac3b19a0cca82f53183a4c2d1f7778d087be40643",
+      "expected_sha256": "ca988116d51937f4fcdd75f933c406c1a5fd5fe794944cd40dfa2cfae91067e7"
+    },
+    {
+      "number": 53,
+      "input_sha256": "f5a29ed9dae30ace92ac8ce03bc8c9686c3ab88f3af04d4045455bf71ad5d89b",
+      "expected_sha256": "ac2056b4bf55e1979b4c76b035c31bde195a6b12280e6b3ae96dce0ad7428dc6"
+    },
+    {
+      "number": 54,
+      "input_sha256": "444c6830e21ca5c89adab7e0317c0d1fdaf7811c475d343a51ce755d969312bd",
+      "expected_sha256": "4121ae88b88c056d4307b820d138f6fd02463d3c5f5ce9b2ee4b2e9cc2e1a2c8"
+    },
+    {
+      "number": 55,
+      "input_sha256": "854cbed7c3ad7d3b4f699546b026658cb6dc7daeba6ed80f3992b5915adde1e0",
+      "expected_sha256": "398a0e4dfcd01906de7994cbff2637f5de25598a0434bfeb6ac70979dbb7e8cd"
+    },
+    {
+      "number": 56,
+      "input_sha256": "fc5e2aac55d9b5e4dd3c8dd8eea8754d9a626c5939a48983006b48bfbe015b17",
+      "expected_sha256": "e5296febdab76d27a8864df11705377593d0c21636cbdceb47d6bcc900e35538"
+    },
+    {
+      "number": 57,
+      "input_sha256": "303d0de2dc1410c3c438ff75227d1a0ce305730342d37177513733cbaf1a9f53",
+      "expected_sha256": "fe376f5e7403aee6e9fe099192bb0f550bfc6366b634445cda0d0e4839ab32a9"
+    },
+    {
+      "number": 58,
+      "input_sha256": "f58d65a0d597fb8dc26b56fc171fba76708c4892dda1c8f6660aa1d457a4665d",
+      "expected_sha256": "93fb4b8b430a2f9c9c197cf0b50589c0c68458ef10a87dfa421885621fadcd3b"
+    },
+    {
+      "number": 59,
+      "input_sha256": "9c189540ed46e2f1f1043b0155051291bba19d4a017ef04f9a4943fe40db52f7",
+      "expected_sha256": "dc5f62febd62d8839d9fb6090c6757792e605d49940da584f9375feee42dfa9e"
+    },
+    {
+      "number": 60,
+      "input_sha256": "62fda7983aff43d43f4753d7109d08104b4f05d6cd1a09b3d2270bc1b36b1a3d",
+      "expected_sha256": "0c59eb425e76df1e8f925cb43de99091946d148de131367cb575ddac444feb3b"
+    }
+  ]
+}

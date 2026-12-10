@@ -1,0 +1,26 @@
+{
+  "clear_gap": {
+    "simulated_first_five": {
+      "stock": 4,
+      "trained_loop": 2
+    },
+    "matched_pairs": 5,
+    "total_requests": 10
+  },
+  "one_apart": {
+    "simulated_first_five": {
+      "stock": 3,
+      "trained_loop": 2
+    },
+    "matched_pairs": 10,
+    "total_requests": 20
+  },
+  "tie": {
+    "simulated_first_five": {
+      "stock": 3,
+      "trained_loop": 3
+    },
+    "matched_pairs": 10,
+    "total_requests": 20
+  }
+}

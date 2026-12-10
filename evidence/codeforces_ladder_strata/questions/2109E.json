@@ -1,0 +1,348 @@
+{
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nBinary String Wowee\n\nMouf is bored with themes, so he decided not to use any themes for this problem.\n\nYou are given a binary $ ^{\\text{∗}} $ string $ s $ of length $ n $ . You are to perform the following operation exactly $ k $ times:\n\n- select an index $ i $ ( $ 1 \\le i \\le n $ ) such that $ s_i = \\mathtt{0} $ ;\n- then flip $ ^{\\text{†}} $ each $ s_j $ for all indices $ j $ ( $ 1 \\le j \\le i $ ).\n\nYou need to count the number of possible ways to perform all $ k $ operations.\n\nSince the answer could be ginormous, print it modulo $ 998\\,244\\,353 $ .\n\nTwo sequences of operations are considered different if they differ in the index selected at any step.\n\n $ ^{\\text{∗}} $ A binary string is a string that consists only of the characters $ \\mathtt{0} $ and $ \\mathtt{1} $ .\n\n $ ^{\\text{†}} $ Flipping a binary character is changing it from $ \\mathtt{0} $ to $ \\mathtt{1} $ or vice versa.\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 100 $ ). The description of the test cases follows.\n\nThe first line of each test case contains two integers $ n $ and $ k $ ( $ 1 \\le k \\le n \\le 500 $ ) — the length of the binary string $ s $ and the number of times the operation must be performed, respectively.\n\nThe second line of each test case contains a binary string $ s $ of length $ n $ consisting of only characters $ \\mathtt{0} $ and $ \\mathtt{1} $ .\n\nIt is guaranteed that the sum of $ n $ does not exceed $ 500 $ over all test cases.\n\nOutput\nFor each test case, output a single integer — the number of ways you can perform exactly $ k $ operations, modulo $ 998\\,244\\,353 $ .\n\nExample 1\nInput\n5\n3 1\n010\n3 2\n000\n5 4\n01001\n8 8\n11001100\n20 20\n10010110101101010110\nOutput\n2\n3\n10\n27286\n915530405\n\nIn the first test case, here are all the possible sequences of operations:\n\n- $ \\mathtt{\\color{red}{0}10} \\xrightarrow{i = 1} \\mathtt{110} $\n- $ \\mathtt{\\color{red}{010}} \\xrightarrow{i = 3} \\mathtt{101} $\n\nIn the second test case, here are all the possible sequences of operations:\n\n- $ \\mathtt{\\color{red}{0}00} \\xrightarrow{i = 1} \\mathtt{\\color{red}{1}00} \\xrightarrow{i = 2} \\mathtt{010} $\n- $ \\mathtt{\\color{red}{0}00} \\xrightarrow{i = 1} \\mathtt{\\color{red}{1}00} \\xrightarrow{i = 3} \\mathtt{011} $\n- $ \\mathtt{\\color{red}{00}0} \\xrightarrow{i = 2} \\mathtt{\\color{red}{11}0} \\xrightarrow{i = 3} \\mathtt{001} $"
+      }
+    ]
+  },
+  "provenance": {
+    "source_url": "https://www.luogu.com.cn/problem/CF2109E",
+    "original_problem_url": "https://codeforces.com/problemset/problem/2109/E",
+    "statement": {
+      "name": "Binary String Wowee",
+      "background": "",
+      "description": "Mouf is bored with themes, so he decided not to use any themes for this problem.\n\nYou are given a binary $ ^{\\text{∗}} $ string $ s $ of length $ n $ . You are to perform the following operation exactly $ k $ times:\n\n- select an index $ i $ ( $ 1 \\le i \\le n $ ) such that $ s_i = \\mathtt{0} $ ;\n- then flip $ ^{\\text{†}} $ each $ s_j $ for all indices $ j $ ( $ 1 \\le j \\le i $ ).\n\nYou need to count the number of possible ways to perform all $ k $ operations.\n\nSince the answer could be ginormous, print it modulo $ 998\\,244\\,353 $ .\n\nTwo sequences of operations are considered different if they differ in the index selected at any step.\n\n $ ^{\\text{∗}} $ A binary string is a string that consists only of the characters $ \\mathtt{0} $ and $ \\mathtt{1} $ .\n\n $ ^{\\text{†}} $ Flipping a binary character is changing it from $ \\mathtt{0} $ to $ \\mathtt{1} $ or vice versa.",
+      "formatI": "Each test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 100 $ ). The description of the test cases follows.\n\nThe first line of each test case contains two integers $ n $ and $ k $ ( $ 1 \\le k \\le n \\le 500 $ ) — the length of the binary string $ s $ and the number of times the operation must be performed, respectively.\n\nThe second line of each test case contains a binary string $ s $ of length $ n $ consisting of only characters $ \\mathtt{0} $ and $ \\mathtt{1} $ .\n\nIt is guaranteed that the sum of $ n $ does not exceed $ 500 $ over all test cases.",
+      "formatO": "For each test case, output a single integer — the number of ways you can perform exactly $ k $ operations, modulo $ 998\\,244\\,353 $ .",
+      "hint": "In the first test case, here are all the possible sequences of operations:\n\n- $ \\mathtt{\\color{red}{0}10} \\xrightarrow{i = 1} \\mathtt{110} $\n- $ \\mathtt{\\color{red}{010}} \\xrightarrow{i = 3} \\mathtt{101} $\n\nIn the second test case, here are all the possible sequences of operations:\n\n- $ \\mathtt{\\color{red}{0}00} \\xrightarrow{i = 1} \\mathtt{\\color{red}{1}00} \\xrightarrow{i = 2} \\mathtt{010} $\n- $ \\mathtt{\\color{red}{0}00} \\xrightarrow{i = 1} \\mathtt{\\color{red}{1}00} \\xrightarrow{i = 3} \\mathtt{011} $\n- $ \\mathtt{\\color{red}{00}0} \\xrightarrow{i = 2} \\mathtt{\\color{red}{11}0} \\xrightarrow{i = 3} \\mathtt{001} $",
+      "locale": "en"
+    },
+    "samples": [
+      [
+        "5\n3 1\n010\n3 2\n000\n5 4\n01001\n8 8\n11001100\n20 20\n10010110101101010110",
+        "2\n3\n10\n27286\n915530405"
+      ]
+    ],
+    "limits": {
+      "time": [
+        2000
+      ],
+      "memory": [
+        256000
+      ]
+    },
+    "matched_samples": 0,
+    "source_html_sha256": "878acd3246e141cb2cbfb93c35f46b0dae427443e7077eb73c93813bcd3e3633"
+  },
+  "case_hashes": [
+    {
+      "number": 1,
+      "input_sha256": "57d9b3e352bd6ecada51c8c811a69c1bcfbf98d984e8c2c913c3a0c1a874cee9",
+      "expected_sha256": "b8df9422a64979bce4f017769976fc7e990017a1766264c10c2545cf843bdb69"
+    },
+    {
+      "number": 2,
+      "input_sha256": "615a2c3b9cdd2f62de53ec8a7ad73bf1db4584bbceb5fc3cf3cc6bb27ab72420",
+      "expected_sha256": "8797f5c060192c76cfe47e029ec116cfa6401568391f7b55afc3e52a68e81c8a"
+    },
+    {
+      "number": 3,
+      "input_sha256": "208cd4804a7f055257fa281b790a96ff7b216d16b5cd71816a1cd7188fa1f016",
+      "expected_sha256": "d01c66b382dae12deaacc2c96d275effb8c51aa49572d12c6ddfa259b6b5844a"
+    },
+    {
+      "number": 4,
+      "input_sha256": "f79ad2f6265a9881bff5d59e47aa0dd117c3497c4f898f4746a5e177128334df",
+      "expected_sha256": "c1afff212510c769dd7775a8fa4a6db456a7ad0646c506c7be44852300b2d38b"
+    },
+    {
+      "number": 5,
+      "input_sha256": "e2a609e03972653154b895be16c06650f36ffafd576543380cae0107672e0bbf",
+      "expected_sha256": "48a09f236b14123d2396a1510e98ab6af68b9c1bbb91f3b9d5099f5f8d6ed95f"
+    },
+    {
+      "number": 6,
+      "input_sha256": "e608fc506cfa9c1d61c0a98a7fae97c6ecc456d82c908e5a51348f58b86357fa",
+      "expected_sha256": "333f5039b662dc8bdcbe9eeb78213be6dcedf0d3c4637bf8080c2a360fb4b40a"
+    },
+    {
+      "number": 7,
+      "input_sha256": "54e50ce2b63b2d96f94c7c73c1006e8496a0ee393c0e475e83532969fe52856b",
+      "expected_sha256": "29601d810fb1e82a68021492696302845d4601d515becb683119c4fcd24b5f20"
+    },
+    {
+      "number": 8,
+      "input_sha256": "024ccb6fb92e5c97c8920900faa45133f1467f9af7971de12eb68cc6eab3e4cb",
+      "expected_sha256": "ad74c72fd4ec3cdda4444e197be6592a256077e4033e1f3a8ea770281dc2b8b7"
+    },
+    {
+      "number": 9,
+      "input_sha256": "b67151defc0bf23ee05d39b4e398038f1790bb0f696f61787af67dc6b22d0460",
+      "expected_sha256": "c016cae970836a1dc136e250b8ab76d279e727e11c1c1c6736449e0d24b7a5b8"
+    },
+    {
+      "number": 10,
+      "input_sha256": "de43b3a41dbc79e201ddefc4212b9ca8dde533342233e5d61b90ed6849b21ab0",
+      "expected_sha256": "8bf678e04e054b6fbcd01b02afcda3ca7eacf3fc7ac88ad7de63c104beadeea1"
+    },
+    {
+      "number": 11,
+      "input_sha256": "c2f1576087d2b7e86bc92171b3ca74d2bb006b88fc39c27097a03fe5b13550da",
+      "expected_sha256": "fff169884f6b28979dfa678d561405282ddc3454e537fbb86b9ca659026f77ea"
+    },
+    {
+      "number": 12,
+      "input_sha256": "a4aa82f19441ff8f8c5dcb71694a9b6d33e521d5b80d9e7bcd76e8d0f6509f06",
+      "expected_sha256": "d8ee6e2b0dd942b54bd931919ba4a3e52a3e159f1cd9ad75a2c761b25bd68d25"
+    },
+    {
+      "number": 13,
+      "input_sha256": "71d1101c98956e820ffefa8bf8056bf57af7f247484069e8c435cd87760df575",
+      "expected_sha256": "3b672d5b5319123526364e4f4fb6d2c765e02a84a4f47702cd5407760bb625be"
+    },
+    {
+      "number": 14,
+      "input_sha256": "e2deb2eac763990646449d5da1500567ba141d864c0a1f2e47789cd18e61dc86",
+      "expected_sha256": "83dad42cb49a4e5b925295a54f0a777c955a86620b0c7df7e14ef2a85eb8ff33"
+    },
+    {
+      "number": 15,
+      "input_sha256": "4c682eaf12a10c4ed32c2cef746721f1c30aba23821ba1826119d8b6f66a0aaa",
+      "expected_sha256": "4d294881bbada8de5b838c6c418f6b3569b43858ddef3368308904c0d37e2dbf"
+    },
+    {
+      "number": 16,
+      "input_sha256": "79d63c85a2ca1dea77334277bbf1613562baff6ab290d2666f8021d9862abbab",
+      "expected_sha256": "77d908c95c644306fabfdef91aff9ee500c69b9818ae3d4cfa433861ac822fcb"
+    },
+    {
+      "number": 17,
+      "input_sha256": "ed9418893c4be4ac1b8985c2ab9bbf7f719c81a7c9c482474c568df609a36776",
+      "expected_sha256": "a4f9c127f89fe81a64782aeaaadc4e867c823c89fa0882fbd6dbb2a0bd2be87b"
+    },
+    {
+      "number": 18,
+      "input_sha256": "45b9893392b95dfd0e4d02a4fe063deb298286df90e8b67cc8cfd150cf236047",
+      "expected_sha256": "36b34c0ca3cfd9d37aa4cd0c445a6fd4264c9504462fe8c403f19d0ab80b0777"
+    },
+    {
+      "number": 19,
+      "input_sha256": "667d6a8f2ea47e8b7bb7507604ebbfe6920f1d26723b7f254c537e41f9d8a903",
+      "expected_sha256": "73a8589ced8fb5b724ee06077d298b942368535dd338a9ee8e4c245b23c17dd5"
+    },
+    {
+      "number": 20,
+      "input_sha256": "4a1c12e9838294e44f4efa7d6f8eb81d24dde5b0c4764d81a135b8a5b2e9f811",
+      "expected_sha256": "54c3d59b5910287f00f748ae94624bed614c0dceaeb333d58e73f6ecccfaed66"
+    },
+    {
+      "number": 21,
+      "input_sha256": "215bbdfb936eb7f3a87478257735bcf36203574279bd8f83cad401287ff2317d",
+      "expected_sha256": "77830cebcacfaa437faef26e3ac4c7fe2bd9c419c07a6a410250d3dca72f7ed7"
+    },
+    {
+      "number": 22,
+      "input_sha256": "cb28c6f90e821971ee86de4433cdaa696cdab7622ffa3db0a0c6a507a9ba26eb",
+      "expected_sha256": "e7ade968f595e8dd84c466997f90a67ccfc2ce87ecb1b572a5d4d0543c478387"
+    },
+    {
+      "number": 23,
+      "input_sha256": "4d48ebfff568d3606c88ea1d0eecb04ed4dd9a32860f8417ba8008be8dd285dc",
+      "expected_sha256": "2ac3e5ebf7be17bb941757a3f9d4e701a5abafcb44719004e0c9405dfa76ac4c"
+    },
+    {
+      "number": 24,
+      "input_sha256": "96aa9628130d0bccd55b94f6ed82505ae098ba1fe9701b60e714f288db500d25",
+      "expected_sha256": "4191b889a15c8d15d9dbefe26f61644bf7f678073a3838696607680f0b6487b3"
+    },
+    {
+      "number": 25,
+      "input_sha256": "7d40ae75ffc8209decf73dca8022d3b5c576ef7c2b21cc770df28655ba5f571e",
+      "expected_sha256": "a3a308b8b823fe6e994211bc51d869054c5124353e5e6113ea9278f5950d123d"
+    },
+    {
+      "number": 26,
+      "input_sha256": "0f4d44efeceb9c6776f2612edda20288c9fd21d983bf0cb970d988d5cae8f1c1",
+      "expected_sha256": "e2c7b2158b91038b934c9127552d90a3407ec8661921e928e6178cbbfc043186"
+    },
+    {
+      "number": 27,
+      "input_sha256": "c7174201337188c6b1c109d8d096523f4a1a06dd895b7dc4780580ce2767e1c1",
+      "expected_sha256": "4292443f513750d4c17206d63655a0c7d65e4c846eb8b071c1670043efcb2621"
+    },
+    {
+      "number": 28,
+      "input_sha256": "4c2b97abd5a8594144cd5e79bf4dc8c85424515bbf28c935417ffd98ecb6b8ed",
+      "expected_sha256": "a57b427a03093bea1bbd3f066d29301056e02b15c8a4fd177610ae3fcd7ab5cf"
+    },
+    {
+      "number": 29,
+      "input_sha256": "73288933a9ca6fa80508a7be191f385b4417ba43996c67a23af3e7b7816181f6",
+      "expected_sha256": "d348e2a34a22882d13db74a7b7ae6017cfa5e6e13098301032175d3e1531a710"
+    },
+    {
+      "number": 30,
+      "input_sha256": "47d77e869c74c9183770d45d7a236b7affd2fa9a3246425c06f479c3da27d2b7",
+      "expected_sha256": "5626f0a96213f6d0fda18e32a94f085d48b2f16e96bfef5e70f627b58a012eec"
+    },
+    {
+      "number": 31,
+      "input_sha256": "5af361af413de3143550527b33d7130b9a63f89cd19ae269c78bd600bd0a82a7",
+      "expected_sha256": "4daefa45c939ba32497999b6d542e04a9d5dabed8c8eef5050d620c4c5525fdd"
+    },
+    {
+      "number": 32,
+      "input_sha256": "28d6be9c54e85b958d6fae718d40232c2208062edb2ba9a97ff491f85e904b93",
+      "expected_sha256": "b0f5071c60bfbdc9dbcb4850103ded1b238ad5db11cf1dba0291e08eaccdc304"
+    },
+    {
+      "number": 33,
+      "input_sha256": "e9c2725cb458fa4c3d2585deb5cbf0a565f25e2bb525be437f31847288e69855",
+      "expected_sha256": "1f952dd7c2dff1a643b2c34d28e50a176f213569b3ead07f787727f4841091cb"
+    },
+    {
+      "number": 34,
+      "input_sha256": "4c2b97abd5a8594144cd5e79bf4dc8c85424515bbf28c935417ffd98ecb6b8ed",
+      "expected_sha256": "a57b427a03093bea1bbd3f066d29301056e02b15c8a4fd177610ae3fcd7ab5cf"
+    },
+    {
+      "number": 35,
+      "input_sha256": "fbd991e1f411b6a662ed4d2f9eca39d55f99dc8dc88b1998e392f177596639be",
+      "expected_sha256": "3b47f89886d9e5da68a699efd10da1b7b4ec7e77dcd467a5afe5066eb7f66538"
+    },
+    {
+      "number": 36,
+      "input_sha256": "c0377ccfd99a7735001efb0dfd069514e13ac3177a737a059f5a928d74f6c417",
+      "expected_sha256": "cbefb129531376bdd1a2daecc5fff381cdd08438dd9448e4d1bfd97fabb21145"
+    },
+    {
+      "number": 37,
+      "input_sha256": "77cee9d91ef806a816a86b19447c4e50bc394bddf283fa6c05a27f54ae1933e2",
+      "expected_sha256": "74e84cbe349dfe66fccef7d24baf7b3a914324d69f0bb3219edd618e6d1eca73"
+    },
+    {
+      "number": 38,
+      "input_sha256": "e3f433cd28f4b5522ba969dc3f4e5e60b85df72faa75bb011609a48fc8254695",
+      "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "number": 39,
+      "input_sha256": "f3e4a08f6a1a27395e8ae1ecf453801d484b310611aac31fb3662bf1fd54c737",
+      "expected_sha256": "ef73453a27cf6aa972f7aa1b0745f920a129c6ab5288cb005cb7c4e083d1d604"
+    },
+    {
+      "number": 40,
+      "input_sha256": "106f2f68b675f194d7787b42f4df79ada3db8fdc16aefea6ce79915455cae037",
+      "expected_sha256": "0e1370fffba5b03a2b1df01ce33ebd7f48dc752491892b2366e60877873f9bb5"
+    },
+    {
+      "number": 41,
+      "input_sha256": "7c46a812a51b92c414062806f311a5a667995f5af29b9ee7f6ff170c7f1e277e",
+      "expected_sha256": "f7f989a9236637fcb182f2c7437daa9c8f17859e12633ac27808a847c0733653"
+    },
+    {
+      "number": 42,
+      "input_sha256": "4e8070a63519808400d14b2d79259e4f8b3e83488be85f5dceb4ef44833f5ddb",
+      "expected_sha256": "535e82752d808e68cea1ea152046e4d649f8cf964cb0d4d46bbf41fcbae44e4c"
+    },
+    {
+      "number": 43,
+      "input_sha256": "45d1850e0d38c7d6dc08e9c61c894d205ca0a3c2121b1283df719750205415e6",
+      "expected_sha256": "58ccf5f1e4d39bc673738fe7cc30eea3e0d596764505828f586b8477482bd097"
+    },
+    {
+      "number": 44,
+      "input_sha256": "6c4a79e17bec8d370c5507e0c3eb21c100432558b6c08a2fd89f2b98f9bf9eda",
+      "expected_sha256": "2d90d8bb0d837202d6ae215036c3c0e171c0de25c02374405af59ae49fe7fe0e"
+    },
+    {
+      "number": 45,
+      "input_sha256": "4c2b97abd5a8594144cd5e79bf4dc8c85424515bbf28c935417ffd98ecb6b8ed",
+      "expected_sha256": "a57b427a03093bea1bbd3f066d29301056e02b15c8a4fd177610ae3fcd7ab5cf"
+    },
+    {
+      "number": 46,
+      "input_sha256": "7ad39b1750a8c8fb6400d21690633d55044bebb9a6899ab4d52d5c3937c6389b",
+      "expected_sha256": "8b433960cc0ddcde04c2db4291b8b3ec8249d79db7e3de9e8a206454d9a7c8c8"
+    },
+    {
+      "number": 47,
+      "input_sha256": "54ffec68f59332c6ff23784dfb387242e65c000261d0615f8ec742a3b86f3f24",
+      "expected_sha256": "4ab7f257b51abae092937fc16ec3ddc9b1da2179a26ee30ed07c3dc8b5d9c1a2"
+    },
+    {
+      "number": 48,
+      "input_sha256": "8452cc58077136c5c3233cd7f94668f38a41e4a43f56ece451eb60d1b9c182ce",
+      "expected_sha256": "847d605e841d68f8010f65095b1f1f2d84ef351e12362802d356016622b5d2fc"
+    },
+    {
+      "number": 49,
+      "input_sha256": "4c2b97abd5a8594144cd5e79bf4dc8c85424515bbf28c935417ffd98ecb6b8ed",
+      "expected_sha256": "a57b427a03093bea1bbd3f066d29301056e02b15c8a4fd177610ae3fcd7ab5cf"
+    },
+    {
+      "number": 50,
+      "input_sha256": "7d40ae75ffc8209decf73dca8022d3b5c576ef7c2b21cc770df28655ba5f571e",
+      "expected_sha256": "a3a308b8b823fe6e994211bc51d869054c5124353e5e6113ea9278f5950d123d"
+    },
+    {
+      "number": 51,
+      "input_sha256": "c96781a23f8a238e9428957f81d384ea0e56c7e04e8c55b7f38afb4c4a1b02fd",
+      "expected_sha256": "4ef1340af54402cec98ada8c8a97ab58af56176a8770d0a20dc9ea5bc9b4a834"
+    },
+    {
+      "number": 52,
+      "input_sha256": "6caa53fd2208b50c2120a1e7285aeb6419e58e92178a57c2bf9c9751729af0b8",
+      "expected_sha256": "c732053f57efe957a4002232afe7d3145743e9a30c009735491f5c1c583ea27a"
+    },
+    {
+      "number": 53,
+      "input_sha256": "bc601300081dea7c27e03637e199ae421f9aebca1a7c0d82f6402e9987f08ad8",
+      "expected_sha256": "d91223fc40f7ee9b32d20bdd12dacc3b8b038885d093406ce194bcc11f409698"
+    },
+    {
+      "number": 54,
+      "input_sha256": "4f2c877a2e42e59ef84fec7ea31fddede9efaa3eb08147372005dc512a01e5e9",
+      "expected_sha256": "b78d36aaa86cd804bf51f14e6bc43b5639a66b47818247dc3dd37e6f0ea86136"
+    },
+    {
+      "number": 55,
+      "input_sha256": "d7a48a304c03de2a3c1862125a905ab6abd57aea1fb9fdbc49047dfe5ce0ff79",
+      "expected_sha256": "6c661f56716e5f97b80189b7c9492579b7b0cc5ad51166ab7e782caf88bf5679"
+    },
+    {
+      "number": 56,
+      "input_sha256": "527e4135f4ac710b59bf6ae1b99d3b209b2ad2e424b9725fefe86c0be9f443e8",
+      "expected_sha256": "ccd949e66b469fdeff13c5ff0f733f3a5bcb9d150595b593539c06426e338ecb"
+    },
+    {
+      "number": 57,
+      "input_sha256": "36105d28b8e179889dd3ec434236c8b531ce2688efb62af57122a30942ae89e4",
+      "expected_sha256": "4757da7d9d826882edee2651f447382efe2c76571dde378226e208ee1b414f3f"
+    },
+    {
+      "number": 58,
+      "input_sha256": "31559c2c47c39bd7f02752b0ecc37ce8d180ecb4830d6c950c48e637488250bf",
+      "expected_sha256": "484325ff9975886ece04c34995baea238a30c7bc5487fe1266bd708d8205c70b"
+    },
+    {
+      "number": 59,
+      "input_sha256": "5dd07d7791b199259446752f2f3a4d57737979a24d0368fb14482a55455ae464",
+      "expected_sha256": "9d45d27147f29bbd2dc621f94667ff734191845511050278594f9b6aa400e83d"
+    },
+    {
+      "number": 60,
+      "input_sha256": "fe67e37e6d62a7167680c262fcdee0ac34c1d1bd140cd1e7e9ec84ae9a938e7f",
+      "expected_sha256": "59ad1c9662be745f0c1813fe0c27f35cccdb5a96bc0818f0df4ec07be87d0420"
+    }
+  ]
+}

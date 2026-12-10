@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-10T07:53:15.434600+00:00",
+  "arm": "trained_loop",
+  "problem": {
+    "display_number": 18,
+    "id": "2046D",
+    "name": "For the Emperor!",
+    "rating": 3100,
+    "tags": [
+      "flows",
+      "graphs"
+    ],
+    "problem_url": "https://codeforces.com/problemset/problem/2046/D",
+    "english_statement_url": "https://www.luogu.com.cn/problem/CF2046D",
+    "problem_record_sha256": "f483573024c0304c123e9ad5686cad7b64ae4f7a07ac30e4f0fa215493f906eb",
+    "test_archive_sha256": "bfd85b730e614d110e0ac1628e7847c18ad8a0415e056afbf8f0668421c0499a",
+    "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2046D.zip",
+    "archive_cases": 60,
+    "sample_cases": 1,
+    "samples_repeated_in_archive": 0
+  },
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nFor the Emperor!\n\nIn Ancient Rome, a plan to defeat the barbarians was developed, but for its implementation, each city must be informed about it.\n\nThe northern part of the Roman Empire consists of $ n $ cities connected by $ m $ one-way roads. Initially, the $ i $ -th city has $ a_i $ messengers, and each messenger can freely move between cities following the existing roads. A messenger can carry a copy of the plan with him and inform the cities he visits, and can make unlimited copies for other messengers in the city he is currently in.\n\nAt the start, you will produce some number of plans and deliver them to messengers of your choice. Your goal is to make sure that every city is visited by a messenger with a plan. Find the smallest number of the plans you need to produce originally, so that the messengers will deliver them to every city, or determine that it is impossible to do so at all.\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 100 $ ). The description of the test cases follows.\n\nThe first line contains two integers $ n $ and $ m $ ( $ 2 \\le n \\le 200 $ , $ 1 \\le m \\le 800 $ ) — the number of cities and roads.\n\nThe second line contains $ n $ non-negative integers $ a_1, a_2, \\ldots, a_n $ ( $ 0 \\le a_{i} \\le n $ ) — the initial number of messengers in each city.\n\nEach of the following $ m $ lines contains two integers $ u $ and $ v $ ( $ 1 \\le u,v \\le n, u \\ne v $ ), indicating that there is a one-way road from city $ u $ to city $ v $ . The roads may repeat.\n\nIt is guaranteed that the sum of $ n $ over all test cases does not exceed $ 200 $ . It is guaranteed that the sum of $ m $ over all test cases does not exceed $ 800 $ .\n\nOutput\nOutput a single line containing a single integer — the smallest number of messengers you need to give a copy of the plan in the beginning, or $ -1 $ if it is not possible to inform all cities.\n\nExample 1\nInput\n2\n7 6\n2 1 0 1 2 3 4\n1 2\n1 3\n2 4\n2 5\n3 6\n3 7\n4 4\n1 1 1 1\n1 2\n1 3\n2 4\n3 4\nOutput\n2\n2"
+      }
+    ],
+    "loop_passes": 2
+  }
+}

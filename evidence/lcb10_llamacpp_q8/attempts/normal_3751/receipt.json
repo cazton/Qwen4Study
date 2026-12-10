@@ -1,0 +1,13 @@
+{
+  "seconds": 120.04437049999251,
+  "received_utc": "2026-12-09T12:37:19.458644+00:00",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 12452,
+    "prompt_tokens": 407,
+    "total_tokens": 12859,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

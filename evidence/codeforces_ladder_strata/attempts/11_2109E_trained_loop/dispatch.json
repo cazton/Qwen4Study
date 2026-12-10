@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-10T03:24:56.105382+00:00",
+  "arm": "trained_loop",
+  "problem": {
+    "display_number": 11,
+    "id": "2109E",
+    "name": "Binary String Wowee",
+    "rating": 2400,
+    "tags": [
+      "combinatorics",
+      "dp",
+      "strings"
+    ],
+    "problem_url": "https://codeforces.com/problemset/problem/2109/E",
+    "english_statement_url": "https://www.luogu.com.cn/problem/CF2109E",
+    "problem_record_sha256": "a85fa664ce7a2755d38b508a4b1d667c00577ab46e91d2c178b79981541fe585",
+    "test_archive_sha256": "43bd7c61042f652c18e6231030c1a3b5fe469fb93995bd201481d35cb152fd7f",
+    "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2109E.zip",
+    "archive_cases": 60,
+    "sample_cases": 1,
+    "samples_repeated_in_archive": 0
+  },
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nBinary String Wowee\n\nMouf is bored with themes, so he decided not to use any themes for this problem.\n\nYou are given a binary $ ^{\\text{∗}} $ string $ s $ of length $ n $ . You are to perform the following operation exactly $ k $ times:\n\n- select an index $ i $ ( $ 1 \\le i \\le n $ ) such that $ s_i = \\mathtt{0} $ ;\n- then flip $ ^{\\text{†}} $ each $ s_j $ for all indices $ j $ ( $ 1 \\le j \\le i $ ).\n\nYou need to count the number of possible ways to perform all $ k $ operations.\n\nSince the answer could be ginormous, print it modulo $ 998\\,244\\,353 $ .\n\nTwo sequences of operations are considered different if they differ in the index selected at any step.\n\n $ ^{\\text{∗}} $ A binary string is a string that consists only of the characters $ \\mathtt{0} $ and $ \\mathtt{1} $ .\n\n $ ^{\\text{†}} $ Flipping a binary character is changing it from $ \\mathtt{0} $ to $ \\mathtt{1} $ or vice versa.\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 100 $ ). The description of the test cases follows.\n\nThe first line of each test case contains two integers $ n $ and $ k $ ( $ 1 \\le k \\le n \\le 500 $ ) — the length of the binary string $ s $ and the number of times the operation must be performed, respectively.\n\nThe second line of each test case contains a binary string $ s $ of length $ n $ consisting of only characters $ \\mathtt{0} $ and $ \\mathtt{1} $ .\n\nIt is guaranteed that the sum of $ n $ does not exceed $ 500 $ over all test cases.\n\nOutput\nFor each test case, output a single integer — the number of ways you can perform exactly $ k $ operations, modulo $ 998\\,244\\,353 $ .\n\nExample 1\nInput\n5\n3 1\n010\n3 2\n000\n5 4\n01001\n8 8\n11001100\n20 20\n10010110101101010110\nOutput\n2\n3\n10\n27286\n915530405\n\nIn the first test case, here are all the possible sequences of operations:\n\n- $ \\mathtt{\\color{red}{0}10} \\xrightarrow{i = 1} \\mathtt{110} $\n- $ \\mathtt{\\color{red}{010}} \\xrightarrow{i = 3} \\mathtt{101} $\n\nIn the second test case, here are all the possible sequences of operations:\n\n- $ \\mathtt{\\color{red}{0}00} \\xrightarrow{i = 1} \\mathtt{\\color{red}{1}00} \\xrightarrow{i = 2} \\mathtt{010} $\n- $ \\mathtt{\\color{red}{0}00} \\xrightarrow{i = 1} \\mathtt{\\color{red}{1}00} \\xrightarrow{i = 3} \\mathtt{011} $\n- $ \\mathtt{\\color{red}{00}0} \\xrightarrow{i = 2} \\mathtt{\\color{red}{11}0} \\xrightarrow{i = 3} \\mathtt{001} $"
+      }
+    ],
+    "loop_passes": 2
+  }
+}

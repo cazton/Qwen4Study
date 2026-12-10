@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-10T06:48:19.064434+00:00",
+  "arm": "stock",
+  "problem": {
+    "display_number": 16,
+    "id": "2001E2",
+    "name": "Deterministic Heap (Hard Version)",
+    "rating": 2900,
+    "tags": [
+      "combinatorics",
+      "dp",
+      "trees"
+    ],
+    "problem_url": "https://codeforces.com/problemset/problem/2001/E2",
+    "english_statement_url": "https://www.luogu.com.cn/problem/CF2001E2",
+    "problem_record_sha256": "f91eae32b84608a2ba0c9e3890db723a596612c84f71f3abd331b476472918b8",
+    "test_archive_sha256": "949999747407962ffff276d82f7192c827898e9a86bd70774e4ee503caa0a7db",
+    "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2001E2.zip",
+    "archive_cases": 60,
+    "sample_cases": 3,
+    "samples_repeated_in_archive": 0
+  },
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nDeterministic Heap (Hard Version)\n\nThis is the hard version of the problem. The difference between the two versions is the definition of deterministic max-heap, time limit, and constraints on $ n $ and $ t $ . You can make hacks only if both versions of the problem are solved.\n\nConsider a perfect binary tree with size $ 2^n - 1 $ , with nodes numbered from $ 1 $ to $ 2^n-1 $ and rooted at $ 1 $ . For each vertex $ v $ ( $ 1 \\le v \\le 2^{n - 1} - 1 $ ), vertex $ 2v $ is its left child and vertex $ 2v + 1 $ is its right child. Each node $ v $ also has a value $ a_v $ assigned to it.\n\nDefine the operation $ \\mathrm{pop} $ as follows:\n\n1. initialize variable $ v $ as $ 1 $ ;\n2. repeat the following process until vertex $ v $ is a leaf (i.e. until $ 2^{n - 1} \\le v \\le 2^n - 1 $ ); \n  1. among the children of $ v $ , choose the one with the larger value on it and denote such vertex as $ x $ ; if the values on them are equal (i.e. $ a_{2v} = a_{2v + 1} $ ), you can choose any of them;\n  2. assign $ a_x $ to $ a_v $ (i.e. $ a_v := a_x $ );\n  3. assign $ x $ to $ v $ (i.e. $ v := x $ );\n3. assign $ -1 $ to $ a_v $ (i.e. $ a_v := -1 $ ).\n\nThen we say the $ \\mathrm{pop} $ operation is deterministic if there is a unique way to do such operation. In other words, $ a_{2v} \\neq a_{2v + 1} $ would hold whenever choosing between them.\n\nA binary tree is called a max-heap if for every vertex $ v $ ( $ 1 \\le v \\le 2^{n - 1} - 1 $ ), both $ a_v \\ge a_{2v} $ and $ a_v \\ge a_{2v + 1} $ hold.\n\nA max-heap is deterministic if the $ \\mathrm{pop} $ operation is deterministic to the heap when we do it for the first and the second time.\n\nInitially, $ a_v := 0 $ for every vertex $ v $ ( $ 1 \\le v \\le 2^n - 1 $ ), and your goal is to count the number of different deterministic max-heaps produced by applying the following operation $ \\mathrm{add} $ exactly $ k $ times:\n\n- Choose an integer $ v $ ( $ 1 \\le v \\le 2^n - 1 $ ) and, for every vertex $ x $ on the path between $ 1 $ and $ v $ , add $ 1 $ to $ a_x $ .\n\nTwo heaps are considered different if there is a node which has different values in the heaps.\n\nSince the answer might be large, print it modulo $ p $ .\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 50 $ ). The description of the test cases follows.\n\nThe first line of each test case contains three integers $ n, k, p $ ( $ 2 \\le n \\le 100 $ , $ 1 \\le k \\le 500 $ , $ 10^8 \\le p \\le 10^9 $ , $ p $ is a prime).\n\nIt is guaranteed that the sum of $ n $ does not exceed $ 100 $ and the sum of $ k $ over all test cases does not exceed $ 500 $ .\n\nOutput\nFor each test case, output a single line containing an integer: the number of different deterministic max-heaps produced by applying the aforementioned operation $ \\mathrm{add} $ exactly $ k $ times, modulo $ p $ .\n\nExample 1\nInput\n6\n2 1 998244353\n3 2 998244853\n3 3 998244353\n3 4 100000037\n4 2 100000039\n4 3 100000037\nOutput\n2\n12\n40\n100\n32\n224\n\nExample 2\nInput\n1\n100 500 100000037\nOutput\n66681128\n\nExample 3\nInput\n2\n87 63 100000037\n13 437 100000039\nOutput\n83566569\n54517140\n\nFor the first testcase, if we choose $ v = 1 $ and do the operation, we would have $ a = [1, 0, 0] $ , and since $ a_2 = a_3 $ , we can choose either of them when doing the first $ \\mathrm{pop} $ operation, so such heap is not a deterministic max-heap.\n\nAnd if we choose $ v = 2 $ , we would have $ a = [1, 1, 0] $ , during the first $ \\mathrm{pop} $ , the following would happen:\n\n- initialize $ v $ as $ 1 $\n- since $ a_{2v} > a_{2v + 1} $ , choose $ 2v $ as $ x $ , then $ x = 2 $\n- assign $ a_x $ to $ a_v $ , then $ a = [1, 1, 0] $\n- assign $ x $ to $ v $ , then $ v = 2 $\n- since $ v $ is a leaf, assign $ -1 $ to $ a_v $ , then $ a = [1, -1, 0] $\n\nAnd during the second $ \\mathrm{pop} $ , the following would happen:\n\n- initialize $ v $ as $ 1 $\n- since $ a_{2v} < a_{2v + 1} $ , choose $ 2v + 1 $ as $ x $ , then $ x = 3 $\n- assign $ a_x $ to $ a_v $ , then $ a = [0, -1, 0] $\n- assign $ x $ to $ v $ , then $ v = 3 $\n- since $ v $ is a leaf, assign $ -1 $ to $ a_v $ , then $ a = [0, -1, -1] $\n\nSince both the first and the second $ \\mathrm{pop} $ operation are deterministic, this is a deterministic max-heap. Also, if we choose $ v = 3 $ , $ a $ would be a deterministic max-heap, so the answer is $ 2 $ ."
+      }
+    ],
+    "loop_passes": 1
+  }
+}

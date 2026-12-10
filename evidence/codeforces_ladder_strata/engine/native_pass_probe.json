@@ -1,0 +1,142 @@
+{
+  "probe": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 192,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Explain in three short sentences why a heap and a balanced search tree are different. End with the word VERIFY."
+      }
+    ]
+  },
+  "request_modes": [
+    1,
+    2,
+    1
+  ],
+  "results": [
+    {
+      "finish": "length",
+      "answer": "A heap only enforces a weak parent–child ordering (each parent dominates its children), so its in-order traversal is not sorted and searching for an arbitrary key takes O(n) time. A balanced search tree enforces a total order across every node's subtrees, giving O(log n) search, insertion, deletion, plus range queries, predecessors, and sorted",
+      "reasoning": "The user wants three short sentences explaining why a heap and a balanced search tree are different, ending with the word VERIFY.\n\nKey differences: heap only orders parent-child (heap order), no ordering among siblings/subtrees, so search is O(n); BST maintains total order (inorder sorted), supports O(log n) search, insert, delete, and ordered iteration. Heaps support O(1) min/max access and are typically array-based with no pointers; balanced trees store keys with pointers and support predecessor/successor, range queries.\n\nThree short sentences. End with VERIFY.",
+      "usage": {
+        "prompt_tokens": 45,
+        "completion_tokens": 192,
+        "total_tokens": 237,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 119
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 7114.1,
+        "prompt_per_token_ms": 158.091,
+        "prompt_per_second": 6.3,
+        "predicted_n": 192,
+        "predicted_ms": 21490.8,
+        "predicted_per_token_ms": 111.931,
+        "predicted_per_second": 8.9,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "native_gen": [
+        {
+          "temperature": "1.0",
+          "top_p": "0.95",
+          "seed": "42",
+          "loop_passes": "1"
+        }
+      ],
+      "cached_tokens": 0
+    },
+    {
+      "finish": "length",
+      "answer": "A heap keeps only a partial order",
+      "reasoning": "The user wants three short sentences explaining why a heap and a balanced search tree are different, ending with the word VERIFY.\n\nKey differences: heap only has partial ordering (parent ≤ children), no ordering among siblings or across subtrees, so search is O(n); BST has total order (left < node < right), enabling O(log n) search. Heap supports O(1) access to min/max and is used for priority queues/heapsort; BST supports ordered operations (in-order traversal, range queries, predecessor/successor). Heaps are usually stored compactly in arrays; balanced trees need pointers or more structure.\n\nThree short sentences, then end with VERIFY.\n\nI should end with the word VERIFY — probably as the last word. Let me make it natural-ish: end the third sentence and then \"VERIFY\". Instruction: \"End with the word VERIFY.\" So the final token should be VERIFY.",
+      "usage": {
+        "prompt_tokens": 45,
+        "completion_tokens": 192,
+        "total_tokens": 237,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 185
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 182.6,
+        "prompt_per_token_ms": 4.058,
+        "prompt_per_second": 246.4,
+        "predicted_n": 192,
+        "predicted_ms": 19782.9,
+        "predicted_per_token_ms": 103.036,
+        "predicted_per_second": 9.7,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "native_gen": [
+        {
+          "temperature": "1.0",
+          "top_p": "0.95",
+          "seed": "42",
+          "loop_passes": "2"
+        }
+      ],
+      "cached_tokens": 0
+    },
+    {
+      "finish": "length",
+      "answer": "A heap only enforces a weak parent–child ordering (each parent dominates its children), so its in-order traversal is not sorted and searching for an arbitrary key takes O(n) time. A balanced search tree enforces a total order across every node's subtrees, giving O(log n) search, insertion, deletion, plus range queries, predecessors, and sorted",
+      "reasoning": "The user wants three short sentences explaining why a heap and a balanced search tree are different, ending with the word VERIFY.\n\nKey differences: heap only orders parent-child (heap order), no ordering among siblings/subtrees, so search is O(n); BST maintains total order (inorder sorted), supports O(log n) search, insert, delete, and ordered iteration. Heaps support O(1) min/max access and are typically array-based with no pointers; balanced trees store keys with pointers and support predecessor/successor, range queries.\n\nThree short sentences. End with VERIFY.",
+      "usage": {
+        "prompt_tokens": 45,
+        "completion_tokens": 192,
+        "total_tokens": 237,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 119
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 45,
+        "prompt_ms": 123.8,
+        "prompt_per_token_ms": 2.751,
+        "prompt_per_second": 363.5,
+        "predicted_n": 192,
+        "predicted_ms": 1833.6,
+        "predicted_per_token_ms": 9.55,
+        "predicted_per_second": 104.7,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "native_gen": [
+        {
+          "temperature": "1.0",
+          "top_p": "0.95",
+          "seed": "42",
+          "loop_passes": "1"
+        }
+      ],
+      "cached_tokens": 0
+    }
+  ],
+  "stock_repeat_matches": true,
+  "trained_loop_differs": true,
+  "no_mode_switch_prefix_reuse": true,
+  "utc": "2026-12-10T01:58:39.477982+00:00"
+}

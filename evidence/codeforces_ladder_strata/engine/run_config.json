@@ -1,0 +1,25 @@
+{
+  "exe": "/opt/qwen4study/strata/engine/strata-q4-lite",
+  "cwd": "/opt/qwen4study/strata",
+  "arch": "qwen4exp_q4_lite",
+  "backend": "cuda",
+  "tokenizer": "/opt/qwen4study/strata/tokenizer",
+  "model_name": "qwen4-35b-a3b-ultra",
+  "engine_ready_s": 600,
+  "args": [
+    "--model",
+    "/opt/qwen4study/strata/Qwen4-35B-A3B-Ultra.strata",
+    "--ple-gguf",
+    "/opt/qwen4study/strata/Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx",
+    "163840"
+  ],
+  "qwen4_loop": "/opt/qwen4study/strata/Qwen4-35B-A3B-Loop.safetensors",
+  "drafting": "off",
+  "effort": "high",
+  "thinking": "on",
+  "open_browser": false,
+  "fit_max_tokens": false,
+  "host": "127.0.0.1",
+  "port": 48833
+}

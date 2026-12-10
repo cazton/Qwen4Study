@@ -1,0 +1,8 @@
+cache/
+runs/
+.venv/
+LiveCodeBench/
+__pycache__/
+*.pyc
+*.pending
+.DS_Store

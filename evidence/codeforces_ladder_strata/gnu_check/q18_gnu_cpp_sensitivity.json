@@ -1,0 +1,28 @@
+{
+  "role": "Supplemental portability diagnostic; primary grades and stopping rule unchanged",
+  "question": "2046D",
+  "compiler": "g++-15 (Homebrew GCC 15.1.0) 15.1.0",
+  "primary_verdicts": {
+    "stock": "compile_error",
+    "trained_loop": "compile_error"
+  },
+  "gnu_grades_of_unchanged_code": {
+    "stock": {
+      "pass": false,
+      "available_hidden_cases": 60,
+      "hidden_cases_passed": 0,
+      "public_cases_passed": 0,
+      "case_kind": "public",
+      "case_index": 1,
+      "verdict": "wrong_answer"
+    },
+    "trained_loop": {
+      "pass": false,
+      "available_hidden_cases": 60,
+      "hidden_cases_passed": 0,
+      "public_cases_passed": 0,
+      "verdict": "compile_error",
+      "compiler_diagnostics": "/tmp/qwen4_grade_XXXXXXXX/submission.cpp: In function 'bool check(const std::vector<char>&, int, int)':\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:61:27: error: 'mu' was not declared in this scope\n   61 |         addEdge(gen,s,(ll)mu[s]);\n      |                           ^~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:65:37: error: 'class std::vector<int>' has no member named 'first'\n   65 |     for(auto &pr : cadj) addEdge(pr.first,pr.second,(ll)1000000);\n      |                                     ^~~~~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:65:46: error: 'class std::vector<int>' has no member named 'second'\n   65 |     for(auto &pr : cadj) addEdge(pr.first,pr.second,(ll)1000000);\n      |                                              ^~~~~~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:82:35: error: assignment of read-only location '(& force)->std::vector<char>::operator[](((std::vector<char>::size_type)s))'\n   82 |     for(int s=1;s<=n;s++) force[s]=(force[s]||nf[s])?1:0;\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:90:28: error: 'mu' was not declared in this scope\n   90 |         addEdge(gen2,s,(ll)mu[s]);\n      |                            ^~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:94:37: error: 'class std::vector<int>' has no member named 'first'\n   94 |     for(auto &pr : cadj) addEdge(pr.first,pr.second,(ll)1000000);\n      |                                     ^~~~~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:94:46: error: 'class std::vector<int>' has no member named 'second'\n   94 |     for(auto &pr : cadj) addEdge(pr.first,pr.second,(ll)1000000);\n      |                                              ^~~~~~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:97:29: error: no matching function for call to 'std::vector<char>::assign(int, int) const'\n   97 |     if(used<=K) force.assign(n+1,0);\n      |                 ~~~~~~~~~~~~^~~~~~~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:97:29: note: there are 3 candidates\nIn file included from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/vector:68,\n                 from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/functional:66,\n                 from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/aarch64-apple-darwin24/bits/stdc++.h:55,\n                 from /tmp/qwen4_grade_XXXXXXXX/submission.cpp:1:\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_vector.h:875:7: note: candidate 1: 'void std::vector<_Tp, _Alloc>::assign(size_type, const value_type&) [with _Tp = char; _Alloc = std::allocator<char>; size_type = long unsigned int; value_type = char]' (near match)\n  875 |       assign(size_type __n, const value_type& __val)\n      |       ^~~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_vector.h:875:7: note: passing 'const std::vector<char>*' as 'this' argument discards qualifiers\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_vector.h:895:9: note: candidate 2: 'template<class _InputIterator, class> void std::vector<_Tp, _Alloc>::assign(_InputIterator, _InputIterator) [with <template-parameter-2-2> = _InputIterator; _Tp = char; _Alloc = std::allocator<char>]'\n  895 |         assign(_InputIterator __first, _InputIterator __last)\n      |         ^~~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_vector.h:895:9: note: template argument deduction/substitution failed:\nIn file included from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algobase.h:65,\n                 from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/algorithm:62,\n                 from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/aarch64-apple-darwin24/bits/stdc++.h:53:\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_iterator_base_types.h: In substitution of 'template<class _InIter> using std::_RequireInputIter = std::__enable_if_t<((bool)std::is_convertible<typename std::iterator_traits<_Iterator>::iterator_category, std::input_iterator_tag>::value)> [with _InIter = int]':\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_vector.h:892:9:   required from here\n  892 |                typename = std::_RequireInputIter<_InputIterator>>\n      |                ^~~~~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_iterator_base_types.h:254:57: error: no type named 'iterator_category' in 'struct std::iterator_traits<int>'\n  254 |                                    input_iterator_tag>::value>;\n      |                                                         ^~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_vector.h:922:7: note: candidate 3: 'void std::vector<_Tp, _Alloc>::assign(std::initializer_list<_Tp>) [with _Tp = char; _Alloc = std::allocator<char>]'\n  922 |       assign(initializer_list<value_type> __l)\n      |       ^~~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_vector.h:922:7: note: candidate expects 1 argument, 2 provided\n"
+    }
+  }
+}

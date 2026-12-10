@@ -1,0 +1,343 @@
+{
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nCycling (Easy Version)\n\nThis is the easy version of the problem. The difference between the versions is that in this version, $ 1\\le n\\le 5\\cdot 10^3 $ and you don't need to output the answer for each prefix. You can hack only if you solved all versions of this problem.\n\nLeo works as a programmer in the city center, and his lover teaches at a high school in the suburbs. Every weekend, Leo would ride his bike to the suburbs to spend a nice weekend with his lover.\n\nThere are $ n $ cyclists riding in front of Leo on this road right now. They are numbered $ 1 $ , $ 2 $ , $ \\ldots $ , $ n $ from front to back. Initially, Leo is behind the $ n $ -th cyclist. The $ i $ -th cyclist has an agility value $ a_i $ .\n\nLeo wants to get ahead of the $ 1 $ -st cyclist. Leo can take the following actions as many times as he wants:\n\n- Assuming that the first person in front of Leo is cyclist $ i $ , he can go in front of cyclist $ i $ for a cost of $ a_i $ . This puts him behind cyclist $ i - 1 $ .\n- Using his super powers, swap $ a_i $ and $ a_j $ ( $ 1\\le i < j\\le n $ ) for a cost of $ (j - i) $ .\n\nLeo wants to know the minimum cost to get in front of the $ 1 $ -st cyclist. Here you only need to print the answer for the whole array, i.e. $ [a_1, a_2, \\ldots, a_n] $ .\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 10^3 $ ). The description of the test cases follows.\n\nThe first line of each test case contains a positive integer $ n $ ( $ 1 \\leq n \\leq 5\\cdot 10^3 $ ), representing the number of the cyclists.\n\nThe second line of each test case contains $ n $ integers $ a_1, \\ldots, a_n $ ( $ 1 \\leq a_i \\leq 10^9 $ ).\n\nIt is guaranteed that the sum of $ n $ over all test cases does not exceed $ 5\\cdot 10^3 $ .\n\nOutput\nFor each test case, print one integer representing the minimum cost for Leo to go from behind the $ n $ -th cyclist to in front of the $ 1 $ -st cyclist.\n\nExample 1\nInput\n4\n3\n1 2 4\n4\n1 1 1 1\n2\n1 2\n4\n4 1 3 2\nOutput\n7\n4\n3\n8\n\nIn the first test case, one possible way to move from the position behind the $ n $ -th cyclist to the position in front of the $ 1 $ -st cyclist is:\n\n- Leo swaps $ a_2 $ $ (i=2) $ and $ a_3 $ $ (j=3) $ , then the array becomes $ [1,4,2] $ ; it costs $ j-i=3-2=1 $ .\n- Leo is behind the $ 3 $ -rd cyclist and moves behind the $ 2 $ -nd cyclist; it costs $ a_3=2 $ .\n- Leo swaps $ a_1 $ $ (i=1) $ and $ a_2 $ $ (j=2) $ , then the array becomes $ [4,1,2] $ ; it costs $ j-i=2-1=1 $ .\n- Leo is behind the $ 2 $ -nd cyclist and moves behind the $ 1 $ -st cyclist; it costs $ a_2=1 $ .\n- Leo swaps $ a_1 $ $ (i=1) $ and $ a_2 $ $ (j=2) $ , then the array becomes $ [1,4,2] $ ; it costs $ j-i=2-1=1 $ .\n- Leo moves ahead of the $ 1 $ -st cyclist; it costs $ a_1=1 $ .\n\nSo the total cost is $ 1+2+1+1+1+1=7 $ . It can be proved that $ 7 $ is the minimum cost.\n\nIn the second test case, to move ahead of the $ 1 $ -st cyclist from the position behind the $ n $ -th cyclist, Leo should not swap anyone's agility value. The total cost is $ 1+1+1+1=4 $ ."
+      }
+    ]
+  },
+  "provenance": {
+    "source_url": "https://www.luogu.com.cn/problem/CF2107F1",
+    "original_problem_url": "https://codeforces.com/problemset/problem/2107/F1",
+    "statement": {
+      "name": "Cycling (Easy Version)",
+      "background": "",
+      "description": "This is the easy version of the problem. The difference between the versions is that in this version, $ 1\\le n\\le 5\\cdot 10^3 $ and you don't need to output the answer for each prefix. You can hack only if you solved all versions of this problem.\n\nLeo works as a programmer in the city center, and his lover teaches at a high school in the suburbs. Every weekend, Leo would ride his bike to the suburbs to spend a nice weekend with his lover.\n\nThere are $ n $ cyclists riding in front of Leo on this road right now. They are numbered $ 1 $ , $ 2 $ , $ \\ldots $ , $ n $ from front to back. Initially, Leo is behind the $ n $ -th cyclist. The $ i $ -th cyclist has an agility value $ a_i $ .\n\nLeo wants to get ahead of the $ 1 $ -st cyclist. Leo can take the following actions as many times as he wants:\n\n- Assuming that the first person in front of Leo is cyclist $ i $ , he can go in front of cyclist $ i $ for a cost of $ a_i $ . This puts him behind cyclist $ i - 1 $ .\n- Using his super powers, swap $ a_i $ and $ a_j $ ( $ 1\\le i < j\\le n $ ) for a cost of $ (j - i) $ .\n\nLeo wants to know the minimum cost to get in front of the $ 1 $ -st cyclist. Here you only need to print the answer for the whole array, i.e. $ [a_1, a_2, \\ldots, a_n] $ .",
+      "formatI": "Each test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 10^3 $ ). The description of the test cases follows.\n\nThe first line of each test case contains a positive integer $ n $ ( $ 1 \\leq n \\leq 5\\cdot 10^3 $ ), representing the number of the cyclists.\n\nThe second line of each test case contains $ n $ integers $ a_1, \\ldots, a_n $ ( $ 1 \\leq a_i \\leq 10^9 $ ).\n\nIt is guaranteed that the sum of $ n $ over all test cases does not exceed $ 5\\cdot 10^3 $ .",
+      "formatO": "For each test case, print one integer representing the minimum cost for Leo to go from behind the $ n $ -th cyclist to in front of the $ 1 $ -st cyclist.",
+      "hint": "In the first test case, one possible way to move from the position behind the $ n $ -th cyclist to the position in front of the $ 1 $ -st cyclist is:\n\n- Leo swaps $ a_2 $ $ (i=2) $ and $ a_3 $ $ (j=3) $ , then the array becomes $ [1,4,2] $ ; it costs $ j-i=3-2=1 $ .\n- Leo is behind the $ 3 $ -rd cyclist and moves behind the $ 2 $ -nd cyclist; it costs $ a_3=2 $ .\n- Leo swaps $ a_1 $ $ (i=1) $ and $ a_2 $ $ (j=2) $ , then the array becomes $ [4,1,2] $ ; it costs $ j-i=2-1=1 $ .\n- Leo is behind the $ 2 $ -nd cyclist and moves behind the $ 1 $ -st cyclist; it costs $ a_2=1 $ .\n- Leo swaps $ a_1 $ $ (i=1) $ and $ a_2 $ $ (j=2) $ , then the array becomes $ [1,4,2] $ ; it costs $ j-i=2-1=1 $ .\n- Leo moves ahead of the $ 1 $ -st cyclist; it costs $ a_1=1 $ .\n\nSo the total cost is $ 1+2+1+1+1+1=7 $ . It can be proved that $ 7 $ is the minimum cost.\n\nIn the second test case, to move ahead of the $ 1 $ -st cyclist from the position behind the $ n $ -th cyclist, Leo should not swap anyone's agility value. The total cost is $ 1+1+1+1=4 $ .",
+      "locale": "en"
+    },
+    "samples": [
+      [
+        "4\n3\n1 2 4\n4\n1 1 1 1\n2\n1 2\n4\n4 1 3 2",
+        "7\n4\n3\n8"
+      ]
+    ],
+    "limits": {
+      "time": [
+        2000
+      ],
+      "memory": [
+        256000
+      ]
+    },
+    "matched_samples": 0,
+    "source_html_sha256": "c10a992a2e2bf211cd050f23cafb7bde1a2801aadc3c608dca012a0ebe15c5f7"
+  },
+  "case_hashes": [
+    {
+      "number": 1,
+      "input_sha256": "322c4b4a8d3b0b2d0057d59d657698e234c8368fabd26fa53006865b6ad55cbb",
+      "expected_sha256": "b0c6e267eef40d55e81bebea059967349b1f881ef5f6890cbb9ee89004594dce"
+    },
+    {
+      "number": 2,
+      "input_sha256": "d9d51a2f6db7668fb0eed6678975e05809b5c49d72c031182002be70ebeee588",
+      "expected_sha256": "5a2d991e4510764d8e31c01fde4822c53e679b7178b649db5745266700d23b1f"
+    },
+    {
+      "number": 3,
+      "input_sha256": "6ae20329f81995779fc998c0b5fcf6dfede09966c32579fcd11601c2f4a6554b",
+      "expected_sha256": "fe63adc9ffe63c7b1906a25d64c1d01bc2cace3628e8c858a56253e510b79fa6"
+    },
+    {
+      "number": 4,
+      "input_sha256": "b5889229e74ee64096aaaacd0ad9c7a4d3f33bd43888a0f3b8c8ca2457f230f1",
+      "expected_sha256": "350728a2a9c8a2c78dbac89dae70856d59e8690634db1292891fb9118c57d7a5"
+    },
+    {
+      "number": 5,
+      "input_sha256": "2171d0e97e2c587bb30732e6df3da7bee8244011b729bae10e005cf1a08abdbe",
+      "expected_sha256": "b2c2dbf85011b2bd0a2212c2a9ddb2b66f9ae4cee3379412dedafa8f5ced457f"
+    },
+    {
+      "number": 6,
+      "input_sha256": "530d794680f847d7550deb6ce23a0d3628a7fc383dc542122ce799864ed7d9e6",
+      "expected_sha256": "d32c39466beb8de20e87e28e831abcec408ffabbc8c7f9ddb0740990a96e57ab"
+    },
+    {
+      "number": 7,
+      "input_sha256": "99fc34f2caea96f6d914b87834220541abf7bf6136e4150d71e31e95abed6349",
+      "expected_sha256": "0bac6d864a9c387f29f5320799c26e4f132257493aa842f511f21aa3498caaf5"
+    },
+    {
+      "number": 8,
+      "input_sha256": "5ab9db5d5cff22e23932936dd351d94330b4f1cc9dcd730094d5f0644fa2fc4c",
+      "expected_sha256": "5839eb6cb3f91614f405ddf85b7472a5dd5f78a92718e664f040c894baf6910e"
+    },
+    {
+      "number": 9,
+      "input_sha256": "6b6bcbfa4d082deab3fce446c4620a43b83138ad727c3b9d06b32c3afd6b238f",
+      "expected_sha256": "acc525145b3e97ff21ee4a0327990f35a7e72ced7885ce3634d442ea80c185fd"
+    },
+    {
+      "number": 10,
+      "input_sha256": "bf82c5a60610545f941b565ce367834bd80e7bc73da91a9c76cbb27f49ff03f2",
+      "expected_sha256": "1587b002bb78f564f4750a24d06ed64b4486c9c659c9def7645108be2ade01c7"
+    },
+    {
+      "number": 11,
+      "input_sha256": "70e31e394dfcb823c3b566b9b332c33d74494f047e6cc8ea0d4a6fcf6b8bbcbe",
+      "expected_sha256": "9e49aed472a42ccdf0a5126f4bf9744e3ff0ff369d62628aeab9c62f6981ce90"
+    },
+    {
+      "number": 12,
+      "input_sha256": "c85e3665f01697b9ce0157d6d58767c24ed5f0664e6ce12eb1d9c55c24232b68",
+      "expected_sha256": "46dbd1d2d9f09601db8a72068831aaadf07ef12bf232c4eed50a43e5b9ffc350"
+    },
+    {
+      "number": 13,
+      "input_sha256": "e9bb133fdfe0449c4b7fb5f4c5d08a8fca5aefeb37bf69ae6f184ab9ff3152f7",
+      "expected_sha256": "39d4c12deeda00e739ac6a969e409bb19a737c745370ca909518584fe5327a7a"
+    },
+    {
+      "number": 14,
+      "input_sha256": "e7ca5c12f92a1cd394fe0e879376689ba73c5430a754c22060ef009f6ef084ba",
+      "expected_sha256": "6db12c0a904838d0886720723815b62b94abc0cd24493d66f8705c73717ead9a"
+    },
+    {
+      "number": 15,
+      "input_sha256": "98ef693edd31aaae31dcbaf71310d7c149bd9c085426b4fb72d17d026f8f2179",
+      "expected_sha256": "8af7c81b0bcfdc8339fc75adc9ac8c248ec85b6f057bb741d889e1680b17ef38"
+    },
+    {
+      "number": 16,
+      "input_sha256": "c92ba71b27af2a222c7c39945ba05fb3109798fe67f60addc528cc64ce147a1d",
+      "expected_sha256": "16dca4f97b5a8343236da4d59fd7497ec3858041273f33455c852e4d83c4defe"
+    },
+    {
+      "number": 17,
+      "input_sha256": "1640058d32f99d54e24673d4d3133da3cf7b8ad7bbedb315e8ce7f3d7360b5a1",
+      "expected_sha256": "a852253e72caf8d3681fb4d24c495b160ed5fea0d418139f60d232044f271d41"
+    },
+    {
+      "number": 18,
+      "input_sha256": "da66ad35cfd5bb669069db1f223cc71f9dc4fa59eda230fa9548e555d5cd99c9",
+      "expected_sha256": "26c7bcfaad962994516cd43284ecbb2ab83877ad74dd9403616f1bea93a86d9e"
+    },
+    {
+      "number": 19,
+      "input_sha256": "f0e5c552401f9ded15cd7db13fad0077d4f4c64f60ae3da8edae073eb938d059",
+      "expected_sha256": "96815918fcdd3043a495d557c0f76c48cbab6d9519c90ba42c0fc33636c1f849"
+    },
+    {
+      "number": 20,
+      "input_sha256": "76ce1afe51d60e2ffae25fa5cabe3c890a62d9688e2556a0b501900ef6fb0507",
+      "expected_sha256": "65a7962521aaeb16f7f285b500b5a0978e60384b36c1099def31512e982d79ee"
+    },
+    {
+      "number": 21,
+      "input_sha256": "f64f697cd31519185cb026936058a316bfb508adec034f6bdc65d92bebf4f146",
+      "expected_sha256": "4762d2d5ef24a7aada856fc252e91ea86119ae5d7077c07049ffb3754fda0147"
+    },
+    {
+      "number": 22,
+      "input_sha256": "cf4ef9c916a22c23ec8dfafdc73f8154195abaec0daa5d41c6a49981e685cd23",
+      "expected_sha256": "ae2148935ae6cc604d095484db5c1f53ed7ef2776fd98fd932bd8163ed23692e"
+    },
+    {
+      "number": 23,
+      "input_sha256": "7376d9213f22657a9568a7f8bc9dbbe3558b5009a8dd952534505a041a7908ca",
+      "expected_sha256": "8ef861a5b1fbc0ef577860bee3c7ee92112718c31a90eb055a8d6ff0726c3caa"
+    },
+    {
+      "number": 24,
+      "input_sha256": "662577d45beda8c405cfef20bfa22cadcc05e51f7a9a1480e8a1f367c70c4bd8",
+      "expected_sha256": "e2103ec87256291c08fb20dd264c237fa271f0e4f69982ee3cab0c92445d9adf"
+    },
+    {
+      "number": 25,
+      "input_sha256": "e51888e9ba18671a14b529f9563bc0d42947ec1e380960a42558609fccfaf36b",
+      "expected_sha256": "84b9399ba1ce23f356e882a473805faf9794dc028784335029fadc1a74909339"
+    },
+    {
+      "number": 26,
+      "input_sha256": "97b7f431066e6bfcb2bbfc48d93f4990d76b86c308ccc2866b23a846b9fe2a4a",
+      "expected_sha256": "5ca6106855ec5c947673f6d1a0dd0be9aabb3bf074e6cf57bdc14e5fefed8691"
+    },
+    {
+      "number": 27,
+      "input_sha256": "386e6d6ecd19e8c06a2330dd8b83f27419107bf538856c435cd934c62bae9b61",
+      "expected_sha256": "12773fea9e99b880a17efdc6a46b4838f2353a64af6b6a63078b576da3ce007d"
+    },
+    {
+      "number": 28,
+      "input_sha256": "ddf51706eb92c3bf50c6347446bd3eea05ce841d2354728b576c5f8ab63913b6",
+      "expected_sha256": "cc3069eda3c9308f8fb9ccfc7a0e88df394ed394f1c4a52a6ee0d821ffa1a219"
+    },
+    {
+      "number": 29,
+      "input_sha256": "8b2b833c5277413c499186a43eefbd992cb9db930d1e21b9f69bb138b71652bf",
+      "expected_sha256": "aed18ff32ae6b4e15bd21327e15785477453f2ab2183438c8f0fa4cde5db4ad1"
+    },
+    {
+      "number": 30,
+      "input_sha256": "5e90fbdadbe0c0cbb226ae3791d1898fa6c5e1a088f6b1dc1554a3057596bdc0",
+      "expected_sha256": "0d5f5787265adcabadcbe5607a8f7c8d13c872e066e8b127e7d699437caeecf7"
+    },
+    {
+      "number": 31,
+      "input_sha256": "bc918df98fcf82876fc23c689a259970402d02382e4b34f6577f896b09d29016",
+      "expected_sha256": "abd5024dd3395a75bd7fb384626fc9fca82c63c7f2819cc638bfdc4470047189"
+    },
+    {
+      "number": 32,
+      "input_sha256": "ccce065269620747ca153e9a430d44b175cdc1f7e0958741b567250a1d6b1d95",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 33,
+      "input_sha256": "c168c56caa0b795b60df9858c6e36367e8f7ea141ef1cd20ce01ad298278a4b1",
+      "expected_sha256": "56a148f231a672a2d817c3bd33c46f5017b18d952844da56bce5adb2d689caca"
+    },
+    {
+      "number": 34,
+      "input_sha256": "68a210118252fc48c04e9536a98ede46400689c86131e5de1526696f3230ea61",
+      "expected_sha256": "2c25b0229e4239571dc6e1fdf4ec4764b82611a0f3c02e677557353d019b9590"
+    },
+    {
+      "number": 35,
+      "input_sha256": "e51888e9ba18671a14b529f9563bc0d42947ec1e380960a42558609fccfaf36b",
+      "expected_sha256": "84b9399ba1ce23f356e882a473805faf9794dc028784335029fadc1a74909339"
+    },
+    {
+      "number": 36,
+      "input_sha256": "add4d00c3bd63fa1e653b6e47e1ddd4d984f11a5616da37f3ccae577c19edffc",
+      "expected_sha256": "22c499ec2ceb30f97473ff0d917ddd9bcf9025bf90bec9b4366ebc3a173762c8"
+    },
+    {
+      "number": 37,
+      "input_sha256": "57935581c9f65d46d3b83e9cd35cd86bb5ad4c9f39b68bbeab6d24e00ebcdcb9",
+      "expected_sha256": "5ce7f8a1a8e521d3bb2c64d778d267b0d0eae9c91a35a65fb8751a244e92b7ce"
+    },
+    {
+      "number": 38,
+      "input_sha256": "ddf51706eb92c3bf50c6347446bd3eea05ce841d2354728b576c5f8ab63913b6",
+      "expected_sha256": "cc3069eda3c9308f8fb9ccfc7a0e88df394ed394f1c4a52a6ee0d821ffa1a219"
+    },
+    {
+      "number": 39,
+      "input_sha256": "32afe50faaaf72a42db1bb88ae50bb7695e9662ac9d282da1525dc4386121407",
+      "expected_sha256": "98361b73e395b176933d345d49b42d8d4bd135223238bad3dc118aeb4a6f3c9b"
+    },
+    {
+      "number": 40,
+      "input_sha256": "417143e5a959868173272d1049223eddc8cc6b989c0dca623c529fc747c36a4c",
+      "expected_sha256": "15a19e583a53da01b2fe8d516339e64fca85f4cf73a54e4bbb9023e65207c419"
+    },
+    {
+      "number": 41,
+      "input_sha256": "ee31c469e036057d548e89272e8cc4f1a4ee402e6855520050206ae0ff4a5b94",
+      "expected_sha256": "3398707d36d5a0ad82d0f4473f95271e50a1bcd9881949ba5a937c9445af3cec"
+    },
+    {
+      "number": 42,
+      "input_sha256": "328e6e9140b29fd2b6d1f73778cbe8e1e4cc13c7aab6105d1e9e222a662c2a4d",
+      "expected_sha256": "0650139815b7c04947d735ef1a1d48a0995968b71939756b47a42aebd313ff59"
+    },
+    {
+      "number": 43,
+      "input_sha256": "4e51c8b0b810c62f707d5877f51a42a6e87f2e3baa11c466b549e43d6bb56fe6",
+      "expected_sha256": "8c8de4b96ac38827af2346c17c59e238bf6e462d940c31c0ce2d4700ad28f706"
+    },
+    {
+      "number": 44,
+      "input_sha256": "63058f9c3e8d9c9ed198d01bd7eccec0823e8de22a297d803b54cb02883c38fb",
+      "expected_sha256": "8e6af0c46e2bc158859e1723fb2cc6ed7008a2db647cafe73f68928afc40f8fb"
+    },
+    {
+      "number": 45,
+      "input_sha256": "ddf51706eb92c3bf50c6347446bd3eea05ce841d2354728b576c5f8ab63913b6",
+      "expected_sha256": "cc3069eda3c9308f8fb9ccfc7a0e88df394ed394f1c4a52a6ee0d821ffa1a219"
+    },
+    {
+      "number": 46,
+      "input_sha256": "aa1fc8f55ac3bf3409b6f9146bbe98695f5b5f6c14e54ba32c253372ee39d4b9",
+      "expected_sha256": "10109f69f6448cfa3286dc5773b871fa127184bfbf2779a299cf3f60f6f00ddd"
+    },
+    {
+      "number": 47,
+      "input_sha256": "9ee8257088b99a64197e51872d66573fba0a88759906fb992160f8b5f7470332",
+      "expected_sha256": "de05786f65195750f32d2551552903d9c1db93c39924c93e8f93b5fd9969547d"
+    },
+    {
+      "number": 48,
+      "input_sha256": "5e90fbdadbe0c0cbb226ae3791d1898fa6c5e1a088f6b1dc1554a3057596bdc0",
+      "expected_sha256": "0d5f5787265adcabadcbe5607a8f7c8d13c872e066e8b127e7d699437caeecf7"
+    },
+    {
+      "number": 49,
+      "input_sha256": "8154743f03c30e6e20e501a71d15564786e6974c70314ddc040931ccc587c5c8",
+      "expected_sha256": "3335c115cb9c101a6a5165dfc1281b619aa675015bc68362c08918026492acc0"
+    },
+    {
+      "number": 50,
+      "input_sha256": "580bb40c6f9111776f2cb388f03ac0b6a8e0b596fc922fdeca07047c750f2fa6",
+      "expected_sha256": "0196202e7c80a66995fa0835d3a002514c27027d8ba106440f77f8b848aa4875"
+    },
+    {
+      "number": 51,
+      "input_sha256": "ee31c469e036057d548e89272e8cc4f1a4ee402e6855520050206ae0ff4a5b94",
+      "expected_sha256": "3398707d36d5a0ad82d0f4473f95271e50a1bcd9881949ba5a937c9445af3cec"
+    },
+    {
+      "number": 52,
+      "input_sha256": "4e51c8b0b810c62f707d5877f51a42a6e87f2e3baa11c466b549e43d6bb56fe6",
+      "expected_sha256": "8c8de4b96ac38827af2346c17c59e238bf6e462d940c31c0ce2d4700ad28f706"
+    },
+    {
+      "number": 53,
+      "input_sha256": "63058f9c3e8d9c9ed198d01bd7eccec0823e8de22a297d803b54cb02883c38fb",
+      "expected_sha256": "8e6af0c46e2bc158859e1723fb2cc6ed7008a2db647cafe73f68928afc40f8fb"
+    },
+    {
+      "number": 54,
+      "input_sha256": "153bc88776a97e8021629f9be0796eaa0c367f573d775d4d381f863e5178a75b",
+      "expected_sha256": "11b35e47486b010e1cfcacfad67164b0ca8fccd4776e2114780f1ec289655e9b"
+    },
+    {
+      "number": 55,
+      "input_sha256": "aa1fc8f55ac3bf3409b6f9146bbe98695f5b5f6c14e54ba32c253372ee39d4b9",
+      "expected_sha256": "10109f69f6448cfa3286dc5773b871fa127184bfbf2779a299cf3f60f6f00ddd"
+    },
+    {
+      "number": 56,
+      "input_sha256": "cfd00d5f25593d58a1752020f511f8d9658a72aa95b6690ec7b10530187e5142",
+      "expected_sha256": "c41c64ef407bf222968822b03205813b0d987ae05c06b7c1a765957ed5e02661"
+    },
+    {
+      "number": 57,
+      "input_sha256": "417143e5a959868173272d1049223eddc8cc6b989c0dca623c529fc747c36a4c",
+      "expected_sha256": "15a19e583a53da01b2fe8d516339e64fca85f4cf73a54e4bbb9023e65207c419"
+    },
+    {
+      "number": 58,
+      "input_sha256": "22fa922250fcb44cd8c2e29310e848c497214896a2c057811080497c202dafc9",
+      "expected_sha256": "4f25226938903c287ff10242d32d4a59469501138b86da293ff79598601fb83f"
+    },
+    {
+      "number": 59,
+      "input_sha256": "293830c8be6baba149d9bc3d793fe721567081f2fb210b4d0e5d2eb455ab59f6",
+      "expected_sha256": "c41c64ef407bf222968822b03205813b0d987ae05c06b7c1a765957ed5e02661"
+    }
+  ]
+}

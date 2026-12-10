@@ -1,0 +1,25 @@
+{
+  "role": "Supplemental portability diagnostic; primary grades and stopping rule unchanged",
+  "question": "2109E",
+  "compiler": "g++-15 (Homebrew GCC 15.1.0) 15.1.0",
+  "primary_verdicts": {
+    "stock": "compile_error",
+    "trained_loop": "compile_error"
+  },
+  "gnu_grades_of_unchanged_code": {
+    "stock": {
+      "pass": true,
+      "available_hidden_cases": 60,
+      "hidden_cases_passed": 60,
+      "public_cases_passed": 1,
+      "verdict": "pass"
+    },
+    "trained_loop": {
+      "pass": true,
+      "available_hidden_cases": 60,
+      "hidden_cases_passed": 60,
+      "public_cases_passed": 1,
+      "verdict": "pass"
+    }
+  }
+}

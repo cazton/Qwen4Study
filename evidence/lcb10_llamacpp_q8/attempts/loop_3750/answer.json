@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\nThe key observation is:\n\n> For an index `i` with value `v`, the nearest index `j ≠ i` with `nums[j] == v` must be either the **previous** occurrence of `v` (going left, wrapping around) or the **next** occurrence of `v` (going right, wrapping around).\n\nWhy? Group all indices holding value `v` and sort them: `i₀ < i₁ < ... < i_{k-1}`. On the circle, these points are visited in this order and then wrap back from `i_{k-1}` to `i₀`. For any index `i_t`, every other occurrence lies either \"clockwise\" (ahead of it, whose closest one is `i_{(t+1) mod k}`) or \"counter-clockwise\" (behind it, whose closest one is `i_{(t-1) mod k}`). Any occurrence further away in the same direction is strictly farther in circular distance too, because the circular distance between two of these points is realized by the shorter of the two arcs, and passing through an intermediate same-valued index never helps (the arc containing it is at least as long).\n\nSo the algorithm is:\n\n1. Bucket all indices by their value: `pos[v] = [i₁, i₂, ...]` (already sorted ascending since we scan left to right).\n2. For each value with `k ≥ 2` occurrences and each occurrence `i_t`:\n   - distance to previous occurrence (wrap: `prev → i_t` going forward through the end),\n   - distance to next occurrence (wrap: `i_t → nxt` going forward through the end),\n   - answer = minimum of the two.\n   For `k == 1`, the answer is `-1`.\n3. Store the result per index in a dict/array, then answer all queries in O(1) each.\n\n## Edge cases\n\n- **Unique value** (`k == 1`): must return `-1`, never `0` or the wrap distance to itself. Handled explicitly.\n- **Wrap-around**: the \"previous\" of the first occurrence is the last one, and the \"next\" of the last occurrence is the first one — handled by modular indexing and the formulas `n - prev + cur` / `n - cur + nxt`.\n- **Two occurrences that are neighbors across the array boundary**: e.g. `[1, 2, 1]` → index 0 and index 2; distances are `2` and `n - 2 = 1`, so the answer is `1`. The modular formula covers this.\n- **Many duplicates of one value** (up to 10⁵) — the per-value loop is linear in the group size, so total work stays linear.\n- **`n == 1`**: single query on index 0 → `-1`.\n- Duplicate queries are fine — we just read precomputed answers.\n\n## Complexity\n\n- **Time:** O(n + q) — one pass to bucket, one pass over all groups (total sizes sum to `n`), one pass over queries.\n- **Space:** O(n) for the buckets plus O(n) for the precomputed answers.\n\n## Implementation\n\n```python\nfrom typing import List\nfrom collections import defaultdict\n\n\nclass Solution:\n    def solveQueries(self, nums: List[int], queries: List[int]) -> List[int]:\n        n = len(nums)\n\n        # 1. Bucket indices by value (indices come out in ascending order).\n        pos = defaultdict(list)\n        for i, v in enumerate(nums):\n            pos[v].append(i)\n\n        # 2. Precompute the best circular distance for every index.\n        best = [-1] * n\n        for idxs in pos.values():\n            k = len(idxs)\n            if k == 1:\n                continue  # stays -1: no other index with this value\n            for t in range(k):\n                cur = idxs[t]\n                prev_i = idxs[(t - 1) % k]\n                next_i = idxs[(t + 1) % k]\n\n                # distance walking counter-clockwise from cur to prev occurrence\n                d_prev = (cur - prev_i) if t > 0 else (n - prev_i + cur)\n                # distance walking clockwise from cur to next occurrence\n                d_next = (next_i - cur) if t + 1 < k else (n - cur + next_i)\n\n                best[cur] = min(d_prev, d_next)\n\n        # 3. Answer each query in O(1).\n        return [best[q] for q in queries]\n```\n\n### Quick trace on Example 1\n`nums = [1,3,1,4,1,3,2]`, `n = 7`\n- value 1 → indices `[0, 2, 4]`: index 0 → min(5, 2) = 2; index 2 → min(2, 2) = 2; index 4 → min(2, 5) = 2\n- value 3 → indices `[1, 5]`: index 1 → min(4, 4) = 4... careful: d_prev = 7-5+1 = 3, d_next = 5-1 = 4 → 3; index 5 → min(4, 3) = 3\n- value 4 → `[3]` → -1; value 2 → `[6]` → -1\n\nQueries `[0, 3, 5]` → `[2, -1, 3]` ✔",
+        "reasoning_content": "Standard approach: group indices by value, for each value's index list, compute circular distance between adjacent occurrences (and wrap-around between first and last), take min. Use dictionary mapping index -> answer computed during precomputation.\n\nLet me write:\n\n```python\nfrom typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def solveQueries(self, nums: List[int], queries: List[int]) -> List[int]:\n        n = len(nums)\n        pos = defaultdict(list)\n        for i, v in enumerate(nums):\n            pos[v].append(i)\n        best = {}  # index -> answer\n        for v, idxs in pos.items():\n            k = len(idxs)\n            if k == 1:\n                best[idxs[0]] = -1\n                continue\n            for t in range(k):\n                cur = idxs[t]\n                prev_ = idxs[t-1]\n                nxt = idxs[(t+1) % k]\n                d1 = cur - prev_ if t > 0 else (n - prev_ + cur)\n                d2 = nxt - cur if t + 1 < k else (n - cur + nxt)\n                best[cur] = min(d1, d2)\n        return [best[q] for q in queries]\n```\n\nCareful with d1 when t == 0: prev_ = idxs[-1] = last index; distance going backwards circularly = prev_ ... cur: n - prev_ + cur. Yes correct.\n\nd2 when t+1 == k: nxt = idxs[0] = first; distance = n - cur + nxt. Correct.\n\nEdge: if all indices equal? Not possible since indices distinct.\n\nAlso note: if k == 1, answer -1. But what about n == 1? Then queries must be [0], answer -1. Correct.\n\nExplain correctness: the nearest occurrence of the same value must be an adjacent element in the sorted-by-index circular order (either predecessor or successor), because any other same-valued index is farther along one of the two arcs.\n\nComplexity: O(n + q) time, O(n) space.\n\nLet me write up the explanation nicely, including edge cases: single occurrence value → -1; wrap-around distances; duplicate values at both ends of array (e.g., nums = [1,2,1] → index 0 and 2: distances 2 and 1 → min 1); values with many occurrences.\n\nAlso mention alternative: precompute answer per index with two arrays of prev/next occurrence.\n\nProvide code with type imports."
+      }
+    }
+  ],
+  "created": 1796820949,
+  "model": "qwen4-35b-a3b-q8-study",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1796,
+    "prompt_tokens": 510,
+    "total_tokens": 2306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-i0fIoOxstMREOYNJrQHlEpUxhzDG9iia",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 510,
+    "prompt_ms": 545.451,
+    "prompt_per_token_ms": 1.0695117647058825,
+    "prompt_per_second": 935.006077539504,
+    "predicted_n": 1796,
+    "predicted_ms": 23318.44,
+    "predicted_per_token_ms": 12.990774373259052,
+    "predicted_per_second": 76.97770519811789
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "pass": false,
+  "available_hidden_cases": 58,
+  "hidden_cases_passed": 0,
+  "public_cases_passed": 0,
+  "verdict": "compile_error",
+  "compiler_diagnostics": "/tmp/qwen4_grade_XXXXXXXX/submission.cpp:1:10: fatal error: 'bits/stdc++.h' file not found\n    1 | #include <bits/stdc++.h>\n      |          ^~~~~~~~~~~~~~~\n1 error generated.\n"
+}

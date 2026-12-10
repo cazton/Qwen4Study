@@ -1,0 +1,240 @@
+{
+  "study": "strata_qwen4_difficulty_ladder",
+  "frozen_utc": "2026-12-10T01:49:58.932037+00:00",
+  "scope": "Ten previously unrun questions, starting at display number 9. Old questions 1–10 are excluded.",
+  "selection": "Select one noninteractive problem per 100-point tier, 2200–3100. Use unique contests, complete English statements and a hash-verified compact case archive with the standard signed-integer checker. Prefer diverse algorithmic concepts. Freeze prior to any response.",
+  "ratings_url": "https://codeforces.com/api/problemset.problems",
+  "ratings_sha256": "577ef6e09f8b5ff2859a8a2c96c98c772d3f82652fa88166cd9a4451e16592fc",
+  "excluded_before_freeze": {
+    "2004F": "Nine repeated archive inputs had conflicting answers.",
+    "2085F1": "Archive contains a case outside its judge configuration."
+  },
+  "judge_archive_revision": "5257736c0a4e30ba0949d41c56a257c323d9c600",
+  "checker_cpp_sha256": "f545437ad2483f40365384aa0d461fd42c78a2c25bb1af86da9ae286cc44e2a6",
+  "arms": {
+    "stock": 1,
+    "trained_loop": 2
+  },
+  "context_tokens": 163840,
+  "request_parameters": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false
+  },
+  "mtp": "off",
+  "scored_attempts_per_question_per_arm": 1,
+  "repeat_after_ambiguous_call": false,
+  "order_within_pair": "stock first on 9, then alternate first arm by question",
+  "stop_rule": "Run first five matched pairs. Run five more iff absolute pass-count gap is zero or one. Stop on ungraded infrastructure failure; an output limit is recorded separately from wrong answers.",
+  "judge": {
+    "language": "C++17",
+    "rule": "Ordered signed 64-bit integer sequence; whitespace ignored; all public samples and archived cases required",
+    "case_wall_seconds": 5,
+    "trial_memory_bytes": 1073741824,
+    "platform": "Local sandboxed Apple Clang, not the Codeforces submission service"
+  },
+  "questions": [
+    {
+      "display_number": 9,
+      "id": "2025E",
+      "name": "Card Game",
+      "rating": 2200,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "fft",
+        "greedy",
+        "math"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2025/E",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2025E",
+      "problem_record_sha256": "fbfae91d3ba950e93771cf0a0f937143cbb93e497e24c00797b5ce5b19d95aeb",
+      "test_archive_sha256": "b2953ae7be79ee1a290d631b208c4cbc6e746fa1364168473924e86ddb9c9858",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2025E.zip",
+      "archive_cases": 60,
+      "sample_cases": 5,
+      "samples_repeated_in_archive": 5
+    },
+    {
+      "display_number": 10,
+      "id": "2107F1",
+      "name": "Cycling (Easy Version)",
+      "rating": 2300,
+      "tags": [
+        "binary search",
+        "brute force",
+        "dp",
+        "greedy"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2107/F1",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2107F1",
+      "problem_record_sha256": "024cf9f6de1f6206c32c63f4d0d8976c9b6b16f66655c76cd628e683d5942735",
+      "test_archive_sha256": "63bde6958d78e3538ef9949c38c293f1c1bce281f765157a9fc2ecc736180708",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2107F1.zip",
+      "archive_cases": 59,
+      "sample_cases": 1,
+      "samples_repeated_in_archive": 0
+    },
+    {
+      "display_number": 11,
+      "id": "2109E",
+      "name": "Binary String Wowee",
+      "rating": 2400,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "strings"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2109/E",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2109E",
+      "problem_record_sha256": "a85fa664ce7a2755d38b508a4b1d667c00577ab46e91d2c178b79981541fe585",
+      "test_archive_sha256": "43bd7c61042f652c18e6231030c1a3b5fe469fb93995bd201481d35cb152fd7f",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2109E.zip",
+      "archive_cases": 60,
+      "sample_cases": 1,
+      "samples_repeated_in_archive": 0
+    },
+    {
+      "display_number": 12,
+      "id": "2034F1",
+      "name": "Khayyam's Royal Decree (Easy Version)",
+      "rating": 2500,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "math",
+        "sortings"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2034/F1",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2034F1",
+      "problem_record_sha256": "84dc257099b2cad9a826c05bac6ee85f75ffc49cab43d1d4c671c22fb3212507",
+      "test_archive_sha256": "851be2ce4def59cb1fd27d5687fea1022273798d8cd392a6d61d04218dbdaec9",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2034F1.zip",
+      "archive_cases": 60,
+      "sample_cases": 1,
+      "samples_repeated_in_archive": 0
+    },
+    {
+      "display_number": 13,
+      "id": "2084G1",
+      "name": "Wish Upon a Satellite (Easy Version)",
+      "rating": 2600,
+      "tags": [
+        "dp",
+        "games"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2084/G1",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2084G1",
+      "problem_record_sha256": "e3449ffbc4909261c99cce54afd3e40a665e4f001d9a9683f8b67c4e2c040cea",
+      "test_archive_sha256": "5df43fffe754cdb512e83a41b09edafc242b96692457147f3bc770c4eb8cd8e1",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2084G1.zip",
+      "archive_cases": 58,
+      "sample_cases": 1,
+      "samples_repeated_in_archive": 0
+    },
+    {
+      "display_number": 14,
+      "id": "1997F",
+      "name": "Chips on a Line",
+      "rating": 2700,
+      "tags": [
+        "brute force",
+        "combinatorics",
+        "dp",
+        "greedy",
+        "math"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/1997/F",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF1997F",
+      "problem_record_sha256": "960707daa2cc9cf98fd84aff0ed777c1fc925f3197f55ea1e2c11f18645e1344",
+      "test_archive_sha256": "553d7c57f7ef69932ba8eed62e25f7b6855e732d3f82549f06f73aa0e2669c63",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/1997F.zip",
+      "archive_cases": 50,
+      "sample_cases": 3,
+      "samples_repeated_in_archive": 2
+    },
+    {
+      "display_number": 15,
+      "id": "2003F",
+      "name": "Turtle and Three Sequences",
+      "rating": 2800,
+      "tags": [
+        "brute force",
+        "data structures",
+        "dp",
+        "greedy",
+        "math",
+        "probabilities",
+        "two pointers"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2003/F",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2003F",
+      "problem_record_sha256": "7f95e1f4c9f99df0eb33d4d511f980189b7fe6696ee19610f02f85ebc351d0d6",
+      "test_archive_sha256": "e8a72e86dd42755837e29a6c1ea54affd13ab1d0adc96c2971dc38b2a886fbfd",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2003F.zip",
+      "archive_cases": 50,
+      "sample_cases": 3,
+      "samples_repeated_in_archive": 0
+    },
+    {
+      "display_number": 16,
+      "id": "2001E2",
+      "name": "Deterministic Heap (Hard Version)",
+      "rating": 2900,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "trees"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2001/E2",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2001E2",
+      "problem_record_sha256": "f91eae32b84608a2ba0c9e3890db723a596612c84f71f3abd331b476472918b8",
+      "test_archive_sha256": "949999747407962ffff276d82f7192c827898e9a86bd70774e4ee503caa0a7db",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2001E2.zip",
+      "archive_cases": 60,
+      "sample_cases": 3,
+      "samples_repeated_in_archive": 0
+    },
+    {
+      "display_number": 17,
+      "id": "2018F2",
+      "name": "Speedbreaker Counting (Medium Version)",
+      "rating": 3000,
+      "tags": [
+        "dp",
+        "greedy",
+        "math"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2018/F2",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2018F2",
+      "problem_record_sha256": "61aeb10118f0aececb578bbfc11102eb48c2aba8e82671b77dd71df4d42c84cb",
+      "test_archive_sha256": "0b54bf04d6bffe36cebbded399c4f38581990cad304b8e08deaaab9710506244",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2018F2.zip",
+      "archive_cases": 60,
+      "sample_cases": 1,
+      "samples_repeated_in_archive": 0
+    },
+    {
+      "display_number": 18,
+      "id": "2046D",
+      "name": "For the Emperor!",
+      "rating": 3100,
+      "tags": [
+        "flows",
+        "graphs"
+      ],
+      "problem_url": "https://codeforces.com/problemset/problem/2046/D",
+      "english_statement_url": "https://www.luogu.com.cn/problem/CF2046D",
+      "problem_record_sha256": "f483573024c0304c123e9ad5686cad7b64ae4f7a07ac30e4f0fa215493f906eb",
+      "test_archive_sha256": "bfd85b730e614d110e0ac1628e7847c18ad8a0415e056afbf8f0668421c0499a",
+      "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2046D.zip",
+      "archive_cases": 60,
+      "sample_cases": 1,
+      "samples_repeated_in_archive": 0
+    }
+  ]
+}

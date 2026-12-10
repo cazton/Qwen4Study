@@ -1,0 +1,14 @@
+{
+  "problem": "2025E",
+  "type": "Independent reference solution; not a benchmark model attempt",
+  "idea": "Each nontrump owner must pair its cards to lower ranked rival cards in the same suit. Each rival trump must match a higher trump. Reflection counts ballot walks per suit, then polynomial convolution combines nontrump deficits with the trump surplus.",
+  "code": "\n#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){\n int n,m;\n if (!(cin>>n>>m)) return 0;\n const int P=998244353;\n vector<int> c(m+1,0);\n c[0]=1;\n for(int i=1;i<=m;++i) for(int j=i;j>=1;--j)c[j]=(c[j]+c[j-1])%P;\n const int h=m/2;\n vector<int> a(h+1);\n for(int d=0;d<=h;++d){\n   int own=h-d;\n   a[d]=(c[own]-(own?c[own-1]:0)+P)%P;\n }\n vector<int> ways(h+1,0);\n ways[0]=1;\n for(int suit=1;suit<n;++suit){\n   vector<int> next(h+1,0);\n   for(int deficit=0;deficit<=h;++deficit)\n     for(int d=0;d<=deficit;++d)\n       next[deficit]=(next[deficit]+(long long) ways[deficit-d]*a[d])%P;\n   ways.swap(next);\n }\n int result=0;\n for(int d=0;d<=h;++d)result=(result+(long long)ways[d]*a[d])%P;\n cout<<result<<\"\\n\";\n}\n",
+  "source_sha256": "8fad28a35432473aa9eaef85865d8b72100a3bc9e4386e725833a0c00bacfd79",
+  "grade": {
+    "pass": true,
+    "available_hidden_cases": 60,
+    "hidden_cases_passed": 60,
+    "public_cases_passed": 5,
+    "verdict": "pass"
+  }
+}

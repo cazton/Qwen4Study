@@ -1,0 +1,14 @@
+{
+  "problem": "2034F1",
+  "type": "Independent reference solution; not a benchmark model attempt",
+  "idea": "Each reached decree adds the current satchel value to the final amount. Sum each decree’s expected added value and propagate earlier added value along conditional grid-path probabilities.",
+  "code": "\n#include <iostream>\n#include <algorithm>\n#include <vector>\n#include <utility>\nusing namespace std;\nconst int P=998244353, N=400000;\nlong long f[N+1],g[N+1];\nlong long pw(long long a,long long b){long long x=1;for(;b;b/=2,a=a*a%P)if(b%2)x=x*a%P;return x;}\nlong long C(int n,int r){return r<0||r>n?0:f[n]*g[r]%P*g[n-r]%P;}\nlong long prob(int r,int b,int x,int y){\n if(x>r||y>b) return 0;\n return C(r+b-x-y,r-x)*C(x+y,x)%P*g[r+b]%P*f[r]%P*f[b]%P;\n}\nint main(){\n ios::sync_with_stdio(false);cin.tie(nullptr);\n f[0]=1;\n for(int i=1;i<=N;++i)f[i]=f[i-1]*i%P;\n g[N]=pw(f[N],P-2);\n for(int i=N;i>=1;--i)g[i-1]=g[i]*i%P;\n int t;cin>>t;\n while(t--){\n  int n,m,k;cin>>n>>m>>k;\n  vector<pair<int,int>> a(k);\n  for(auto& [r,b]:a)cin>>r>>b;\n  sort(a.begin(),a.end(),[](auto l,auto r){return l.first+l.second>r.first+r.second;});\n  vector<long long> v(k);\n  long long answer=2*n+m;\n  for(int i=0;i<k;++i){\n   auto [r,b]=a[i];\n   v[i]=(2*(n-r)+(m-b))*prob(n,m,r,b)%P;\n   for(int j=0;j<i;++j)\n    v[i]=(v[i]+v[j]*prob(a[j].first,a[j].second,r,b))%P;\n   answer=(answer+v[i])%P;\n  }\n  cout<<answer<<\"\\n\";\n }\n}\n",
+  "source_sha256": "8dd75f46b83253dea6ef15ea02d17fc095c4c54e638447e89b1ca01f5a756849",
+  "grade": {
+    "pass": true,
+    "available_hidden_cases": 60,
+    "hidden_cases_passed": 60,
+    "public_cases_passed": 1,
+    "verdict": "pass"
+  }
+}

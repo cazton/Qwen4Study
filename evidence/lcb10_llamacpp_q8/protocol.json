@@ -1,0 +1,80 @@
+{
+  "study": "q8_paired_v1",
+  "source_protocol_sha256": "0e5da9088417b9115d4a2cf7c859ff245477031a6defd6cde8a617f0a92d4ac0",
+  "engine_source": "llama-4066b9d-loop4",
+  "hardware": "One NVIDIA A100 80 GB GPU (device 0)",
+  "context_tokens": 163840,
+  "output_tokens": 131072,
+  "seed": 42,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "reasoning_effort": "high",
+  "normal_depth": 1,
+  "trained_depth": 2,
+  "loop_contrast": 0,
+  "mtp": false,
+  "request_limit": 20,
+  "schedule": "One pass through all ten questions per arm; no replay filter.",
+  "order": [
+    {
+      "id": "3750",
+      "title": "closest-equal-element-queries",
+      "difficulty": "medium",
+      "sha256": "9666e7cf0ca495a009e0ac79a58b6c6982e90db0c7fad497c9a7f7543cc88dcf"
+    },
+    {
+      "id": "abc388_c",
+      "title": "Various Kagamimochi",
+      "difficulty": "medium",
+      "sha256": "f8f697430594c68154fb5cb62ad3ca49dfaea4fe32a1825394d995ef9951a1b0"
+    },
+    {
+      "id": "3714",
+      "title": "maximum-and-minimum-sums-of-at-most-size-k-subsequences",
+      "difficulty": "medium",
+      "sha256": "c252d6524e1bc8b5f700fc87694c8ebcd70d5fbf9fdb03acd90e7a9d5aa7c3f7"
+    },
+    {
+      "id": "3764",
+      "title": "maximum-sum-with-at-most-k-elements",
+      "difficulty": "medium",
+      "sha256": "08cefe3272093b6f5167fe590040d15696b29e50a83864f47bec69c6da971f93"
+    },
+    {
+      "id": "abc388_e",
+      "title": "Simultaneous Kagamimochi",
+      "difficulty": "hard",
+      "sha256": "c5c23da290104b0fb37920d20d6d1e2f93a055f7edb8cee21219df4d777d6d54"
+    },
+    {
+      "id": "abc394_f",
+      "title": "Alkane",
+      "difficulty": "hard",
+      "sha256": "3e5905ca7379ed3a533419d82fb8e8a74d3113b8bf7012ff700c4f852793019d"
+    },
+    {
+      "id": "3697",
+      "title": "minimum-increments-for-target-multiples-in-an-array",
+      "difficulty": "hard",
+      "sha256": "e8f42cd7f254ec0c0658eb04f96d4f6afd4f7bec1702d0328fc3ed669f9240ae"
+    },
+    {
+      "id": "3751",
+      "title": "maximum-frequency-after-subarray-operation",
+      "difficulty": "medium",
+      "sha256": "3ac4326766f8f2daca24d7d628d7a5a39a6f0b3ab17dd889ed174dc5fa9ad399"
+    },
+    {
+      "id": "3783",
+      "title": "permutations-iv",
+      "difficulty": "hard",
+      "sha256": "13437e9c792b7741e148d85d58ad6d3c99f6bc889439dd9ae7b12bd0be02ed5a"
+    },
+    {
+      "id": "3770",
+      "title": "lexicographically-smallest-generated-string",
+      "difficulty": "hard",
+      "sha256": "c2661275424ba7e1a882826c2e5bea3066baa60ea0a577a5934093313e64c350"
+    }
+  ]
+}

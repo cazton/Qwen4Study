@@ -1,0 +1,26 @@
+{
+  "role": "Supplemental portability diagnostic; primary grades and stopping rule unchanged",
+  "question": "2001E2",
+  "compiler": "g++-15 (Homebrew GCC 15.1.0) 15.1.0",
+  "primary_verdicts": {
+    "stock": "compile_error",
+    "trained_loop": "compile_error"
+  },
+  "gnu_grades_of_unchanged_code": {
+    "stock": {
+      "pass": false,
+      "available_hidden_cases": 60,
+      "hidden_cases_passed": 0,
+      "public_cases_passed": 0,
+      "verdict": "compile_error",
+      "compiler_diagnostics": "/tmp/qwen4_grade_XXXXXXXX/submission.cpp: In function 'int main()':\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:85:66: error: no matching function for call to 'min(int&, ll)'\n   85 |                     else Gs[p0]=(Z[d-1]*(G[i][p0]+(K-p0)*G[i][min(K,p0+1)]))%p;\n      |                                                               ~~~^~~~~~~~\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:85:66: note: there are 4 candidates\nIn file included from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/algorithm:62,\n                 from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/aarch64-apple-darwin24/bits/stdc++.h:53,\n                 from /tmp/qwen4_grade_XXXXXXXX/submission.cpp:1:\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algobase.h:234:5: note: candidate 1: 'template<class _Tp> constexpr const _Tp& std::min(const _Tp&, const _Tp&)'\n  234 |     min(const _Tp& __a, const _Tp& __b)\n      |     ^~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algobase.h:234:5: note: template argument deduction/substitution failed:\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:85:66: note:   deduced conflicting types for parameter 'const _Tp' ('int' and 'll' {aka 'long long int'})\n   85 |                     else Gs[p0]=(Z[d-1]*(G[i][p0]+(K-p0)*G[i][min(K,p0+1)]))%p;\n      |                                                               ~~~^~~~~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algobase.h:282:5: note: candidate 2: 'template<class _Tp, class _Compare> constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare)'\n  282 |     min(const _Tp& __a, const _Tp& __b, _Compare __comp)\n      |     ^~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algobase.h:282:5: note: candidate expects 3 arguments, 2 provided\nIn file included from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/algorithm:63:\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algo.h:5764:5: note: candidate 3: 'template<class _Tp> constexpr _Tp std::min(initializer_list<_Tp>)'\n 5764 |     min(initializer_list<_Tp> __l)\n      |     ^~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algo.h:5764:5: note: candidate expects 1 argument, 2 provided\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algo.h:5774:5: note: candidate 4: 'template<class _Tp, class _Compare> constexpr _Tp std::min(initializer_list<_Tp>, _Compare)'\n 5774 |     min(initializer_list<_Tp> __l, _Compare __comp)\n      |     ^~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algo.h:5774:5: note: template argument deduction/substitution failed:\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:85:66: note:   mismatched types 'std::initializer_list<_Tp>' and 'int'\n   85 |                     else Gs[p0]=(Z[d-1]*(G[i][p0]+(K-p0)*G[i][min(K,p0+1)]))%p;\n      |                                                               ~~~^~~~~~~~\n"
+    },
+    "trained_loop": {
+      "pass": true,
+      "available_hidden_cases": 60,
+      "hidden_cases_passed": 60,
+      "public_cases_passed": 3,
+      "verdict": "pass"
+    }
+  }
+}

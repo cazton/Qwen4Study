@@ -1,0 +1,51 @@
+{
+  "problem": "2107F1",
+  "oracle_method": "Shortest path over the next cyclist index and the full current permutation of agility values; every allowed pass and swap is an edge. All costs are nonnegative. Independent supplemental diagnostic; frozen scores unchanged.",
+  "complete_small_inputs": 780,
+  "arms": {
+    "stock": {
+      "mismatches": 38,
+      "witnesses": [
+        {
+          "agility": [
+            1,
+            5,
+            4
+          ],
+          "correct_cost": 7,
+          "model_cost": 8
+        },
+        {
+          "agility": [
+            3,
+            1,
+            5
+          ],
+          "correct_cost": 6,
+          "model_cost": 7
+        }
+      ]
+    },
+    "trained_loop": {
+      "mismatches": 487,
+      "witnesses": [
+        {
+          "agility": [
+            1,
+            3
+          ],
+          "correct_cost": 4,
+          "model_cost": 3
+        },
+        {
+          "agility": [
+            1,
+            4
+          ],
+          "correct_cost": 4,
+          "model_cost": 3
+        }
+      ]
+    }
+  }
+}

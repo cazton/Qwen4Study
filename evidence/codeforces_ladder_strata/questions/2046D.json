@@ -1,0 +1,348 @@
+{
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nFor the Emperor!\n\nIn Ancient Rome, a plan to defeat the barbarians was developed, but for its implementation, each city must be informed about it.\n\nThe northern part of the Roman Empire consists of $ n $ cities connected by $ m $ one-way roads. Initially, the $ i $ -th city has $ a_i $ messengers, and each messenger can freely move between cities following the existing roads. A messenger can carry a copy of the plan with him and inform the cities he visits, and can make unlimited copies for other messengers in the city he is currently in.\n\nAt the start, you will produce some number of plans and deliver them to messengers of your choice. Your goal is to make sure that every city is visited by a messenger with a plan. Find the smallest number of the plans you need to produce originally, so that the messengers will deliver them to every city, or determine that it is impossible to do so at all.\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 100 $ ). The description of the test cases follows.\n\nThe first line contains two integers $ n $ and $ m $ ( $ 2 \\le n \\le 200 $ , $ 1 \\le m \\le 800 $ ) — the number of cities and roads.\n\nThe second line contains $ n $ non-negative integers $ a_1, a_2, \\ldots, a_n $ ( $ 0 \\le a_{i} \\le n $ ) — the initial number of messengers in each city.\n\nEach of the following $ m $ lines contains two integers $ u $ and $ v $ ( $ 1 \\le u,v \\le n, u \\ne v $ ), indicating that there is a one-way road from city $ u $ to city $ v $ . The roads may repeat.\n\nIt is guaranteed that the sum of $ n $ over all test cases does not exceed $ 200 $ . It is guaranteed that the sum of $ m $ over all test cases does not exceed $ 800 $ .\n\nOutput\nOutput a single line containing a single integer — the smallest number of messengers you need to give a copy of the plan in the beginning, or $ -1 $ if it is not possible to inform all cities.\n\nExample 1\nInput\n2\n7 6\n2 1 0 1 2 3 4\n1 2\n1 3\n2 4\n2 5\n3 6\n3 7\n4 4\n1 1 1 1\n1 2\n1 3\n2 4\n3 4\nOutput\n2\n2"
+      }
+    ]
+  },
+  "provenance": {
+    "source_url": "https://www.luogu.com.cn/problem/CF2046D",
+    "original_problem_url": "https://codeforces.com/problemset/problem/2046/D",
+    "statement": {
+      "name": "For the Emperor!",
+      "background": "",
+      "description": "In Ancient Rome, a plan to defeat the barbarians was developed, but for its implementation, each city must be informed about it.\n\nThe northern part of the Roman Empire consists of $ n $ cities connected by $ m $ one-way roads. Initially, the $ i $ -th city has $ a_i $ messengers, and each messenger can freely move between cities following the existing roads. A messenger can carry a copy of the plan with him and inform the cities he visits, and can make unlimited copies for other messengers in the city he is currently in.\n\nAt the start, you will produce some number of plans and deliver them to messengers of your choice. Your goal is to make sure that every city is visited by a messenger with a plan. Find the smallest number of the plans you need to produce originally, so that the messengers will deliver them to every city, or determine that it is impossible to do so at all.",
+      "formatI": "Each test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 100 $ ). The description of the test cases follows.\n\nThe first line contains two integers $ n $ and $ m $ ( $ 2 \\le n \\le 200 $ , $ 1 \\le m \\le 800 $ ) — the number of cities and roads.\n\nThe second line contains $ n $ non-negative integers $ a_1, a_2, \\ldots, a_n $ ( $ 0 \\le a_{i} \\le n $ ) — the initial number of messengers in each city.\n\nEach of the following $ m $ lines contains two integers $ u $ and $ v $ ( $ 1 \\le u,v \\le n, u \\ne v $ ), indicating that there is a one-way road from city $ u $ to city $ v $ . The roads may repeat.\n\nIt is guaranteed that the sum of $ n $ over all test cases does not exceed $ 200 $ . It is guaranteed that the sum of $ m $ over all test cases does not exceed $ 800 $ .",
+      "formatO": "Output a single line containing a single integer — the smallest number of messengers you need to give a copy of the plan in the beginning, or $ -1 $ if it is not possible to inform all cities.",
+      "hint": "",
+      "locale": "en"
+    },
+    "samples": [
+      [
+        "2\n7 6\n2 1 0 1 2 3 4\n1 2\n1 3\n2 4\n2 5\n3 6\n3 7\n4 4\n1 1 1 1\n1 2\n1 3\n2 4\n3 4",
+        "2\n2"
+      ]
+    ],
+    "limits": {
+      "time": [
+        2000
+      ],
+      "memory": [
+        256000
+      ]
+    },
+    "matched_samples": 0,
+    "source_html_sha256": "64419da9c22883e0b9a7161b9ece7b1079d7be6029cb28a4f0ead25b75a1d28c"
+  },
+  "case_hashes": [
+    {
+      "number": 1,
+      "input_sha256": "dff607d2e45afa261fe41a13479185c75220ea029f4bd1f3660aa75eaec61294",
+      "expected_sha256": "3adc17ae15941b95fd7e8ece55a3f43f27295a3601c2a03657289e2908360b86"
+    },
+    {
+      "number": 2,
+      "input_sha256": "bfe59a2d082757138cc0562b4245e62de284b4c6dca494b796e81da8aa9066ec",
+      "expected_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0"
+    },
+    {
+      "number": 3,
+      "input_sha256": "ab82cd71adbea91f9b978c6a9c8ada946012cf648dc232dc81e6537421e22b3f",
+      "expected_sha256": "8db7503430b30c7969d930c055b6e85fc6418fe933e392d28b28f701b3e98ea1"
+    },
+    {
+      "number": 4,
+      "input_sha256": "10fc812d33faf2e084ff1a10c59e10fbb5b1380612f8d947191aded28d8fcfa8",
+      "expected_sha256": "fcda0587a0a9506ccdd9f089b5713de01c040fc6722ef622984d6a4b332b6e4e"
+    },
+    {
+      "number": 5,
+      "input_sha256": "02583fca6091023a28434665753c01824edb532d4214cd1e54a99679c7796949",
+      "expected_sha256": "9a810f4bd7381eedbe274a80b6cc6257bf3ce22d75feed632ab325a3f00c0f30"
+    },
+    {
+      "number": 6,
+      "input_sha256": "7486b9c0c5e7bc3665129e0bb4263c2966b6803abb00fde228003b60a7200c0f",
+      "expected_sha256": "9a810f4bd7381eedbe274a80b6cc6257bf3ce22d75feed632ab325a3f00c0f30"
+    },
+    {
+      "number": 7,
+      "input_sha256": "c6c4aeb7a701b2ef4194ac28d16f8409f326479e17329abee59935b285f3005c",
+      "expected_sha256": "28d9c9ffcbe6f40e9b20dbb99c1d8f5dd5ac18abaf05c3d940e280a969ba71b2"
+    },
+    {
+      "number": 8,
+      "input_sha256": "1e82c8f5809f97828fe94b49a208b62843034300176305f76894c3b8c1137e24",
+      "expected_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0"
+    },
+    {
+      "number": 9,
+      "input_sha256": "d79a8cec2429fd3b210b928dd325f64ed652c2e33617c617f9fc40dc427fc47e",
+      "expected_sha256": "cd769cd2931b7f970d2deae915dfac753252ec456f4aea3864c05ef37c657f97"
+    },
+    {
+      "number": 10,
+      "input_sha256": "e8193940a07b1a2591abb878a550394f2407467116a75110678197e313f61fcd",
+      "expected_sha256": "dd1b98de1b3ec35e7bf9b13364591b23792aca3335c1ca8137e6155946e8e06d"
+    },
+    {
+      "number": 11,
+      "input_sha256": "b26a2e417f39755827cf1611a17c17650ce8a9bfc777c86beb9080c1c52f64b6",
+      "expected_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0"
+    },
+    {
+      "number": 12,
+      "input_sha256": "a3ed38aaaba1a2ac5bb95d994ba4cd553069c3f6116e5bdd304d2aa6cb02364a",
+      "expected_sha256": "5b9d81927995fe36e3d2318e27fcdc17a260e79f949d56910ae102c5288a0299"
+    },
+    {
+      "number": 13,
+      "input_sha256": "222f95a0bc27129ec905d64ad8a4cae4aba8f99611720f934bfd284e11798843",
+      "expected_sha256": "445a36d830481a81f5655ff6f5096c4f1db8abc2329352a18dc527bc2871871a"
+    },
+    {
+      "number": 14,
+      "input_sha256": "5528ad88332d8f4b6a5a321d4311ecf37614c0c73cfb884de1463d939d4d44c7",
+      "expected_sha256": "6ae6e0e560a7ccf711baa2160426a58a453ccdd59a7726a8a223dfcc74f5a17b"
+    },
+    {
+      "number": 15,
+      "input_sha256": "5541053a2a3af5e05307625e83e2cf5507670afcac63d9263ac27903899f4a42",
+      "expected_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0"
+    },
+    {
+      "number": 16,
+      "input_sha256": "ed901d64f5942985b9874b7efd4a2970dcd240c4e5d8af1b5f9a02099be44703",
+      "expected_sha256": "753d3718fd8131d2229290479ffc507df0990a34637d5e200efa7e03eaa54a30"
+    },
+    {
+      "number": 17,
+      "input_sha256": "eabe479495021a094fbdd8f955ec466f164d8a6a351d12bd317dd1b0b8a7671d",
+      "expected_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0"
+    },
+    {
+      "number": 18,
+      "input_sha256": "8bc964ceb4bd0f8a0eacd5905f4a42ea73f69b69bf2081f558d419b1f78aeffa",
+      "expected_sha256": "de7f07c93e9a7a92b45070e9178504d2c7c5d434c069d5b6b54b70d238b4f285"
+    },
+    {
+      "number": 19,
+      "input_sha256": "7006f23bde8dd669bfe78d8fc0aec272abef10611c241d904f79b2d20eeb4710",
+      "expected_sha256": "4552419b04986b686fc78c1f876e2635f904cf38d1933e10b2e644909ceffaba"
+    },
+    {
+      "number": 20,
+      "input_sha256": "117b9f9660fc955e6e4c3c2f8b1bfd874a616e4a99fc33d0b38629a05d7ba20c",
+      "expected_sha256": "0ddfd9416d0e731a9a7c6113dd72838386f62e2b699dcc4a6a0b7b587f00886f"
+    },
+    {
+      "number": 21,
+      "input_sha256": "dcb9519add0c9b0c18c9c4bdd8399820b375aaf766257b551f09ede8d178b0ae",
+      "expected_sha256": "405e0f2d92400db946c92c9b3275fb12b85d7d3b02852e76d7abe833f3a05d0f"
+    },
+    {
+      "number": 22,
+      "input_sha256": "6e58e935b39e338248bd5dd1086bea5fcef65db42196cc77d8b868d73543364e",
+      "expected_sha256": "df4dbcf752155e353f22f032408eebaf0ad7635f68364132f83c25fff94070b1"
+    },
+    {
+      "number": 23,
+      "input_sha256": "684b9584a62b796a325a62452f7c9f706d123de112861b42a9669a86ef3219ea",
+      "expected_sha256": "97a586c0b640e0d2dc69844cbdc6e43662b6c0da7cfe9da8c6901fe63836f9f3"
+    },
+    {
+      "number": 24,
+      "input_sha256": "6deef6d7dc48ddcfbcec244c66735d2a1dcae398adef84b53d3ee1fae5c80607",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 25,
+      "input_sha256": "820ad8e688ea4c7e5bfbe30145b1bf21012cb7f75717925bacac087f7414f677",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 26,
+      "input_sha256": "be6698018dca3210c795ef60e08690b14947d1bdef6b448f45bc63ee33b4b8c6",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 27,
+      "input_sha256": "aeb5417e99e8ecc89e4b615d00806e29489deae9c5765c7e39a0a56f8c513d23",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 28,
+      "input_sha256": "38c83a29810bcf214f7ad1c880f3aa9fe10726bd72cbaedd3c333b76cbc0268f",
+      "expected_sha256": "29ef5f0b7fc0c2facd22af7e616542825331312745dfc31f37423ab0b5e005ee"
+    },
+    {
+      "number": 29,
+      "input_sha256": "49def21f172745c9f3c986e80b13442c89450b5e647adcb1a51ce5802615a496",
+      "expected_sha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25"
+    },
+    {
+      "number": 30,
+      "input_sha256": "86a5b5b733ed6111be333fbf9f08c4e2803f10e953f55dc099c3b100959c1671",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 31,
+      "input_sha256": "751fb7e56faa79b77ce29c8eae9a492b380b423e39e4c830feae92b0083e5daf",
+      "expected_sha256": "ed8baf03f7c4abb765d64f9593416aedec9de8d2bde52143f0aec1a2c64e74b2"
+    },
+    {
+      "number": 32,
+      "input_sha256": "69cb64f4d3cf7a98f6d5ab6d783d45cdba347e96a304a0a595c0feec44e3aada",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 33,
+      "input_sha256": "fbb08ff29a4939c1abb528b93e2381c58852582b0eb5661ccae158374d7da4f1",
+      "expected_sha256": "566bd2b3445f366166661a2bf1a317e3696958759ae081e2dedfb2c54b41bf2e"
+    },
+    {
+      "number": 34,
+      "input_sha256": "9805c3a595bb3bca83ee38c67903c817e2383de82fa422a2699acfc594dab923",
+      "expected_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    },
+    {
+      "number": 35,
+      "input_sha256": "42ad7ae5c92e5aef5051aa1dedbdc37361db26232c9065cc6f0f927743e890d3",
+      "expected_sha256": "29ef5f0b7fc0c2facd22af7e616542825331312745dfc31f37423ab0b5e005ee"
+    },
+    {
+      "number": 36,
+      "input_sha256": "e75a941cf65c0a14b22cf33f629a43322a3e2e3fc2738eb71e89f23723230f2e",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 37,
+      "input_sha256": "77c6393f918f12c44a74449e3f36f7c89251a4eeb4e7b1d231b36bf3e28493ac",
+      "expected_sha256": "64aeb9975f234becd55bb4635e6e2f2da7a6b7bf0a896f0c07763bdfbfb31420"
+    },
+    {
+      "number": 38,
+      "input_sha256": "38c83a29810bcf214f7ad1c880f3aa9fe10726bd72cbaedd3c333b76cbc0268f",
+      "expected_sha256": "29ef5f0b7fc0c2facd22af7e616542825331312745dfc31f37423ab0b5e005ee"
+    },
+    {
+      "number": 39,
+      "input_sha256": "6a7210673ae7f3fdceedd445f1e76da99b3bf62738bfbda896f3e1f5b92a4598",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 40,
+      "input_sha256": "8f32c298e57a62775deb9177cbfd210fd66deb7511d27f9b14ce1d844a858c1e",
+      "expected_sha256": "914eb9b8791edfdc24b44d7426d335d66aaaa84791bc1ac6a516504d4b883250"
+    },
+    {
+      "number": 41,
+      "input_sha256": "cff344140c2cc3712a9e59f6d6c98e9ea7c267b30b4d08c132e5c384e4100a3d",
+      "expected_sha256": "3c9e38beba8ec4132f40e4cf3a6852da0fb43d93436411f61098d4f8f56ecf2d"
+    },
+    {
+      "number": 42,
+      "input_sha256": "faddf082704320a7702018af122a51ffb5ab61140fe04e9ba1f715a2ff8b0de4",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 43,
+      "input_sha256": "8eefed350473e024db32592e2e03766b8c6a55e24da9ca094ff30b75b525ffee",
+      "expected_sha256": "db6c1c8ecc20142f6d6fb0e0582019b0c973c87705257f1be7441e208087e54e"
+    },
+    {
+      "number": 44,
+      "input_sha256": "aaa47c2faf2bc69614185b444a8b11d2588fc746721fcdb24821a124a86706e3",
+      "expected_sha256": "29ef5f0b7fc0c2facd22af7e616542825331312745dfc31f37423ab0b5e005ee"
+    },
+    {
+      "number": 45,
+      "input_sha256": "584d492c18ead5090105f1e4b89f4b65d2da1bfaa16b20b1d72b69861dc418a9",
+      "expected_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    },
+    {
+      "number": 46,
+      "input_sha256": "7a3be288e1d1c9ecd81d3d4ed703d67ae212e248140adba6e4f4ef103beb4ff1",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 47,
+      "input_sha256": "ae1cd2476b2a381e1fa2fddee616851bea3142551576db3543b959969f8a9160",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 48,
+      "input_sha256": "b23bd28efaa89a2456dbfbf84d9af24f7992e9e1203fae1b43e11eceb78bd66a",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 49,
+      "input_sha256": "9e98a9ecf9b1eb6e0f2280e4570247b9e41afffdae90d1b0aec3d3075e0db90b",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 50,
+      "input_sha256": "77917bb717511c1aee1c6788ccfbafe1102a58ebb4071b1f0c5242c67a934055",
+      "expected_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "number": 51,
+      "input_sha256": "83ddd5304ae651dcae892925775010a39b93c6021521dae3e202d18aa8ae9890",
+      "expected_sha256": "39f5b047edc1e56eb3be2a984c96b7ab9266a66eb5769a62a2611841ba05da7e"
+    },
+    {
+      "number": 52,
+      "input_sha256": "b046298031091636e40e627da03312f7208e492edb6886acb152e602ab6716ee",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 53,
+      "input_sha256": "bd6d71012ffbfbe7f9304cc77ca444c9da6bf5582aa9b23d7b7d17237e9e13d6",
+      "expected_sha256": "dbb69026acb9634442dd41c4db43e0a09c0102915d69f832384ee08e880e12f0"
+    },
+    {
+      "number": 54,
+      "input_sha256": "ae64816f8fb8deca1f6ee471209c80771c02bc96d02c76ebdf19e63de2b9b086",
+      "expected_sha256": "9a810f4bd7381eedbe274a80b6cc6257bf3ce22d75feed632ab325a3f00c0f30"
+    },
+    {
+      "number": 55,
+      "input_sha256": "13fcd067b3793b573fb52773cfe6bb4df079c5691b3376d845ce5ab474ac5bc5",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 56,
+      "input_sha256": "becbf44865313562090c55e5ad89b97d67acf3b35cfa6017f1e87ad6f8abb7a1",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 57,
+      "input_sha256": "68d8b628ec12f753ed9e8c9e7c07f76508d07a063cae4a9cea8f2604b71e335a",
+      "expected_sha256": "076320a2a08267b4c026d06573bba408ea68841e73cdc20e62cce59de165ece3"
+    },
+    {
+      "number": 58,
+      "input_sha256": "58c0aa77c0f4a771202ba8832f277848e408887b43df30fa0f7b234f9a5c7846",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 59,
+      "input_sha256": "4cd85a1d408c950b2547aaaf0a7ba1e54c875f851f50c06fe9e938b4f8fb3210",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "number": 60,
+      "input_sha256": "2fa9a84cc4f5216b557328f44cfeec2aee04f5fc3484a3f95493bc73cb75d545",
+      "expected_sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    }
+  ]
+}

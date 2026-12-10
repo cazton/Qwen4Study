@@ -1,0 +1,14 @@
+{
+  "problem": "2109E",
+  "type": "Independent reference solution; not a benchmark model attempt",
+  "idea": "Insert flips at the next position among the already ordered flips at larger positions. At most one insertion per gap, and eligible gap parity alternates. A multiset count gives the transition.",
+  "code": "\n#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nconst int P=998244353;\nint C[501][501];\nint main(){\n ios::sync_with_stdio(false);cin.tie(nullptr);\n for(int i=0;i<=500;++i) {\n  C[i][0]=C[i][i]=1;\n  for(int j=1;j<i;++j) C[i][j]=(C[i-1][j]+C[i-1][j-1])%P;\n }\n int t; cin>>t;\n while(t--){\n  int n,k; string s; cin>>n>>k>>s;\n  vector<int> f(k+1); f[0]=1;\n  for(int i=n-1;i>=0;--i){\n   auto g=f;\n   int parity=s[i]-'0';\n   for(int j=0;j<=k;++j) if(f[j]){\n    for(int z=1;z+j<=k && z<=j+1-parity;++z) {\n     int upper=(j-parity-z+1)/2;\n     g[j+z]=(g[j+z]+(long long)C[upper+z][z]*f[j])%P;\n    }\n   }\n   f.swap(g);\n  }\n  cout<<f[k]<<\"\\n\";\n }\n}\n",
+  "source_sha256": "f610b0fc9dd1c38c95ff83f0b5e33d135b13ac6921eff6252dbd3e1068a5bd35",
+  "grade": {
+    "pass": true,
+    "available_hidden_cases": 60,
+    "hidden_cases_passed": 60,
+    "public_cases_passed": 1,
+    "verdict": "pass"
+  }
+}

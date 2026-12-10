@@ -1,0 +1,61 @@
+{
+  "commit": "3f72fa282604d2405e00a73c928c5076bc0c0df0",
+  "strata_tag": "v0.2.29",
+  "weights_revision": "be0314cb8e869650794a139c336a62af475ec561",
+  "files": [
+    {
+      "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.29/strata-control-0.1.77-linux-x86_64.tar.gz",
+      "file": "strata-control-0.1.77-linux-x86_64.tar.gz",
+      "bytes": 96666553,
+      "sha256": "211d41214fe31399e2e84acf320ce56c974bf5eb5c000853a5e55165f6c9bc82"
+    },
+    {
+      "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.29/strata-q4-lite-0.1.77-linux-x86_64-cuda-cuda12.tar.gz",
+      "file": "strata-q4-lite-0.1.77-linux-x86_64-cuda-cuda12.tar.gz",
+      "bytes": 1192429244,
+      "sha256": "e6e77574c29c99a69d4c3997058c7fbc15a4db94b6bdb4de3403d03264f9104c"
+    },
+    {
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/be0314cb8e869650794a139c336a62af475ec561/Qwen4-35B-A3B-Ultra.strata",
+      "file": "Qwen4-35B-A3B-Ultra.strata",
+      "bytes": 28078309376,
+      "sha256": "63c6473c4e561457590e9b209ad6b0366011a60fdec12f6d74781e2bb2205438"
+    },
+    {
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/be0314cb8e869650794a139c336a62af475ec561/Qwen4-35B-A3B-PLE-Q8_0.gguf",
+      "file": "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+      "bytes": 21760423792,
+      "sha256": "d40e5a44c5859d1a9c215c219feb1108d212898f8f3b74565703e3147d7bbf56"
+    },
+    {
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/be0314cb8e869650794a139c336a62af475ec561/Qwen4-35B-A3B-Loop.safetensors",
+      "file": "Qwen4-35B-A3B-Loop.safetensors",
+      "bytes": 147355424,
+      "sha256": "072faae7c344eaa807fa19c0e6c2a1d87bec7503452f5403be75d05e2210b7f2"
+    },
+    {
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/be0314cb8e869650794a139c336a62af475ec561/tokenizer/tokenizer.json",
+      "file": "tokenizer_hf/tokenizer.json",
+      "bytes": 13305274,
+      "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+    },
+    {
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/be0314cb8e869650794a139c336a62af475ec561/tokenizer/tokenizer_config.json",
+      "file": "tokenizer_hf/tokenizer_config.json",
+      "bytes": 8645,
+      "sha256": "316eca8075beddb07a7b31357de252d0a208b9e550d44ec723459e46c8dafda9"
+    },
+    {
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/be0314cb8e869650794a139c336a62af475ec561/tokenizer/chat_template.jinja",
+      "file": "tokenizer_hf/chat_template.jinja",
+      "bytes": 11897,
+      "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0"
+    },
+    {
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/be0314cb8e869650794a139c336a62af475ec561/tokenizer/generation_config.json",
+      "file": "tokenizer_hf/generation_config.json",
+      "bytes": 201,
+      "sha256": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc"
+    }
+  ]
+}

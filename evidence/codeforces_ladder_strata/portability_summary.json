@@ -1,0 +1,108 @@
+{
+  "matched_pairs": 10,
+  "gnu_regraded_pairs": 10,
+  "compiler_related_pairs": 10,
+  "unresolved": [],
+  "adjusted_pass_counts": {
+    "stock": 5,
+    "trained_loop": 3
+  },
+  "first_stock_nonpass": {
+    "id": "2107F1",
+    "display_number": 10,
+    "verdicts": {
+      "stock": "wrong_answer",
+      "trained_loop": "wrong_answer"
+    }
+  },
+  "loop_fixes": [
+    "2001E2"
+  ],
+  "loop_regressions": [
+    "2034F1",
+    "2084G1",
+    "1997F"
+  ],
+  "pairs": [
+    {
+      "id": "2025E",
+      "display_number": 9,
+      "verdicts": {
+        "stock": "pass",
+        "trained_loop": "pass"
+      }
+    },
+    {
+      "id": "2107F1",
+      "display_number": 10,
+      "verdicts": {
+        "stock": "wrong_answer",
+        "trained_loop": "wrong_answer"
+      }
+    },
+    {
+      "id": "2109E",
+      "display_number": 11,
+      "verdicts": {
+        "stock": "pass",
+        "trained_loop": "pass"
+      }
+    },
+    {
+      "id": "2034F1",
+      "display_number": 12,
+      "verdicts": {
+        "stock": "pass",
+        "trained_loop": "wrong_answer"
+      }
+    },
+    {
+      "id": "2084G1",
+      "display_number": 13,
+      "verdicts": {
+        "stock": "pass",
+        "trained_loop": "wrong_answer"
+      }
+    },
+    {
+      "id": "1997F",
+      "display_number": 14,
+      "verdicts": {
+        "stock": "pass",
+        "trained_loop": "compile_error"
+      }
+    },
+    {
+      "id": "2003F",
+      "display_number": 15,
+      "verdicts": {
+        "stock": "missing_single_cpp_solution",
+        "trained_loop": "time_limit"
+      }
+    },
+    {
+      "id": "2001E2",
+      "display_number": 16,
+      "verdicts": {
+        "stock": "compile_error",
+        "trained_loop": "pass"
+      }
+    },
+    {
+      "id": "2018F2",
+      "display_number": 17,
+      "verdicts": {
+        "stock": "compile_error",
+        "trained_loop": "wrong_answer"
+      }
+    },
+    {
+      "id": "2046D",
+      "display_number": 18,
+      "verdicts": {
+        "stock": "wrong_answer",
+        "trained_loop": "compile_error"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "status": {
+    "service": "strata",
+    "model": "qwen4-35b-a3b-ultra",
+    "loaded": true,
+    "auto_load": true,
+    "structured_output": {
+      "formats": [
+        "json_object",
+        "json_schema"
+      ],
+      "method": "prompt_and_validate",
+      "constrained_decoding": false,
+      "stream_buffered": true
+    },
+    "engine": "strata-q4-lite-serve-0",
+    "started": 1796867857,
+    "uptime_s": 1,
+    "cache_max_tokens": 163840,
+    "context": {
+      "native": 163840,
+      "max_positions": 163840
+    },
+    "concurrency": {
+      "serving": 1,
+      "requested": 1
+    },
+    "dialects": [
+      "/v1/chat/completions",
+      "/v1/messages",
+      "/v1/responses"
+    ],
+    "vision": {
+      "enabled": false,
+      "available": false,
+      "error": null
+    },
+    "image_generation": {
+      "enabled": false
+    },
+    "activity": {
+      "requests": 0,
+      "in_flight": 0,
+      "last_request_at": null
+    },
+    "last_timings": null,
+    "vram": {
+      "elastic": false
+    }
+  },
+  "native_info": {
+    "model": "Qwen4-35B-A3B-Ultra.strata",
+    "max_context": 163840,
+    "images": 0,
+    "gen": 1,
+    "version": "strata-q4-lite-serve-0",
+    "engine": "strata-q4-lite-serve-0",
+    "arch": "qwen4exp_q4_lite",
+    "backend": "cuda",
+    "layers": 40,
+    "vocab": 248320,
+    "chunk": 1024,
+    "session_reuse": 1,
+    "tier": "A",
+    "vram_ranks": 256,
+    "host_ranks": 0,
+    "spec": "off",
+    "loop": 1,
+    "loop_passes": 2,
+    "vram_experts": 10240,
+    "host_experts": 0,
+    "embed_host": 0,
+    "drafting": "off",
+    "drafting_note": ""
+  },
+  "gpu0": "6044, 30804 MiB",
+  "actual_native_argv": [
+    "/opt/qwen4study/strata/engine/strata-q4-lite",
+    "--serve",
+    "--model",
+    "/opt/qwen4study/strata/Qwen4-35B-A3B-Ultra.strata",
+    "--ple-gguf",
+    "/opt/qwen4study/strata/Qwen4-35B-A3B-PLE-Q8_0.gguf",
+    "--max-ctx",
+    "163840",
+    "--loop-adapter",
+    "/opt/qwen4study/strata/Qwen4-35B-A3B-Loop.safetensors",
+    "--loop-passes",
+    "2"
+  ],
+  "utc": "2026-12-10T01:57:44.382112+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-10T07:23:59.074616+00:00",
+  "arm": "trained_loop",
+  "problem": {
+    "display_number": 17,
+    "id": "2018F2",
+    "name": "Speedbreaker Counting (Medium Version)",
+    "rating": 3000,
+    "tags": [
+      "dp",
+      "greedy",
+      "math"
+    ],
+    "problem_url": "https://codeforces.com/problemset/problem/2018/F2",
+    "english_statement_url": "https://www.luogu.com.cn/problem/CF2018F2",
+    "problem_record_sha256": "61aeb10118f0aececb578bbfc11102eb48c2aba8e82671b77dd71df4d42c84cb",
+    "test_archive_sha256": "0b54bf04d6bffe36cebbded399c4f38581990cad304b8e08deaaab9710506244",
+    "test_archive_url": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro-Testcase/resolve/5257736c0a4e30ba0949d41c56a257c323d9c600/2018F2.zip",
+    "archive_cases": 60,
+    "sample_cases": 1,
+    "samples_repeated_in_archive": 0
+  },
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nSpeedbreaker Counting (Medium Version)\n\n[DRG - Limbo](https://soundcloud.com/drg72711/limbo)\n\n⠀\n\n\n\nThis is the medium version of the problem. In the three versions, the constraints on $ n $ and the time limit are different. You can make hacks only if all the versions of the problem are solved.\n\nThis is the statement of Problem D1B:\n\n- There are $ n $ cities in a row, numbered $ 1, 2, \\ldots, n $ left to right.\n  - At time $ 1 $ , you conquer exactly one city, called the starting city.\n  - At time $ 2, 3, \\ldots, n $ , you can choose a city adjacent to the ones conquered so far and conquer it.\n  \n  You win if, for each $ i $ , you conquer city $ i $ at a time no later than $ a_i $ . A winning strategy may or may not exist, also depending on the starting city. How many starting cities allow you to win?\n\nFor each $ 0 \\leq k \\leq n $ , count the number of arrays of positive integers $ a_1, a_2, \\ldots, a_n $ such that\n\n- $ 1 \\leq a_i \\leq n $ for each $ 1 \\leq i \\leq n $ ;\n- the answer to Problem D1B is $ k $ .\n\nThe answer can be very large, so you have to calculate it modulo a given prime $ p $ .\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 500 $ ). The description of the test cases follows.\n\nThe only line of each test case contains two integers $ n $ , $ p $ ( $ 1 \\le n \\le 500 $ , $ 10^8 \\leq p \\leq 10^9 $ , $ p $ is prime) — the number of cities and the modulo.\n\nIt is guaranteed that the sum of $ n $ over all test cases does not exceed $ 500 $ .\n\nOutput\nFor each test case, output $ n+1 $ integers: the $ i $ -th integer should be the number of arrays that satisfy the conditions for $ k = i-1 $ .\n\nExample 1\nInput\n11\n1 998244353\n2 998244353\n3 998244353\n4 998244353\n5 998244353\n6 998244353\n7 998244353\n8 998244353\n9 998244353\n10 102275857\n10 999662017\nOutput\n0 1 \n1 2 1 \n14 7 4 2 \n183 34 19 16 4 \n2624 209 112 120 48 12 \n42605 1546 793 992 468 216 36 \n785910 13327 6556 9190 4672 2880 864 144 \n16382863 130922 61939 94992 50100 36960 14256 4608 576 \n382823936 1441729 657784 1086596 583344 488700 216000 96480 23040 2880 \n20300780 17572114 7751377 13641280 7376068 6810552 3269700 1785600 576000 144000 14400 \n944100756 17572114 7751377 13641280 7376068 6810552 3269700 1785600 576000 144000 14400\n\nIn the first test case,\n\n- arrays with $ 1 $ good starting city: $ [1] $ .\n\nIn the second test case,\n\n- arrays with $ 0 $ good starting cities: $ [1, 1] $ ;\n- arrays with $ 1 $ good starting city: $ [1, 2] $ , $ [2, 1] $ ;\n- arrays with $ 2 $ good starting cities: $ [2, 2] $ .\n\nIn the third test case,\n\n- arrays with $ 0 $ good starting cities: $ [1, 1, 1] $ , $ [1, 1, 2] $ , $ [1, 1, 3] $ , $ [1, 2, 1] $ , $ [1, 2, 2] $ , $ [1, 3, 1] $ , $ [1, 3, 2] $ , $ [2, 1, 1] $ , $ [2, 1, 2] $ , $ [2, 2, 1] $ , $ [2, 2, 2] $ , $ [2, 3, 1] $ , $ [2, 3, 2] $ , $ [3, 1, 1] $ ;\n- arrays with $ 1 $ good starting city: $ [1, 2, 3] $ , $ [1, 3, 3] $ , $ [2, 1, 3] $ , $ [3, 1, 2] $ , $ [3, 1, 3] $ , $ [3, 2, 1] $ , $ [3, 3, 1] $ ;\n- arrays with $ 2 $ good starting cities: $ [2, 2, 3] $ , $ [2, 3, 3] $ , $ [3, 2, 2] $ , $ [3, 3, 2] $ ;\n- arrays with $ 3 $ good starting cities: $ [3, 2, 3] $ , $ [3, 3, 3] $ ."
+      }
+    ],
+    "loop_passes": 2
+  }
+}

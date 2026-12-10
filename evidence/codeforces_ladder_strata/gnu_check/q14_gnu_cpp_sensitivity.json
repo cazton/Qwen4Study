@@ -1,0 +1,26 @@
+{
+  "role": "Supplemental portability diagnostic; primary grades and stopping rule unchanged",
+  "question": "1997F",
+  "compiler": "g++-15 (Homebrew GCC 15.1.0) 15.1.0",
+  "primary_verdicts": {
+    "stock": "compile_error",
+    "trained_loop": "compile_error"
+  },
+  "gnu_grades_of_unchanged_code": {
+    "stock": {
+      "pass": true,
+      "available_hidden_cases": 50,
+      "hidden_cases_passed": 50,
+      "public_cases_passed": 3,
+      "verdict": "pass"
+    },
+    "trained_loop": {
+      "pass": false,
+      "available_hidden_cases": 50,
+      "hidden_cases_passed": 0,
+      "public_cases_passed": 0,
+      "verdict": "compile_error",
+      "compiler_diagnostics": "/tmp/qwen4_grade_XXXXXXXX/submission.cpp: In function 'int main()':\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:56:31: error: no match for 'operator+' (operand types are 'std::vector<unsigned int>' and 'size_t' {aka 'long unsigned int'})\n   56 |         unsigned int *pJ = b0 + (size_t)J * EW;\n      |                            ~~ ^ ~~~~~~~~~~~~~~\n      |                            |              |\n      |                            |              size_t {aka long unsigned int}\n      |                            std::vector<unsigned int>\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:56:31: note: there are 2 candidates\n   56 |         unsigned int *pJ = b0 + (size_t)J * EW;\n      |                            ~~~^~~~~~~~~~~~~~~~\nIn file included from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_algobase.h:67,\n                 from /opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/vector:64,\n                 from /tmp/qwen4_grade_XXXXXXXX/submission.cpp:2:\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_iterator.h:629:5: note: candidate 1: 'template<class _Iterator> constexpr std::reverse_iterator<_Iterator> std::operator+(typename reverse_iterator<_Iterator>::difference_type, const reverse_iterator<_Iterator>&)'\n  629 |     operator+(typename reverse_iterator<_Iterator>::difference_type __n,\n      |     ^~~~~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_iterator.h:629:5: note: template argument deduction/substitution failed:\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:56:45: note:   mismatched types 'const std::reverse_iterator<_Iterator>' and 'size_t' {aka 'long unsigned int'}\n   56 |         unsigned int *pJ = b0 + (size_t)J * EW;\n      |                                             ^~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_iterator.h:1793:5: note: candidate 2: 'template<class _Iterator> constexpr std::move_iterator<_IteratorL> std::operator+(typename move_iterator<_IteratorL>::difference_type, const move_iterator<_IteratorL>&)'\n 1793 |     operator+(typename move_iterator<_Iterator>::difference_type __n,\n      |     ^~~~~~~~\n/opt/homebrew/Cellar/gcc/15.1.0/include/c++/15/bits/stl_iterator.h:1793:5: note: template argument deduction/substitution failed:\n/tmp/qwen4_grade_XXXXXXXX/submission.cpp:56:45: note:   mismatched types 'const std::move_iterator<_IteratorL>' and 'size_t' {aka 'long unsigned int'}\n   56 |         unsigned int *pJ = b0 + (size_t)J * EW;\n      |                                             ^~\n"
+    }
+  }
+}

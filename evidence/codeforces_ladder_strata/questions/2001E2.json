@@ -1,0 +1,356 @@
+{
+  "request": {
+    "model": "qwen4-35b-a3b-ultra",
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Solve this competitive programming problem. Give one complete C++17 program in a single fenced cpp block. Use portable standard library headers. Read standard input and write only the specified output to standard output.\n\nDeterministic Heap (Hard Version)\n\nThis is the hard version of the problem. The difference between the two versions is the definition of deterministic max-heap, time limit, and constraints on $ n $ and $ t $ . You can make hacks only if both versions of the problem are solved.\n\nConsider a perfect binary tree with size $ 2^n - 1 $ , with nodes numbered from $ 1 $ to $ 2^n-1 $ and rooted at $ 1 $ . For each vertex $ v $ ( $ 1 \\le v \\le 2^{n - 1} - 1 $ ), vertex $ 2v $ is its left child and vertex $ 2v + 1 $ is its right child. Each node $ v $ also has a value $ a_v $ assigned to it.\n\nDefine the operation $ \\mathrm{pop} $ as follows:\n\n1. initialize variable $ v $ as $ 1 $ ;\n2. repeat the following process until vertex $ v $ is a leaf (i.e. until $ 2^{n - 1} \\le v \\le 2^n - 1 $ ); \n  1. among the children of $ v $ , choose the one with the larger value on it and denote such vertex as $ x $ ; if the values on them are equal (i.e. $ a_{2v} = a_{2v + 1} $ ), you can choose any of them;\n  2. assign $ a_x $ to $ a_v $ (i.e. $ a_v := a_x $ );\n  3. assign $ x $ to $ v $ (i.e. $ v := x $ );\n3. assign $ -1 $ to $ a_v $ (i.e. $ a_v := -1 $ ).\n\nThen we say the $ \\mathrm{pop} $ operation is deterministic if there is a unique way to do such operation. In other words, $ a_{2v} \\neq a_{2v + 1} $ would hold whenever choosing between them.\n\nA binary tree is called a max-heap if for every vertex $ v $ ( $ 1 \\le v \\le 2^{n - 1} - 1 $ ), both $ a_v \\ge a_{2v} $ and $ a_v \\ge a_{2v + 1} $ hold.\n\nA max-heap is deterministic if the $ \\mathrm{pop} $ operation is deterministic to the heap when we do it for the first and the second time.\n\nInitially, $ a_v := 0 $ for every vertex $ v $ ( $ 1 \\le v \\le 2^n - 1 $ ), and your goal is to count the number of different deterministic max-heaps produced by applying the following operation $ \\mathrm{add} $ exactly $ k $ times:\n\n- Choose an integer $ v $ ( $ 1 \\le v \\le 2^n - 1 $ ) and, for every vertex $ x $ on the path between $ 1 $ and $ v $ , add $ 1 $ to $ a_x $ .\n\nTwo heaps are considered different if there is a node which has different values in the heaps.\n\nSince the answer might be large, print it modulo $ p $ .\n\nInput\nEach test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 50 $ ). The description of the test cases follows.\n\nThe first line of each test case contains three integers $ n, k, p $ ( $ 2 \\le n \\le 100 $ , $ 1 \\le k \\le 500 $ , $ 10^8 \\le p \\le 10^9 $ , $ p $ is a prime).\n\nIt is guaranteed that the sum of $ n $ does not exceed $ 100 $ and the sum of $ k $ over all test cases does not exceed $ 500 $ .\n\nOutput\nFor each test case, output a single line containing an integer: the number of different deterministic max-heaps produced by applying the aforementioned operation $ \\mathrm{add} $ exactly $ k $ times, modulo $ p $ .\n\nExample 1\nInput\n6\n2 1 998244353\n3 2 998244853\n3 3 998244353\n3 4 100000037\n4 2 100000039\n4 3 100000037\nOutput\n2\n12\n40\n100\n32\n224\n\nExample 2\nInput\n1\n100 500 100000037\nOutput\n66681128\n\nExample 3\nInput\n2\n87 63 100000037\n13 437 100000039\nOutput\n83566569\n54517140\n\nFor the first testcase, if we choose $ v = 1 $ and do the operation, we would have $ a = [1, 0, 0] $ , and since $ a_2 = a_3 $ , we can choose either of them when doing the first $ \\mathrm{pop} $ operation, so such heap is not a deterministic max-heap.\n\nAnd if we choose $ v = 2 $ , we would have $ a = [1, 1, 0] $ , during the first $ \\mathrm{pop} $ , the following would happen:\n\n- initialize $ v $ as $ 1 $\n- since $ a_{2v} > a_{2v + 1} $ , choose $ 2v $ as $ x $ , then $ x = 2 $\n- assign $ a_x $ to $ a_v $ , then $ a = [1, 1, 0] $\n- assign $ x $ to $ v $ , then $ v = 2 $\n- since $ v $ is a leaf, assign $ -1 $ to $ a_v $ , then $ a = [1, -1, 0] $\n\nAnd during the second $ \\mathrm{pop} $ , the following would happen:\n\n- initialize $ v $ as $ 1 $\n- since $ a_{2v} < a_{2v + 1} $ , choose $ 2v + 1 $ as $ x $ , then $ x = 3 $\n- assign $ a_x $ to $ a_v $ , then $ a = [0, -1, 0] $\n- assign $ x $ to $ v $ , then $ v = 3 $\n- since $ v $ is a leaf, assign $ -1 $ to $ a_v $ , then $ a = [0, -1, -1] $\n\nSince both the first and the second $ \\mathrm{pop} $ operation are deterministic, this is a deterministic max-heap. Also, if we choose $ v = 3 $ , $ a $ would be a deterministic max-heap, so the answer is $ 2 $ ."
+      }
+    ]
+  },
+  "provenance": {
+    "source_url": "https://www.luogu.com.cn/problem/CF2001E2",
+    "original_problem_url": "https://codeforces.com/problemset/problem/2001/E2",
+    "statement": {
+      "name": "Deterministic Heap (Hard Version)",
+      "background": "",
+      "description": "This is the hard version of the problem. The difference between the two versions is the definition of deterministic max-heap, time limit, and constraints on $ n $ and $ t $ . You can make hacks only if both versions of the problem are solved.\n\nConsider a perfect binary tree with size $ 2^n - 1 $ , with nodes numbered from $ 1 $ to $ 2^n-1 $ and rooted at $ 1 $ . For each vertex $ v $ ( $ 1 \\le v \\le 2^{n - 1} - 1 $ ), vertex $ 2v $ is its left child and vertex $ 2v + 1 $ is its right child. Each node $ v $ also has a value $ a_v $ assigned to it.\n\nDefine the operation $ \\mathrm{pop} $ as follows:\n\n1. initialize variable $ v $ as $ 1 $ ;\n2. repeat the following process until vertex $ v $ is a leaf (i.e. until $ 2^{n - 1} \\le v \\le 2^n - 1 $ ); \n  1. among the children of $ v $ , choose the one with the larger value on it and denote such vertex as $ x $ ; if the values on them are equal (i.e. $ a_{2v} = a_{2v + 1} $ ), you can choose any of them;\n  2. assign $ a_x $ to $ a_v $ (i.e. $ a_v := a_x $ );\n  3. assign $ x $ to $ v $ (i.e. $ v := x $ );\n3. assign $ -1 $ to $ a_v $ (i.e. $ a_v := -1 $ ).\n\nThen we say the $ \\mathrm{pop} $ operation is deterministic if there is a unique way to do such operation. In other words, $ a_{2v} \\neq a_{2v + 1} $ would hold whenever choosing between them.\n\nA binary tree is called a max-heap if for every vertex $ v $ ( $ 1 \\le v \\le 2^{n - 1} - 1 $ ), both $ a_v \\ge a_{2v} $ and $ a_v \\ge a_{2v + 1} $ hold.\n\nA max-heap is deterministic if the $ \\mathrm{pop} $ operation is deterministic to the heap when we do it for the first and the second time.\n\nInitially, $ a_v := 0 $ for every vertex $ v $ ( $ 1 \\le v \\le 2^n - 1 $ ), and your goal is to count the number of different deterministic max-heaps produced by applying the following operation $ \\mathrm{add} $ exactly $ k $ times:\n\n- Choose an integer $ v $ ( $ 1 \\le v \\le 2^n - 1 $ ) and, for every vertex $ x $ on the path between $ 1 $ and $ v $ , add $ 1 $ to $ a_x $ .\n\nTwo heaps are considered different if there is a node which has different values in the heaps.\n\nSince the answer might be large, print it modulo $ p $ .",
+      "formatI": "Each test contains multiple test cases. The first line contains the number of test cases $ t $ ( $ 1 \\le t \\le 50 $ ). The description of the test cases follows.\n\nThe first line of each test case contains three integers $ n, k, p $ ( $ 2 \\le n \\le 100 $ , $ 1 \\le k \\le 500 $ , $ 10^8 \\le p \\le 10^9 $ , $ p $ is a prime).\n\nIt is guaranteed that the sum of $ n $ does not exceed $ 100 $ and the sum of $ k $ over all test cases does not exceed $ 500 $ .",
+      "formatO": "For each test case, output a single line containing an integer: the number of different deterministic max-heaps produced by applying the aforementioned operation $ \\mathrm{add} $ exactly $ k $ times, modulo $ p $ .",
+      "hint": "For the first testcase, if we choose $ v = 1 $ and do the operation, we would have $ a = [1, 0, 0] $ , and since $ a_2 = a_3 $ , we can choose either of them when doing the first $ \\mathrm{pop} $ operation, so such heap is not a deterministic max-heap.\n\nAnd if we choose $ v = 2 $ , we would have $ a = [1, 1, 0] $ , during the first $ \\mathrm{pop} $ , the following would happen:\n\n- initialize $ v $ as $ 1 $\n- since $ a_{2v} > a_{2v + 1} $ , choose $ 2v $ as $ x $ , then $ x = 2 $\n- assign $ a_x $ to $ a_v $ , then $ a = [1, 1, 0] $\n- assign $ x $ to $ v $ , then $ v = 2 $\n- since $ v $ is a leaf, assign $ -1 $ to $ a_v $ , then $ a = [1, -1, 0] $\n\nAnd during the second $ \\mathrm{pop} $ , the following would happen:\n\n- initialize $ v $ as $ 1 $\n- since $ a_{2v} < a_{2v + 1} $ , choose $ 2v + 1 $ as $ x $ , then $ x = 3 $\n- assign $ a_x $ to $ a_v $ , then $ a = [0, -1, 0] $\n- assign $ x $ to $ v $ , then $ v = 3 $\n- since $ v $ is a leaf, assign $ -1 $ to $ a_v $ , then $ a = [0, -1, -1] $\n\nSince both the first and the second $ \\mathrm{pop} $ operation are deterministic, this is a deterministic max-heap. Also, if we choose $ v = 3 $ , $ a $ would be a deterministic max-heap, so the answer is $ 2 $ .",
+      "locale": "en"
+    },
+    "samples": [
+      [
+        "6\n2 1 998244353\n3 2 998244853\n3 3 998244353\n3 4 100000037\n4 2 100000039\n4 3 100000037",
+        "2\n12\n40\n100\n32\n224"
+      ],
+      [
+        "1\n100 500 100000037",
+        "66681128"
+      ],
+      [
+        "2\n87 63 100000037\n13 437 100000039",
+        "83566569\n54517140"
+      ]
+    ],
+    "limits": {
+      "time": [
+        4000
+      ],
+      "memory": [
+        512000
+      ]
+    },
+    "matched_samples": 0,
+    "source_html_sha256": "73344ed5eec2e0a483db8ed18289f93d301fac97e1679920d6c3aa2db3e898d4"
+  },
+  "case_hashes": [
+    {
+      "number": 1,
+      "input_sha256": "74aaccd6c3ae014f5191c5539e073bfdce3f7a143df87a86d8044595d2807aed",
+      "expected_sha256": "3e0792438d76bed104bc496bbe391c0f23731a8eb2610ca769dd7118ed8dea94"
+    },
+    {
+      "number": 2,
+      "input_sha256": "e4d8f301e43ddfb8afeb3c13f0c839a2ea47800291a6aba9d85ec0c8bdd3e2d0",
+      "expected_sha256": "2d44453802bab92a75d1e69fad7083b1d9e3ff067adca78999a4742cd8829d03"
+    },
+    {
+      "number": 3,
+      "input_sha256": "5177648a646e0fa9e5d4263752ee388d1da93d5f73ffb8bca38394349212eec8",
+      "expected_sha256": "1ec7729fdfd306931afbd12d8464614515e5a7e5765c838c4e90cb9fc7860dd3"
+    },
+    {
+      "number": 4,
+      "input_sha256": "c3622365cabe05f4fc52019cdcbea6025826a81431da75c8b7ac03d4de1994ba",
+      "expected_sha256": "efe29c6e28b05f1a7cadaaeeea9551ab5bd3c7649076343a57af52d7d3bb2801"
+    },
+    {
+      "number": 5,
+      "input_sha256": "78f19d2c791f748d6605a776865cd62e53419c956cd0123d9bd5bceb2fe12e01",
+      "expected_sha256": "b342da7e2292952dca92e807eb56a4020d8e634e9c523eb3a17cac0b5b7db684"
+    },
+    {
+      "number": 6,
+      "input_sha256": "4830365ec9b95bf8d017c410a97fd6ed09b467e6bcb14d04069922d40b004324",
+      "expected_sha256": "8e2720c8219c9311b0d881838d447114b322ec4e12e2ace4aec2347e3c22022e"
+    },
+    {
+      "number": 7,
+      "input_sha256": "ff5936d8ae7fba9c8ff5085df51bca49a5a82bb5762e04c9678e934f9a361836",
+      "expected_sha256": "b759554bdef5bb97348a3b90e8983292edb0794b66344fdc166abb0c5adfa62b"
+    },
+    {
+      "number": 8,
+      "input_sha256": "fa737ff186e1c19b365d8329c9da4334aecff3ec8d8ff3d766ffc84158806bbc",
+      "expected_sha256": "d9f8b89873a60643a8a88a00d583e96d33b74cef66fa29f2e6ef4ee66d3ac4f0"
+    },
+    {
+      "number": 9,
+      "input_sha256": "3e2acd8a7fb20484a9854540dcf9f6337771e2582755f1fb94734c0b5478dd91",
+      "expected_sha256": "fc87e7439c5e1f1a32b4ba724d6a5c6dd8427d435a064a95249733eb9f4d4068"
+    },
+    {
+      "number": 10,
+      "input_sha256": "80a795c58d62b39f799e6bd9785038feb48789303f866a0ff2480f9dec6825f0",
+      "expected_sha256": "d8f4d2db2dae0988f465552632ec0a1939acc70729a3c9a815cb75fc2b22a978"
+    },
+    {
+      "number": 11,
+      "input_sha256": "22eac3cdc111b39854b9eb1c6afef619ed670e57687f5694fe7c76b6b7707290",
+      "expected_sha256": "0057ebe6b4a8afa904b4cf5e398130401d5248882b0058d6148b270c76032768"
+    },
+    {
+      "number": 12,
+      "input_sha256": "f9e4328e79c406a9e3bb4cf0f55e74d103efd29a4879b9fe670fa3fac45c1eb5",
+      "expected_sha256": "c2d44285fb7feb656590eb251f505d5994167f28786df79eb77fe32380fcf30a"
+    },
+    {
+      "number": 13,
+      "input_sha256": "b5bef1a62dd768338cc215f8149f0f78229483cb811eb68588b5a3546becc865",
+      "expected_sha256": "aea5ee6ef8df383aee0c10e9e3843ae6b7fff76016ae4d8d94e5071eca38ea81"
+    },
+    {
+      "number": 14,
+      "input_sha256": "f1494aa26f06f3ab426c2f23b87ef69689678015ad95eeeff5878e26814738a0",
+      "expected_sha256": "29fc2629dae3350da9823f2fac14bf996e3955125bae82809476cb69be62fa8b"
+    },
+    {
+      "number": 15,
+      "input_sha256": "73fe38aedcd12a5a64500fdcaad66e67f1c2ee0740a83d64cb8f16ac9d3dd96b",
+      "expected_sha256": "07634c800d5cbd5c8de102e4820512d29e09177594d413332e93100a5c5972c9"
+    },
+    {
+      "number": 16,
+      "input_sha256": "2e8a2d25096fba6df8a826234d108c633ea78764a048b88b07e7a09e5e3f8afd",
+      "expected_sha256": "a42a52bc3a8b60ea1d51c7c8714f1c3254a386b4d71f91f8ed5ad07200ea3002"
+    },
+    {
+      "number": 17,
+      "input_sha256": "b4fa119438595389a06b3fcd40deef3f993682fce2c39f2250f7ddd538157adc",
+      "expected_sha256": "14baa67ef3d22900ba2def01737d581ea47c6a6b3af776c283446d3eecc026bf"
+    },
+    {
+      "number": 18,
+      "input_sha256": "18c340c0f40694ceed0906d51f1c26e42e96c5b032f60875e635490e7c54c3d6",
+      "expected_sha256": "675a48be198220ecce8971bf1832cc713f20fd2a678b425ad2da611f368490d2"
+    },
+    {
+      "number": 19,
+      "input_sha256": "136cfc2fa9417ee181e39797b2d1219b0e02c30dd636d7866997b4ac85fb7eff",
+      "expected_sha256": "86c18b163748fc1f2ce34d5d36dea5a5a3f693042c15d4730bdadc2922e22525"
+    },
+    {
+      "number": 20,
+      "input_sha256": "2de48ece7a3cbb4077919a7bfe7491ef69bba4e77179119200590241d49855fc",
+      "expected_sha256": "b59beff2470cd60c7d84e532e232c0a280309fc1dc40d0df5cfbed8ab118962c"
+    },
+    {
+      "number": 21,
+      "input_sha256": "41ab03c60df9cc4515aa5d8831ef1176d038801a63a342b90356bf16ff3fbe47",
+      "expected_sha256": "151ce9ea6c5748c4eade5e84b10dece69b754f1241851c054fbb96e058d1027e"
+    },
+    {
+      "number": 22,
+      "input_sha256": "1394832e88c541fceeb03f1f9a74e447168af1a86c91015e02e6a12fa2627782",
+      "expected_sha256": "7671033aacbe4b890a62fb6512205e1b10ea70028d69de5b91f1647dbca3fce9"
+    },
+    {
+      "number": 23,
+      "input_sha256": "c352ab58547b2c3cc82559e27931afced80f272b3270498155d25b7d8b365a42",
+      "expected_sha256": "682541b0b1c7a4b0fc759e9ce2b029256bf96bb1c3801b7b55d6e608b3baecf7"
+    },
+    {
+      "number": 24,
+      "input_sha256": "bb1c67bc06641a8a6d0b00354b0991d9e71c003cf5d73724679fd6a8dd501879",
+      "expected_sha256": "61f12cc077546bde32474b5fcdbd0f7010def62586e969e71b9e9881ac9fedf9"
+    },
+    {
+      "number": 25,
+      "input_sha256": "8bc11089c9c3f76c07ac99687606999284a4e5784ca24e4c8ecc4e6be64ccdf4",
+      "expected_sha256": "f7f6d417bfbbf7bf5b6726f326dfd45aa5308dc47434940e47ab4e7d2bfe8731"
+    },
+    {
+      "number": 26,
+      "input_sha256": "ab99fa838e712db2c52705c7e95876a515690cb889efdeaac0e4be114763b5bd",
+      "expected_sha256": "04e226276bef409e9e396a4bc8a4f51211ee5c83f8b5b4e2b3a1a847f7ae26c4"
+    },
+    {
+      "number": 27,
+      "input_sha256": "b72cc35c7d9f54cde722242fd83c854040c9a47f303c90073ec897a4b4f7f485",
+      "expected_sha256": "9c331546407d2494b4dee1dfb0e29163717ce4a74af86b3deea868fd8e275b98"
+    },
+    {
+      "number": 28,
+      "input_sha256": "2e7e7a4d816c6252fc75b127a5acc5ebe1513a2cd8e87874325aaa8927cfde22",
+      "expected_sha256": "c4667c2141a07ea01ed73763700dde122e7f8db76370758770d8639d0854b7fb"
+    },
+    {
+      "number": 29,
+      "input_sha256": "5561d1cfe448a1cd5bb722cccd0917e5f6f5a7bfc16bc19296bf354811d1d6fe",
+      "expected_sha256": "70f674011f7fdebb974d1be6cad4ccced95011d61345618dc5612d230e6bb05b"
+    },
+    {
+      "number": 30,
+      "input_sha256": "abe310822b0ec1dbd4623e44cc65ef35fb36984a63a96a8a1b269289ccf66943",
+      "expected_sha256": "949a37094853ba40d6e09d2be0f7d95223de83cb1de056c4e413c1434a394b12"
+    },
+    {
+      "number": 31,
+      "input_sha256": "2004052e875ae5c42925b70acf4c353ff1df9b9c5c764556e0986456c2f192dc",
+      "expected_sha256": "dede1976c9717c2c3625047f8a1249a0828598b0d3ea6c6939d170798d622f77"
+    },
+    {
+      "number": 32,
+      "input_sha256": "33568e29f50ec2221b96ef614aaa3a102c208217d8253e3d1d8347c8ba4b935d",
+      "expected_sha256": "be8475ae13e76ffd28cf106c560c12d9d77143397d9464d4e9ada3ba3534004f"
+    },
+    {
+      "number": 33,
+      "input_sha256": "8699de0d00d764a63115b9bd8fae6c015c0b4f410b076fd35760e7929b049aca",
+      "expected_sha256": "42841f8ed98ccd5314f88229e0ff738b70d98e744c10b046787c2f93b0cfded0"
+    },
+    {
+      "number": 34,
+      "input_sha256": "b6b9b16446cdcbd5337104c9bb4885ec7e8af312aff9a76c7809d76b2c29fc6e",
+      "expected_sha256": "9091ed91c688117b2355eba65b1073e1542bae51c7ab84d0de4d58ef7e6ee8e2"
+    },
+    {
+      "number": 35,
+      "input_sha256": "cab6d00b9888a46144bbb1173bcf75d85f08f39dda0c2b5c69e4c523497b0a16",
+      "expected_sha256": "1d5611c296e1209f92847236518a6ca44c5465d63757e83d0a2d4eae8f269f91"
+    },
+    {
+      "number": 36,
+      "input_sha256": "1f6e9f8344e2babac5e2c4866a077c138d2d624e9cb8fb4da7e027ed1cf0b400",
+      "expected_sha256": "d836b3879b5d0574c08881c4e733371705efec87dc4f95ca65fd22809ecc5b02"
+    },
+    {
+      "number": 37,
+      "input_sha256": "045143059f589fe78b2b7610b2a796966d918d9253db24c2008fecb6a5fed07f",
+      "expected_sha256": "60d4e28a85f06155a1fef52c464fea103c251b12e092f5a227b9aba5256ed33d"
+    },
+    {
+      "number": 38,
+      "input_sha256": "3f4e55c37ec678a3b5fa31d4892d768c46ece560c91739727a9f4e3004fdd9a8",
+      "expected_sha256": "0401b6877250c5e92fc861f213cb6237744b5fa397fe428bb4ddb443b3bac0a8"
+    },
+    {
+      "number": 39,
+      "input_sha256": "5fe671742d77ae9a99610536db7bda1cadd8bcf11ed62aeea97f412d933bb2af",
+      "expected_sha256": "3f3130c2237210c75f5cab74fd7b5e384a1ea7cc3fb4e0e682ee4d209eddd174"
+    },
+    {
+      "number": 40,
+      "input_sha256": "937937e7fb0fa728df3a6c7aa2d033f28a1461ba0da1d53b399caf19295992b8",
+      "expected_sha256": "13b24e2d8fc6111f5e6415916b9c82cb5b322585a263710590a4e383c7ce5cd9"
+    },
+    {
+      "number": 41,
+      "input_sha256": "c6ce17c43a1a5ef2af13ec3131c1a65acf1ef39eb34ba510e9cd4d530c051c36",
+      "expected_sha256": "95e6ff00b7ea1b532ea8c342c2652e7de6cc76ef2f2b81dc802d473640879f47"
+    },
+    {
+      "number": 42,
+      "input_sha256": "29999d858aacdfa54218690da5e768876dcabb3184dd03a35b18eb86924de7f4",
+      "expected_sha256": "516dc6d7ad6d83f5f22a62b9a7f67d4d743928810142099b710b9338c9072987"
+    },
+    {
+      "number": 43,
+      "input_sha256": "60f01dab88494f3bbd71d26a6588a0dcb63b6d686a31153f24fc1e2be7669014",
+      "expected_sha256": "3e0792438d76bed104bc496bbe391c0f23731a8eb2610ca769dd7118ed8dea94"
+    },
+    {
+      "number": 44,
+      "input_sha256": "bb1c67bc06641a8a6d0b00354b0991d9e71c003cf5d73724679fd6a8dd501879",
+      "expected_sha256": "61f12cc077546bde32474b5fcdbd0f7010def62586e969e71b9e9881ac9fedf9"
+    },
+    {
+      "number": 45,
+      "input_sha256": "2e422b7a404f3d5da9ca0bc39097534782ce59c82bc4153e354f2f55556713a8",
+      "expected_sha256": "3e0792438d76bed104bc496bbe391c0f23731a8eb2610ca769dd7118ed8dea94"
+    },
+    {
+      "number": 46,
+      "input_sha256": "29322bd6e0c03bfb2d1cf90ce06656c56b523537e7e62774286f175e34551917",
+      "expected_sha256": "53c9b6286bf5a06c8150ba9046e006390f600b6184ec89ca7505c7cd2e881076"
+    },
+    {
+      "number": 47,
+      "input_sha256": "c21440f58d8d7c14f6a2d8b8d432a35be0c5179fcd8a383e89597ab4847f1f39",
+      "expected_sha256": "72f3864b578074cfd2f5a1222cd7818982aea3fe17effcb1c456441f55423ba8"
+    },
+    {
+      "number": 48,
+      "input_sha256": "b9a3a18fd7d9e467634a49de6244fd86baff192e275db28e1263b42b281cc2db",
+      "expected_sha256": "f1deea9cfd922583a96641892d70f4dc8e17502bfc4f4f73f1f090c83be46086"
+    },
+    {
+      "number": 49,
+      "input_sha256": "1d56bd59fb996b1add6120976ae85dda3bd678a4b3fdac04a4b91f6848437d4e",
+      "expected_sha256": "00a1431bd6a80aec8fec4865b362ebfab0c6741a25935de85314a48cdc023a37"
+    },
+    {
+      "number": 50,
+      "input_sha256": "a88022111b18b67eff5b1332bce7eea3444637e28299bd082909ff48597eaa02",
+      "expected_sha256": "737d72881c04bd5356f7d7be73fe9736f69355176bf6197e305500e0a5d8c552"
+    },
+    {
+      "number": 51,
+      "input_sha256": "05816b6d75b5581916a49896a0227f2c1a82f162252de92197c55a9f9e4061f1",
+      "expected_sha256": "da0fbd476fd9b0925fc71ef0887a6fc9e47193acace3dd148cb5b624eb622af4"
+    },
+    {
+      "number": 52,
+      "input_sha256": "a141b7bf9dc97d136e0c9bd005aaede01dbfed5b0d629fbe464180ecf2d84004",
+      "expected_sha256": "b7b2e1f54d2ccb0526144f9b59d830332e289583a6ae9568230a0a45a09fea7a"
+    },
+    {
+      "number": 53,
+      "input_sha256": "53ef0590784aa678823b10540b3ce45bb191b4d603a63ad63a7e057f6d354577",
+      "expected_sha256": "4c1c6008e8ff4e65f3a1a2816e508996fddfaacff90ba9f8db572e3ed8101065"
+    },
+    {
+      "number": 54,
+      "input_sha256": "bb1c67bc06641a8a6d0b00354b0991d9e71c003cf5d73724679fd6a8dd501879",
+      "expected_sha256": "61f12cc077546bde32474b5fcdbd0f7010def62586e969e71b9e9881ac9fedf9"
+    },
+    {
+      "number": 55,
+      "input_sha256": "2e422b7a404f3d5da9ca0bc39097534782ce59c82bc4153e354f2f55556713a8",
+      "expected_sha256": "3e0792438d76bed104bc496bbe391c0f23731a8eb2610ca769dd7118ed8dea94"
+    },
+    {
+      "number": 56,
+      "input_sha256": "46972ecff49d04fd98e66714ad08770ceb10f890c77edc0fc3859c951e2c0b40",
+      "expected_sha256": "3673ec97e7a28cb8902b7884fba0e107dc0ea963565f3bb279ca332d13c65b4a"
+    },
+    {
+      "number": 57,
+      "input_sha256": "af0b351664c5a49a9f74e83b068b639717552b46496d314c8bd4ada3fae71c12",
+      "expected_sha256": "ada1e5f719053091022693bb4db1876407dbb4e2211134f19048f95fcb5cdeaa"
+    },
+    {
+      "number": 58,
+      "input_sha256": "2bc529d31e47845d801df20e28bb724daa638983d54fadb69d2e67d90bd63923",
+      "expected_sha256": "90adcfedac79837bcf2c2803c07a5eea9f5b88d3d9c80b73c37819402cc52946"
+    },
+    {
+      "number": 59,
+      "input_sha256": "3f9540aef5607c4eaa8a81d782e04c1f71e5ee7625ecaadf4d99beb7bc81be2a",
+      "expected_sha256": "eb5ccb129cdcb6c985fa1d5421f00eb8994a5de7cbd04b04053e529d7819f341"
+    },
+    {
+      "number": 60,
+      "input_sha256": "0dd265d3d831b84109a820f1b0057f85830c4c69879ca991c71139e6c504bc41",
+      "expected_sha256": "e7f9932a3de2ddfeb89c3b006d1c1812c0ef7e45e398a0fea6aaa269f85d7cd6"
+    }
+  ]
+}

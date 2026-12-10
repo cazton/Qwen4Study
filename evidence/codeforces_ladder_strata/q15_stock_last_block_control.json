@@ -1,0 +1,14 @@
+{
+  "problem": "2003F",
+  "original_block_count": 4,
+  "rule": "Only the last block, without repairs; diagnostic only. The scored prompt required a single program. Earlier alternative blocks were not attempted.",
+  "gnu_grade_last_block_only": {
+    "pass": false,
+    "available_hidden_cases": 50,
+    "hidden_cases_passed": 0,
+    "public_cases_passed": 0,
+    "case_kind": "public",
+    "case_index": 1,
+    "verdict": "wrong_answer"
+  }
+}
