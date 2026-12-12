@@ -1,0 +1,20 @@
+{
+  "scored": true,
+  "pass": false,
+  "cases": 2,
+  "observed_cases_including_first_failure": 1,
+  "passed_before_return": 0,
+  "official_error": -4,
+  "seconds": 1833.04976025,
+  "usage": {
+    "completion_tokens": 129104,
+    "prompt_tokens": 632,
+    "total_tokens": 129736,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "finish": "stop",
+  "extraction": "primary implementation v2",
+  "code_blocks": 1
+}

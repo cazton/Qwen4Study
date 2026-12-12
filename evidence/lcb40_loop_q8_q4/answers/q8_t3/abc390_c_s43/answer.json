@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\n**Key observation:** The set of black cells must form exactly one rectangle. Since there is at least one already-black cell (`#`), the rectangle is uniquely determined: it must be the **bounding box** of all currently black cells.\n\nSo:\n1. Compute `min_r, max_r, min_c, max_c` = smallest/largest row/column indices containing a `#`.\n2. Every cell inside this bounding box must become black. That's fine for `?` cells (we can paint them black), but a `.` inside the box is a contradiction → answer `No`.\n3. Every cell outside the box must be white or `?` — `#` cells can't be outside the box by construction, so nothing else to check.\n\nConversely, if no `.` lies inside the bounding box, we can paint every `?` inside the box black and every `?` outside white, producing exactly that rectangle. Hence the condition is both necessary and sufficient.\n\n**Edge cases:**\n- No `#` at all (violated by constraints, but handle safely): then the black set would be empty, which cannot be written as a rectangle with `a ≤ b`, `c ≤ d` → print `No`.\n- H = W = 1 with `#` → bounding box is that single cell, answer `Yes`.\n- All `?` plus exactly one `#` → bounding box is one cell → `Yes`.\n- Multiple `#` in one row/column, `#` touching borders, etc. — all handled naturally.\n- A `.` in a row above the bounding box but within its column range is irrelevant (it stays white).\n\n**Complexity:** Computing the bounding box is O(H·W) and scanning the box is O(H·W) in the worst case. Total time **O(H·W)** ≤ 10⁶ operations; space **O(H·W)** for the grid (we only need to keep the grid, so O(H·W) memory).\n\n## Implementation\n\n```python\nimport sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n    H = int(data[0])\n    W = int(data[1])\n    grid = [data[2 + i] for i in range(H)]  # bytes objects\n\n    min_r = H\n    max_r = -1\n    min_c = W\n    max_c = -1\n\n    hash_b = ord('#')\n    dot_b = ord('.')\n\n    for i in range(H):\n        row = grid[i]\n        c = row.find(b'#')\n        if c != -1:\n            if i < min_r:\n                min_r = i\n            max_r = i\n            # rightmost '#'\n            c2 = row.rfind(b'#')\n            if c2 < min_c:\n                min_c = c\n            if c2 > max_c:\n                max_c = c2\n\n    if max_r == -1:\n        # no black cells at all -> cannot form a rectangle\n        sys.stdout.write(\"No\\n\")\n        return\n\n    for i in range(min_r, max_r + 1):\n        seg = grid[i][min_c:max_c + 1]\n        if dot_b in seg:\n            sys.stdout.write(\"No\\n\")\n            return\n\n    sys.stdout.write(\"Yes\\n\")\n\nmain()\n```",
+        "reasoning_content": "Standard: find bounding box of '#' cells, check all cells inside bounding box are not '.', and all '#' outside... well by definition bounding box covers all '#'. Check that no '.' inside the bounding box. Since there's at least one '#', bounding box exists.\n\nEdge case: all cells are '.' or '?' — but constraint says at least one '#'. Still, handle gracefully: print No.\n\nLet me write it.\n\nRead input, compute min_r, max_r, min_c, max_c over '#'. Then for i in range(min_r, max_r+1), for j in range(min_c, max_c+1), if grid[i][j] == '.', print No.\n\nComplexity O(H*W).\n\nLet's write the solution with fast IO."
+      }
+    }
+  ],
+  "created": 1797081329,
+  "model": "qwen4-q8_t3",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 902,
+    "prompt_tokens": 714,
+    "total_tokens": 1616,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-Ha00SZj4gWag40bc9dWA8LMDp1fT0kOD",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 714,
+    "prompt_ms": 710.265,
+    "prompt_per_token_ms": 0.9947689075630252,
+    "prompt_per_second": 1005.2586006631328,
+    "predicted_n": 902,
+    "predicted_ms": 14841.506,
+    "predicted_per_token_ms": 16.472259711431743,
+    "predicted_per_second": 60.708124903227485
+  }
+}

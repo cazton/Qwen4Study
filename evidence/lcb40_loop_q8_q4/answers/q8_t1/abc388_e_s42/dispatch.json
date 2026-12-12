@@ -1,0 +1,82 @@
+{
+  "job": [
+    "q8_t1",
+    "abc388_e",
+    42
+  ],
+  "attempt": 1,
+  "gpu": 0,
+  "readiness": {
+    "gpu": 0,
+    "arm": "q8_t1",
+    "args": [
+      "/opt/qwen4study/loop/engine/llama-server",
+      "--model",
+      "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+      "--loop-file",
+      "/opt/qwen4study/loop/looped-qwen4-loop.gguf",
+      "--loop",
+      "1",
+      "--loop-cd",
+      "0",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "48920",
+      "--alias",
+      "qwen4-q8_t1",
+      "--ctx-size",
+      "163840",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--n-gpu-layers",
+      "99",
+      "--threads",
+      "4",
+      "--threads-batch",
+      "4",
+      "--cache-ram",
+      "0",
+      "--reasoning-format",
+      "deepseek",
+      "--offline",
+      "--no-context-shift",
+      "--timeout",
+      "14400",
+      "--api-key-file",
+      "/opt/qwen4study/loop/runs/.apikey"
+    ],
+    "n_ctx": 163840,
+    "slots": 1,
+    "model_path": "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+    "loop_line": null,
+    "build": "b1-4066b9d",
+    "ready_utc": "2026-12-12T01:20:25Z",
+    "load_seconds": 6.1
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the programming problem independently. Return a self-contained explanation and an executable Python solution."
+      },
+      {
+        "role": "user",
+        "content": "There are N mochi (rice cakes), arranged in ascending order of size.\r\nThe size of the i-th mochi (1\\leq i\\leq N) is A_i.\nGiven two mochi A and B, with sizes a and b respectively, you can make one kagamimochi (a stacked rice cake) by placing mochi A on top of mochi B if and only if a is at most half of b.\nFind how many kagamimochi can be made simultaneously.\nMore precisely, find the maximum non-negative integer K for which the following is possible:\n\n- From the N mochi, choose 2K of them to form K pairs. For each pair, place one mochi on top of the other, to make K kagamimochi.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\dotsc A_N\n\nOutput\n\nPrint the maximum K such that K kagamimochi can be made simultaneously.\n\nConstraints\n\n\n- 2 \\leq N \\leq 5 \\times 10^5\n- 1 \\leq A_i \\leq 10^9 \\ (1 \\leq i \\leq N)\n- A_i \\leq A_{i+1} \\ (1 \\leq i < N)\n- All input values are integers.\n\nSample Input 1\n\n6\r\n2 3 4 4 7 10\n\nSample Output 1\n\n3\r\n\nThe sizes of the given mochi are as follows:\n\nIn this case, you can make the following three kagamimochi simultaneously:\n\nIt is not possible to make four or more kagamimochi from six mochi, so print 3.\n\nSample Input 2\n\n3\r\n387 388 389\n\nSample Output 2\n\n0\r\n\nIt is possible that you cannot make any kagamimochi.\n\nSample Input 3\n\n24\r\n307 321 330 339 349 392 422 430 477 481 488 537 541 571 575 602 614 660 669 678 712 723 785 792\n\nSample Output 3\n\n6\n\nRead standard input and write standard output.\n\nExplain your approach and why it is correct, discuss tricky edge cases and time and space complexity. Finish with a complete Python implementation in a single fenced code block."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "max_tokens": 131072,
+    "stream": false,
+    "model": "qwen4-q8_t1",
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "submitted_utc": "2026-12-12T01:32:42Z"
+}

@@ -1,0 +1,82 @@
+{
+  "job": [
+    "q8_t1",
+    "abc394_f",
+    43
+  ],
+  "attempt": 1,
+  "gpu": 0,
+  "readiness": {
+    "gpu": 0,
+    "arm": "q8_t1",
+    "args": [
+      "/opt/qwen4study/loop/engine/llama-server",
+      "--model",
+      "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+      "--loop-file",
+      "/opt/qwen4study/loop/looped-qwen4-loop.gguf",
+      "--loop",
+      "1",
+      "--loop-cd",
+      "0",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "48920",
+      "--alias",
+      "qwen4-q8_t1",
+      "--ctx-size",
+      "163840",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--n-gpu-layers",
+      "99",
+      "--threads",
+      "4",
+      "--threads-batch",
+      "4",
+      "--cache-ram",
+      "0",
+      "--reasoning-format",
+      "deepseek",
+      "--offline",
+      "--no-context-shift",
+      "--timeout",
+      "14400",
+      "--api-key-file",
+      "/opt/qwen4study/loop/runs/.apikey"
+    ],
+    "n_ctx": 163840,
+    "slots": 1,
+    "model_path": "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+    "loop_line": null,
+    "build": "b1-4066b9d",
+    "ready_utc": "2026-12-12T01:20:25Z",
+    "load_seconds": 6.1
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the programming problem independently. Return a self-contained explanation and an executable Python solution."
+      },
+      {
+        "role": "user",
+        "content": "You are given an undirected tree T with N vertices, numbered 1, 2, \\ldots, N. The i-th edge is an undirected edge connecting vertices A_i and B_i.\nA graph is defined to be an alkane if and only if it satisfies the following conditions:\n\n- The graph is an undirected tree.\n- Every vertex has degree 1 or 4, and there is at least one vertex of degree 4.\n\nDetermine whether there exists a subgraph of T that is an alkane, and if so, find the maximum number of vertices in such a subgraph.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 B_1\r\nA_2 B_2\r\n\\vdots\r\nA_{N - 1} B_{N - 1}\n\nOutput\n\nIf there exists a subgraph of T that is an alkane, print the maximum number of vertices in such a subgraph. Otherwise, print -1.\n\nConstraints\n\n\n- 1 \\leq N \\leq 2 \\times 10^5\n- 1 \\leq A_i, B_i \\leq N\n- The given graph is an undirected tree.\n- All input values are integers.\n\nSample Input 1\n\n9\r\n1 2\r\n2 3\r\n3 4\r\n4 5\r\n2 6\r\n2 7\r\n3 8\r\n3 9\n\nSample Output 1\n\n8\r\n\nLet (u, v) denote an undirected edge between vertices u and v.\nA subgraph consisting of vertices 1,2,3,4,6,7,8,9 and edges (1,2),(2,3),(3,4),(2,6),(2,7),(3,8),(3,9) is an alkane.\n\nSample Input 2\n\n7\r\n1 2\r\n1 3\r\n2 4\r\n2 5\r\n3 6\r\n3 7\n\nSample Output 2\n\n-1\n\nSample Input 3\n\n15\r\n8 5\r\n2 9\r\n1 12\r\n6 11\r\n9 3\r\n15 1\r\n7 12\r\n7 13\r\n10 5\r\n6 9\r\n5 1\r\n1 9\r\n4 5\r\n6 14\n\nSample Output 3\n\n11\n\nRead standard input and write standard output.\n\nExplain your approach and why it is correct, discuss tricky edge cases and time and space complexity. Finish with a complete Python implementation in a single fenced code block."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 43,
+    "reasoning_effort": "high",
+    "max_tokens": 131072,
+    "stream": false,
+    "model": "qwen4-q8_t1",
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "submitted_utc": "2026-12-12T05:18:21Z"
+}

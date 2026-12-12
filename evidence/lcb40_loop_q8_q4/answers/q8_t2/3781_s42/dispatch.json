@@ -1,0 +1,82 @@
+{
+  "job": [
+    "q8_t2",
+    "3781",
+    42
+  ],
+  "attempt": 1,
+  "gpu": 1,
+  "readiness": {
+    "gpu": 1,
+    "arm": "q8_t2",
+    "args": [
+      "/opt/qwen4study/loop/engine/llama-server",
+      "--model",
+      "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+      "--loop-file",
+      "/opt/qwen4study/loop/looped-qwen4-loop.gguf",
+      "--loop",
+      "2",
+      "--loop-cd",
+      "0",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "48921",
+      "--alias",
+      "qwen4-q8_t2",
+      "--ctx-size",
+      "163840",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--n-gpu-layers",
+      "99",
+      "--threads",
+      "4",
+      "--threads-batch",
+      "4",
+      "--cache-ram",
+      "0",
+      "--reasoning-format",
+      "deepseek",
+      "--offline",
+      "--no-context-shift",
+      "--timeout",
+      "14400",
+      "--api-key-file",
+      "/opt/qwen4study/loop/runs/.apikey"
+    ],
+    "n_ctx": 163840,
+    "slots": 1,
+    "model_path": "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+    "loop_line": "qwen4exp loop: 2 passes over layers [12, 28), LoopCD omega 0.000",
+    "build": "b1-4066b9d",
+    "ready_utc": "2026-12-12T01:20:45Z",
+    "load_seconds": 6.1
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the programming problem independently. Return a self-contained explanation and an executable Python solution."
+      },
+      {
+        "role": "user",
+        "content": "You are given an integer side, representing the edge length of a square with corners at (0, 0), (0, side), (side, 0), and (side, side) on a Cartesian plane.\nYou are also given a positive integer k and a 2D integer array points, where points[i] = [x_i, y_i] represents the coordinate of a point lying on the boundary of the square.\nYou need to select k elements among points such that the minimum Manhattan distance between any two points is maximized.\nReturn the maximum possible minimum Manhattan distance between the selected k points.\nThe Manhattan Distance between two cells (x_i, y_i) and (x_j, y_j) is |x_i - x_j| + |y_i - y_j|.\n \nExample 1:\n\nInput: side = 2, points = [[0,2],[2,0],[2,2],[0,0]], k = 4\nOutput: 2\nExplanation:\n\nSelect all four points.\n\nExample 2:\n\nInput: side = 2, points = [[0,0],[1,2],[2,0],[2,2],[2,1]], k = 4\nOutput: 1\nExplanation:\n\nSelect the points (0, 0), (2, 0), (2, 2), and (2, 1).\n\nExample 3:\n\nInput: side = 2, points = [[0,0],[0,1],[0,2],[1,2],[2,0],[2,2],[2,1]], k = 5\nOutput: 1\nExplanation:\n\nSelect the points (0, 0), (0, 1), (0, 2), (1, 2), and (2, 2).\n\n \nConstraints:\n\n1 <= side <= 10^9\n4 <= points.length <= min(4 * side, 15 * 10^3)\npoints[i] == [xi, yi]\nThe input is generated such that:\n\t\npoints[i] lies on the boundary of the square.\nAll points[i] are unique.\n\n\n4 <= k <= min(25, points.length)\n\nRequired Python interface:\nclass Solution:\n    def maxDistance(self, side: int, points: List[List[int]], k: int) -> int:\n        \n\nExplain your approach and why it is correct, discuss tricky edge cases and time and space complexity. Finish with a complete Python implementation in a single fenced code block."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "max_tokens": 131072,
+    "stream": false,
+    "model": "qwen4-q8_t2",
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "submitted_utc": "2026-12-12T06:41:14Z"
+}

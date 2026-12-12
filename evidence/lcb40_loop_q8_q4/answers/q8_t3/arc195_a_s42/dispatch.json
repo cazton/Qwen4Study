@@ -1,0 +1,82 @@
+{
+  "job": [
+    "q8_t3",
+    "arc195_a",
+    42
+  ],
+  "attempt": 1,
+  "gpu": 1,
+  "readiness": {
+    "gpu": 1,
+    "arm": "q8_t3",
+    "args": [
+      "/opt/qwen4study/loop/engine/llama-server",
+      "--model",
+      "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+      "--loop-file",
+      "/opt/qwen4study/loop/looped-qwen4-loop.gguf",
+      "--loop",
+      "3",
+      "--loop-cd",
+      "0",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "48921",
+      "--alias",
+      "qwen4-q8_t3",
+      "--ctx-size",
+      "163840",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--n-gpu-layers",
+      "99",
+      "--threads",
+      "4",
+      "--threads-batch",
+      "4",
+      "--cache-ram",
+      "0",
+      "--reasoning-format",
+      "deepseek",
+      "--offline",
+      "--no-context-shift",
+      "--timeout",
+      "14400",
+      "--api-key-file",
+      "/opt/qwen4study/loop/runs/.apikey"
+    ],
+    "n_ctx": 163840,
+    "slots": 1,
+    "model_path": "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+    "loop_line": "qwen4exp loop: 3 passes over layers [12, 28), LoopCD omega 0.000",
+    "build": "b1-4066b9d",
+    "ready_utc": "2026-12-12T10:26:18Z",
+    "load_seconds": 6.1
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the programming problem independently. Return a self-contained explanation and an executable Python solution."
+      },
+      {
+        "role": "user",
+        "content": "There is a sequence A = (A_1,\\dots,A_N). Determine whether there are at least two subsequences of A that match the sequence B = (B_1,\\dots,B_M). Two subsequences are distinguished if they are taken from different positions, even if they coincide as sequences.\n\nSubsequence\nA subsequence of A is a sequence obtained by removing zero or more elements from A and leaving the remaining elements in their original order.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\nA_1 A_2 \\ldots A_N\nB_1 B_2 \\ldots B_M\n\nOutput\n\nIf there are at least two subsequences of A that match B, print Yes. Otherwise, print No.\n\nConstraints\n\n\n- 1 \\leq M \\leq N \\leq 2\\times 10^5\n- 1 \\leq A_i \\leq 10^9\n- 1 \\leq B_i \\leq 10^9\n- All input values are integers.\n\nSample Input 1\n\n4 2\n1 2 1 2\n1 2\n\nSample Output 1\n\nYes\n\nThere are three subsequences of A that match B: (A_1,A_2), (A_1,A_4), (A_3,A_4).\n\nSample Input 2\n\n3 2\n1 2 1\n1 2\n\nSample Output 2\n\nNo\n\nThere is only one subsequence of A that matches B: (A_1,A_2).\n\nSample Input 3\n\n3 2\n1 1 2\n2 1\n\nSample Output 3\n\nNo\n\nThere are no subsequences of A that match B.\n\nRead standard input and write standard output.\n\nExplain your approach and why it is correct, discuss tricky edge cases and time and space complexity. Finish with a complete Python implementation in a single fenced code block."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "max_tokens": 131072,
+    "stream": false,
+    "model": "qwen4-q8_t3",
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "submitted_utc": "2026-12-12T11:59:12Z"
+}

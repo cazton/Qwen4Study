@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\nSince there is at least one `#` in the grid, any valid final configuration is forced:\n\n- The set of black cells must be a rectangle `R`.\n- Every cell that is already `#` must lie inside `R`.\n- Therefore `R` must contain the bounding box of all `#` cells: rows `a..b` = min/max row index of a `#`, columns `c..d` = min/max column index of a `#`.\n\nIf we take `R` to be exactly that bounding box, then:\n- All existing `#` cells are black — consistent.\n- All cells outside `R` are white, and by definition of the bounding box there is no `#` outside `R` — consistent.\n- All `?` inside `R` get painted black, all `?` outside get painted white.\n\nThe only way this can fail is if some cell **inside** the bounding box is already `.` (white), because it would have to be black.\n\nSo the algorithm is simply:\n1. Scan the grid to find the minimum and maximum row and column indices of `#`.\n2. Check every cell inside that bounding rectangle; if any of them is `.`, print `No`, otherwise print `Yes`.\n\nThis bounding box is the *minimal* possible rectangle, and it's the only candidate, since any larger rectangle would still contain all the `#`s but would force extra black cells that could conflict with `.` cells outside... actually a larger rectangle is allowed only if it contains no `.` — but if the minimal box works, we're done, and if a larger box were needed, it would also need to contain the minimal box's cells (all must be black), so it would contain any `.` inside the minimal box too, which is already a contradiction. Hence checking the minimal box is sufficient and necessary.\n\n## Edge cases\n- **Exactly one `#`**: bounding box is that single cell; the rest can all be `?` or `.` — answer `Yes` unless... a `.` inside the box is impossible since the only cell inside is the `#`. Always `Yes`. ✔ (Sample 3)\n- **A `#` in a corner** with `.` inside the bounding box → `No`.\n- **All `?` except a `#`**: trivially `Yes`.\n- **Whole grid `#`**: `Yes`.\n- The problem guarantees at least one `#`, so no need to handle an empty bounding box (but the code guards against it anyway).\n\n## Complexity\n- Time: O(H·W) — at most 10⁶ cells, each scanned a constant number of times.\n- Space: O(H·W) for storing the grid (or O(H) if read row-by-row and processed streaming, but storing is fine).\n\n## Implementation\n\n```python\nimport sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    H = int(data[0])\n    W = int(data[1])\n    rows = [data[2 + i].decode() for i in range(H)]\n\n    min_r = min_c = None\n    max_r = max_c = -1\n\n    for i in range(H):\n        row = rows[i]\n        # find positions of '#' in this row\n        start = row.find('#')\n        if start == -1:\n            continue\n        end = row.rfind('#')\n        if min_r is None:\n            min_r = i\n        max_r = i\n        if min_c is None or start < min_c:\n            min_c = start\n        if end > max_c:\n            max_c = end\n\n    if min_r is None:\n        # No '#' at all (guaranteed not to happen by constraints)\n        print(\"Yes\")\n        return\n\n    ok = True\n    for i in range(min_r, max_r + 1):\n        # check only the segment between min_c and max_c for speed\n        seg = rows[i][min_c:max_c + 1]\n        if '.' in seg:\n            ok = False\n            break\n\n    print(\"Yes\" if ok else \"No\")\n\nmain()\n```",
+        "reasoning_content": "Standard: find bounding box of '#' cells, check all cells within bounding box are not '.', and all '#' outside box... by definition of bounding box, no '#' outside. So just check that no '.' inside the bounding box.\n\nEdge cases: at least one '#' guaranteed, so bounding box exists.\n\nImplement."
+      }
+    }
+  ],
+  "created": 1797050547,
+  "model": "qwen4-q4_t1",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 974,
+    "prompt_tokens": 714,
+    "total_tokens": 1688,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-M2mFJotNZbVacRYsN1LnSINPhOtjVu0b",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 714,
+    "prompt_ms": 407.986,
+    "prompt_per_token_ms": 0.5714089635854341,
+    "prompt_per_second": 1750.060051080184,
+    "predicted_n": 974,
+    "predicted_ms": 9260.289,
+    "predicted_per_token_ms": 9.517254881808839,
+    "predicted_per_second": 105.07231469773782
+  }
+}

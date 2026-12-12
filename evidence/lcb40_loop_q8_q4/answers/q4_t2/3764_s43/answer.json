@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\n**Key observation:** the constraint decomposes per row. The only coupling between rows is the global budget `k`.\n\n**Step 1 — reduce each row to its useful candidates.**\nIf, in an optimal solution, row `i` contributes `c` elements, then `c ≤ limits[i]`, and clearly the best possible choice for those `c` elements is the `c` largest values of row `i`. So without loss of generality, row `i` only ever contributes a **prefix** of its values sorted in decreasing order, of length at most `limits[i]`.\n\nSo keep for each row `i` only the `min(limits[i], m)` largest values → a candidate pool `C`.\n\n**Step 2 — spend the budget greedily.**\nFrom the pool `C` take the `min(k, |C|)` largest values and sum them.\n\n**Why this is correct:**\n* *Feasibility:* any subset of `C` takes, per row, a prefix of that row's descending order, with length ≤ `limits[i]`, and total size ≤ `k`. So it's a valid selection.\n* *Optimality:* take any valid selection `S`. Replace each row's chosen elements by the same number of largest elements of that row — the sum can only increase (or stay equal), and the row counts stay ≤ `limits[i]`, size stays ≤ `k`. The resulting selection uses only elements of `C`, and it is optimal among all selections of size ≤ `k` from `C`, i.e. exactly the top-`k` of `C` (values are non‑negative, so taking more never hurts).\n\n⚠️ A naive \"flatten everything and take the top `k`\" is **wrong**: `grid = [[5,5],[1]], limits = [1,2], k = 2` would give 10, but taking both 5's violates row 0's limit; the true answer is 6. The per-row trimming is what fixes this.\n\n## Edge cases\n* `k = 0` → answer 0 (top-0 slice is empty).\n* `limits[i] = 0` → that row contributes nothing (empty slice).\n* `k` larger than the total number of candidates → just sum all candidates.\n* All zeros → answer 0 naturally.\n* `limits[i] = m` → whole row is a candidate.\n\n## Complexity\n* Time: `O(n · m log m)` for sorting each row (or `O(n · m log limits[i])` with `heapq.nlargest`), plus `O(S log S)` where `S = Σ limits[i] ≤ n·m = 250,000`. Easily fast enough.\n* Space: `O(S)` for the candidate pool (plus the grid).\n\n```python\nfrom typing import List\nimport heapq\n\n\nclass Solution:\n    def maxSum(self, grid: List[List[int]], limits: List[int], k: int) -> int:\n        if k <= 0:\n            return 0\n\n        pool = []\n        for row, lim in zip(grid, limits):\n            if lim <= 0:\n                continue\n            # keep only the `lim` largest values of this row\n            if lim >= len(row):\n                pool.extend(row)\n            else:\n                # nlargest is efficient when lim is much smaller than len(row)\n                pool.extend(heapq.nlargest(lim, row))\n\n        if not pool:\n            return 0\n\n        # spend the budget k on the globally largest candidates\n        take = min(k, len(pool))\n        pool.sort(reverse=True)\n        return sum(pool[:take])\n```\n\n**Trace of Example 2:** `grid = [[5,3,7],[8,2,6]]`, `limits = [2,2]`, `k = 3`.\nRow 0 → top 2 of `[5,3,7]` = `[7,5]`; row 1 → top 2 of `[8,2,6]` = `[8,6]`.\nPool = `[7,5,8,6]`; take top 3 → `8+7+6 = 21`. ✔",
+        "reasoning_content": "Simple greedy: collect all elements with row index, sort descending, take top k.\n\nn*m up to 250,000 elements. Sorting is fine. Alternative: use heapq.nlargest or counting.\n\nLet me write the solution.\n\nApproach: Since each element's value is independent, and constraint is only per-row cap plus total k, greedy of taking largest k values works because per-row limits are never binding when we take globally largest: if we take a set S of size ≤ k, and some row i has more than limits[i] elements in S, we could swap... Actually we need to show that taking top k globally (with ties broken) yields a feasible selection. Claim: sort all elements descending, take first min(k, total) elements. Is it always feasible? Suppose row i contributes more than limits[i] elements among the top k. Hmm, is that possible? Yes: e.g., grid = [[5,5],[1]], limits=[1,2], k=2. Top 2 elements: 5 and 5 from row 0 — that's 2 from row 0, exceeding limit 1. Sum would be 10 but infeasible; feasible max is 5+1=6. So we need per-row selection.\n\nCorrect approach: For each row, sort descending, take at most limits[i] largest. Then collect all these candidate values, sort descending, take top k. This is correct: for each row, the best choice of at most limits[i] elements is the limits[i] largest in that row. Then among all rows, we pick at most k total; since within each row we take prefix of the sorted row, any selection of a global top-k from the candidate pool corresponds to a feasible selection (each row's chosen elements form a prefix of that row's sorted order, of size ≤ limits[i]). And the optimum: any feasible selection can be improved to a selection where each row's chosen elements are the top min(chosen count, limits[i]) of that row — which are all in the candidate pool. So the answer is top k of the candidate pool.\n\nEdge: k=0 → 0. Limits 0 → row contributes nothing.\n\nImplementation: For each row, sort descending and slice limits[i]. Collect. Sort all candidates descending, sum first k. Complexity O(n*m log m).\n\nAlternatively use heapq.nlargest(limits[i], row) — O(m log limits[i]).\n\nTotal candidates ≤ sum limits ≤ n*m ≤ 250,000. Sorting fine.\n\nLet's write final code with explanation.\n\nAlso mention alternative: use a min-heap of size k over candidates: O(C log k).\n\nEdge cases: k greater than total available candidates → just sum all. limits[i] = m for all. Values can be 0 → sum unaffected. k=0.\n\nWrite code."
+      }
+    }
+  ],
+  "created": 1797055131,
+  "model": "qwen4-q4_t2",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1530,
+    "prompt_tokens": 457,
+    "total_tokens": 1987,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-nT7PIqRvt4ZpuAyBcAoWxXFoi06I4BOP",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 457,
+    "prompt_ms": 344.796,
+    "prompt_per_token_ms": 0.7544770240700218,
+    "prompt_per_second": 1325.421408601028,
+    "predicted_n": 1530,
+    "predicted_ms": 19998.403,
+    "predicted_per_token_ms": 13.079400261608894,
+    "predicted_per_second": 76.45610501998586
+  }
+}

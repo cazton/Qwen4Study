@@ -1,0 +1,459 @@
+{
+  "study": "qwen4_loop_q8_q4_v1",
+  "frozen_utc": "2026-12-12T01:19:19Z",
+  "question": "Does the published trained loop add correct answers to Qwen4-35B-A3B at 8-bit, and does a 4-bit model with the loop match the 8-bit model without it?",
+  "dataset": {
+    "source": "livecodebench/code_generation_lite test6.jsonl (release v6 additions)",
+    "sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5",
+    "hf_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505"
+  },
+  "selection": "The publisher's ten problems, plus the first 30 medium or hard v6 problems not already chosen, ordered by SHA-256 of 'qwen4-loop-q8-2026-12-11:<question_id>'. Easy problems excluded.",
+  "engine": "llama.cpp 4066b9d with the looped-qwen4 patch, release llama-4066b9d-loop4 (CUDA 12), whose binaries release loop5 states are unchanged",
+  "loop_file": {
+    "name": "looped-qwen4-loop.gguf",
+    "release": "llama-4066b9d-loop5",
+    "sha256": "a9388bb7be806a0546b0605c7af93645a4a04b32b22c8593b1c96d9e37136dd0",
+    "contents": "Jason Titus v2.2 loop adapter (sliderforthewin/Looped-Qwen4-35B-A3B), separately trained two-pass and three-pass bundles, values unchanged"
+  },
+  "weights": {
+    "q8": "ggml-org/Qwen4-35B-A3B-GGUF Q8_0 (shards b03df4ac.., 3c440901.., 1711040e..)",
+    "q4": "ggml-org/Qwen4-35B-A3B-GGUF Q4_K_M @ a13293c9 (shards 3541f3a4.., 5adee87d.., 70d8ede7..)"
+  },
+  "arms": [
+    {
+      "name": "q8_t1",
+      "quant": "q8",
+      "passes": 1,
+      "loop_cd": 0,
+      "priority": "primary"
+    },
+    {
+      "name": "q8_t2",
+      "quant": "q8",
+      "passes": 2,
+      "loop_cd": 0,
+      "priority": "primary"
+    },
+    {
+      "name": "q4_t1",
+      "quant": "q4",
+      "passes": 1,
+      "loop_cd": 0,
+      "priority": "primary"
+    },
+    {
+      "name": "q4_t2",
+      "quant": "q4",
+      "passes": 2,
+      "loop_cd": 0,
+      "priority": "primary"
+    },
+    {
+      "name": "q8_t3",
+      "quant": "q8",
+      "passes": 3,
+      "loop_cd": 0,
+      "priority": "secondary"
+    }
+  ],
+  "hardware": "NVIDIA A100 80GB PCIe, one server process and one request at a time per GPU",
+  "settings": {
+    "context": 163840,
+    "max_tokens": 131072,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "reasoning_effort": "high",
+    "thinking": true,
+    "mtp": false,
+    "speculative": false,
+    "parallel_slots": 1,
+    "seeds": [
+      42,
+      43
+    ],
+    "note": "One llama-server process and one request at a time per GPU."
+  },
+  "schedule": "Seed 42 for every primary arm and problem first, then seed 43, then the secondary arm. Each (arm, problem, seed) answered once; a lost reply is recorded, never silently retried.",
+  "grading": "Official LiveCodeBench testing_util.run_test (commit 28fef95e) on all public and private cases, offline sandbox, same extraction rule as Test 1.",
+  "primary_comparisons": [
+    "q8_t2 vs q8_t1",
+    "q4_t2 vs q4_t1",
+    "q4_t2 vs q8_t1"
+  ],
+  "order": [
+    {
+      "id": "3750",
+      "title": "closest-equal-element-queries",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-15T19:30:00",
+      "set": "publisher",
+      "sha256": "f0ea8e160ea20cf42020b5f1fe55c1f31735c4b45bc0846683414fe439220a34"
+    },
+    {
+      "id": "abc388_c",
+      "title": "Various Kagamimochi",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-11T00:00:00",
+      "set": "publisher",
+      "sha256": "ff0c2836de014c923db447f8191261ab660de4bbee1a8c13dba5edce9caec0c7"
+    },
+    {
+      "id": "3714",
+      "title": "maximum-and-minimum-sums-of-at-most-size-k-subsequences",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-18T18:30:00",
+      "set": "publisher",
+      "sha256": "6332ecb79573b1bbd4e8d7b9a887bede3dbf18be42d7eb5262e02cb5990bf65a"
+    },
+    {
+      "id": "3764",
+      "title": "maximum-sum-with-at-most-k-elements",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-22T18:30:00",
+      "set": "publisher",
+      "sha256": "095aad61a9ce3dc2aa820157f468a8fa3ef10ef05965817193543a28f914286c"
+    },
+    {
+      "id": "abc388_e",
+      "title": "Simultaneous Kagamimochi",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-11T00:00:00",
+      "set": "publisher",
+      "sha256": "b21e294184c4daa3bebbc67aa621bd30ed02bfae4bbeebc529546ca5c24bab3f"
+    },
+    {
+      "id": "abc394_f",
+      "title": "Alkane",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-22T00:00:00",
+      "set": "publisher",
+      "sha256": "8b7db1c8d98aad6f22c3c916ad8a57f47eec7793d6ba5432dfc1ea062c4bdd6e"
+    },
+    {
+      "id": "3697",
+      "title": "minimum-increments-for-target-multiples-in-an-array",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-01T18:30:00",
+      "set": "publisher",
+      "sha256": "be7cf9f94d9dd5c791bbb57ebbd8b45696ba579ae4fb31faaa5b29254f4c57c1"
+    },
+    {
+      "id": "3751",
+      "title": "maximum-frequency-after-subarray-operation",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-25T18:30:00",
+      "set": "publisher",
+      "sha256": "6c980e393d3409346e180adacbad3e300db995a180f389321836d5bfe2c793d8"
+    },
+    {
+      "id": "3783",
+      "title": "permutations-iv",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-01T06:30:00",
+      "set": "publisher",
+      "sha256": "941e64789ff45fa8e23129d122d2e6157f99f2537cc044db187fe323deb22e94"
+    },
+    {
+      "id": "3770",
+      "title": "lexicographically-smallest-generated-string",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-01T18:30:00",
+      "set": "publisher",
+      "sha256": "63ed376ead18e9ff8623fce8720ccad9c094a34cae02437275ff6b205cdce7ef"
+    },
+    {
+      "id": "abc390_d",
+      "title": "Stone XOR",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-25T00:00:00",
+      "set": "added",
+      "sha256": "3e32bb71bee9880a11225ab9ac4824c820ba190e508c88d89899afb264a31543"
+    },
+    {
+      "id": "abc391_e",
+      "title": "Hierarchical Majority Vote",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-01T00:00:00",
+      "set": "added",
+      "sha256": "78315f1fe4e23444d4a6c2511e74de52b1439f56e2075483523c6e169827d0d9"
+    },
+    {
+      "id": "3794",
+      "title": "find-the-minimum-amount-of-time-to-brew-potions",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-22T19:30:00",
+      "set": "added",
+      "sha256": "181cf6345a04a19992cd9311b89855d4b4fef4387953b27e1d49f448c900af8d"
+    },
+    {
+      "id": "arc195_d",
+      "title": "Swap and Erase",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-23T00:00:00",
+      "set": "added",
+      "sha256": "6a32d7694a7a9e97d7fe0b84d8517e1435ef18ef063ffce54a0139b638daf836"
+    },
+    {
+      "id": "3739",
+      "title": "manhattan-distances-of-all-arrangements-of-pieces",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T06:30:00",
+      "set": "added",
+      "sha256": "1fcf2d0216bc3b5ffe06e6b0deba1801735624834dbd411c4b740c80800033d2"
+    },
+    {
+      "id": "arc194_c",
+      "title": "Cost to Flip",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-09T00:00:00",
+      "set": "added",
+      "sha256": "fe05f1280ace15b78ec69d68a9c4a1abccc98fafe7a19146785949a0e296840b"
+    },
+    {
+      "id": "3760",
+      "title": "assign-elements-to-groups-with-constraints",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-08T18:30:00",
+      "set": "added",
+      "sha256": "13c0c40fc5025ee367f1694ffeda15e1f075d6d58642e9ff57138a0ad7ba7b0a"
+    },
+    {
+      "id": "abc394_e",
+      "title": "Palindromic Shortest Path",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-22T00:00:00",
+      "set": "added",
+      "sha256": "aaef47fe015ec723dff7f87d95744d6142500e4734774cadf44f74dc2930ae64"
+    },
+    {
+      "id": "abc392_g",
+      "title": "Fine Triplets",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-08T00:00:00",
+      "set": "added",
+      "sha256": "73048a47a2c4fc01d7618adbc8ee7806388c63799ff9da9906b6d457bf811b84"
+    },
+    {
+      "id": "abc388_g",
+      "title": "Simultaneous Kagamimochi 2",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-11T00:00:00",
+      "set": "added",
+      "sha256": "360291e7d2b1455665a997dbdb6c1a9f9bed4574f457d5bf8195237ede7f18c9"
+    },
+    {
+      "id": "3696",
+      "title": "count-substrings-divisible-by-last-digit",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-08T18:30:00",
+      "set": "added",
+      "sha256": "a8ad1ad56ebaa58b0fa20c698d1ffbcf270afd222ac8b2373961e43d66a37e36"
+    },
+    {
+      "id": "abc395_f",
+      "title": "Smooth Occlusion",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-01T00:00:00",
+      "set": "added",
+      "sha256": "c35786c9745d4269f86e97b2a778cb3772d92f6489a95d18864e3265016e0a71"
+    },
+    {
+      "id": "3795",
+      "title": "zero-array-transformation-iv",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-15T19:30:00",
+      "set": "added",
+      "sha256": "21d773799dfdafd517c260fa17306e66b4a118f85d8857f5245b46cfa654ccee"
+    },
+    {
+      "id": "3744",
+      "title": "minimum-operations-to-make-array-elements-zero",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-22T19:30:00",
+      "set": "added",
+      "sha256": "583d80c45c667ddff56d4af896b495b795db0e36d78fead8d807d7281a98178a"
+    },
+    {
+      "id": "arc190_a",
+      "title": "Inside or Outside",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-12T00:00:00",
+      "set": "added",
+      "sha256": "9e507c0c2c525a0728fdfbfad4c79eaabca6ae5411bf372ccfb99f87012b613a"
+    },
+    {
+      "id": "abc389_f",
+      "title": "Rated Range",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T00:00:00",
+      "set": "added",
+      "sha256": "30bfec5c8befcbc1623786843ae1609adcf73c525461789e59da6989b6abab41"
+    },
+    {
+      "id": "abc396_e",
+      "title": "Min of Restricted Sum",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-08T00:00:00",
+      "set": "added",
+      "sha256": "a08c5432208a25aabec1d2283f992aefc87827785d81607c7d71d18ad3681136"
+    },
+    {
+      "id": "arc193_d",
+      "title": "Magnets",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-23T00:00:00",
+      "set": "added",
+      "sha256": "ffcfa4154331471606810f39b894d3d1c128b7b88c0b3f6c352a69246edadc97"
+    },
+    {
+      "id": "3674",
+      "title": "count-non-decreasing-subarrays-after-k-operations",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-11T18:30:00",
+      "set": "added",
+      "sha256": "a7c5612f46db55a351bdf396bcfd0543bce7f7c59079aae87c572b2cb7652a68"
+    },
+    {
+      "id": "abc390_c",
+      "title": "Paint to make a rectangle",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-25T00:00:00",
+      "set": "added",
+      "sha256": "2e5531cae6fdfdecdead5191940f77a4868bffb556470eb020d74aa8859829b2"
+    },
+    {
+      "id": "arc191_a",
+      "title": "Replace Digits",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-26T00:00:00",
+      "set": "added",
+      "sha256": "bd26cb8a00dd0c1f7dbe6d0de9eeea73f406c2d6e1f56999c817e262ad45fbec"
+    },
+    {
+      "id": "3722",
+      "title": "sum-of-k-subarrays-with-length-at-least-m",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-01T18:30:00",
+      "set": "added",
+      "sha256": "08212461b21126f5205e149bbb930a9d85e5a12c4b66127d390f43fb440b4a6b"
+    },
+    {
+      "id": "arc196_a",
+      "title": "Adjacent Delete",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-04-06T00:00:00",
+      "set": "added",
+      "sha256": "c49acc43cfa831dbf54fc9a85c45c4c2cca516b09bf9111c4bcde97c29022d78"
+    },
+    {
+      "id": "3781",
+      "title": "maximize-the-distance-between-points-on-a-square",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-22T18:30:00",
+      "set": "added",
+      "sha256": "0041d4945a7a9f700fffa923e7cbfb24bed013437b094aa8d4ac843e92aa65b6"
+    },
+    {
+      "id": "abc398_b",
+      "title": "Full House 3",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-22T00:00:00",
+      "set": "added",
+      "sha256": "93efbe3115f08bb515477ad3c75dc7f0bfde33007068460017a113678ce638a6"
+    },
+    {
+      "id": "3805",
+      "title": "maximize-active-section-with-trade-i",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-29T07:30:00",
+      "set": "added",
+      "sha256": "1857fa2c6a8177d932b35df99713fb940872bca271d59b713924c76af26e877f"
+    },
+    {
+      "id": "3754",
+      "title": "maximum-manhattan-distance-after-k-changes",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-01T18:30:00",
+      "set": "added",
+      "sha256": "147a593b84842e2551388665b5d151594be6a10fe580af7e2ad16d8f4f7e8ecd"
+    },
+    {
+      "id": "abc392_c",
+      "title": "Bib",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-02-08T00:00:00",
+      "set": "added",
+      "sha256": "b62575511962f25ac83ec9a691daac6baa317fa5ca591d734f2fac987eaf19b3"
+    },
+    {
+      "id": "arc195_a",
+      "title": "Twice Subsequence",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-23T00:00:00",
+      "set": "added",
+      "sha256": "55d4a257d9874ec80d8313f911a943c67bac4c82cdafd7c922447753b12fc961"
+    },
+    {
+      "id": "abc388_d",
+      "title": "Coming of Age Celebration",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-11T00:00:00",
+      "set": "added",
+      "sha256": "bec715b43b233b23469c048148ba6dc4088f776c0a32caed683953cd8fbe2098"
+    }
+  ],
+  "publisher_ids": [
+    "3750",
+    "abc388_c",
+    "3714",
+    "3764",
+    "abc388_e",
+    "abc394_f",
+    "3697",
+    "3751",
+    "3783",
+    "3770"
+  ],
+  "selection_salt": "qwen4-loop-q8-2026-12-11",
+  "added": 30
+}

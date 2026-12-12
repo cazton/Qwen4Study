@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\n**Key observation:** The final set of black cells must be exactly some axis-aligned rectangle. Therefore:\n\n1. Every cell already painted `#` must lie inside that rectangle. So the rectangle must contain the **bounding box** of all existing `#` cells: rows `[minRow, maxRow]`, columns `[minCol, maxCol]`.\n2. Conversely, the bounding box is the *smallest* valid candidate — any larger rectangle would force extra black cells, but that's allowed only if those cells aren't already white. So we should check the two extremes:\n   - Using exactly the bounding box: every cell inside must not be `.` (it can be `#` or `?`, and `?` we paint black).\n   - Any bigger rectangle only adds cells that must become black, which is fine only if they are not `.`. But those added cells are outside the bounding box, and if any of them is `.` we could still try... wait — careful: if a `.` lies outside the bounding box, we could still extend the rectangle only if we don't hit that `.`. Actually, extending never helps: the rectangle must contain all `#`, so it must contain the bounding box. If we extend beyond it, we include more cells, all of which must be non-`.`. Since we can always choose the minimal rectangle (the bounding box itself), the answer is Yes **iff** the bounding box contains no `.` inside it. Cells outside the bounding box can simply stay white (they're `.` or `?`, painted white), and any `#` outside contradicts the definition of the bounding box, so none exist.\n\nSo the check is: let `(a,b,c,d)` be the bounding box of `#` cells. The answer is `Yes` iff no cell with `a ≤ i ≤ b, c ≤ j ≤ d` is `.`.\n\nSince there is guaranteed to be at least one `#`, the bounding box is well defined.\n\n## Correctness proof sketch\n\n- **Necessity:** If a solution exists with rectangle `(a',b',c',d')`, then all `#` cells are inside it, so `a ≤ a'`, `b' ≥ b`, `c ≤ c'`, `d' ≥ d`. The bounding box is a subset of that rectangle, so no `.` lies inside the bounding box (all cells in the rectangle are black or unpainted).\n- **Sufficiency:** If no `.` lies inside the bounding box, paint all `?` inside it black and all other cells white. The black cells are exactly the bounding box — a valid rectangle.\n\n## Edge cases\n\n- H = W = 1 with a single `#` → bounding box is that cell, no `.` inside → Yes.\n- A `.` inside the bounding box → No (sample 2).\n- All `#` cells in one row/column → works fine (rectangle of width 1 or height 1).\n- Guaranteed at least one `#`, so no need to handle the empty case; but if it were possible, one would print Yes (empty rectangle isn't allowed by the constraints on `a ≤ b`, `c ≤ d`).\n- Fast input reading matters since H·W can be 10⁶.\n\n## Complexity\n\nTime: O(H·W) to scan the grid twice (once to find the bounding box, once to validate). Space: O(H·W) for storing the grid (or O(W) per row if streaming — we store it to do the second pass).\n\n```python\nimport sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    H = int(data[0]); W = int(data[1])\n    grid = [data[2 + i] for i in range(H)]  # bytes objects\n\n    minRow = H; maxRow = -1\n    minCol = W; maxCol = -1\n\n    HASH = ord('#')\n    DOT = ord('.')\n\n    for i in range(H):\n        row = grid[i]\n        start = row.find(b'#')\n        if start == -1:\n            continue\n        minRow = min(minRow, i)\n        maxRow = max(maxRow, i)\n        # first and last '#' in this row\n        minCol = min(minCol, start)\n        maxCol = max(maxCol, row.rfind(b'#'))\n\n    # at least one '#' is guaranteed by constraints\n    if maxRow < 0:\n        print(\"Yes\")\n        return\n\n    for i in range(minRow, maxRow + 1):\n        row = grid[i]\n        if row.count(b'.') - row[:minCol].count(b'.') - row[maxCol + 1:].count(b'.') > 0:\n            print(\"No\")\n            return\n\n    print(\"Yes\")\n\nmain()\n```",
+        "reasoning_content": "Standard: find bounding box of '#' cells. Check all cells inside are not '.', and all cells outside are not '#'.\n\nEdge cases: no '#' — but constraints say at least one '#'.\n\nImplement efficiently.\n\nLet me write code.\n\nRead H, W, grid. Compute min_i, max_i, min_j, max_j of '#'. Then loop over all cells: if inside and char == '.' → No; if outside and char == '#' → No.\n\nComplexity O(H*W).\n\nWrite final answer."
+      }
+    }
+  ],
+  "created": 1797068088,
+  "model": "qwen4-q8_t2",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1159,
+    "prompt_tokens": 714,
+    "total_tokens": 1873,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-gs5aUP3ONugQDTTTIxVVDjBt0uk9FCTU",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 714,
+    "prompt_ms": 576.105,
+    "prompt_per_token_ms": 0.8068697478991597,
+    "prompt_per_second": 1239.3574088056864,
+    "predicted_n": 1159,
+    "predicted_ms": 14964.724,
+    "predicted_per_token_ms": 12.92290500863558,
+    "predicted_per_second": 77.38198178596545
+  }
+}

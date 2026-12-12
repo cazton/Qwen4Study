@@ -1,0 +1,82 @@
+{
+  "job": [
+    "q4_t2",
+    "arc195_d",
+    42
+  ],
+  "attempt": 1,
+  "gpu": 3,
+  "readiness": {
+    "gpu": 3,
+    "arm": "q4_t2",
+    "args": [
+      "/opt/qwen4study/loop/engine/llama-server",
+      "--model",
+      "/opt/qwen4study/loop/q4/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "--loop-file",
+      "/opt/qwen4study/loop/looped-qwen4-loop.gguf",
+      "--loop",
+      "2",
+      "--loop-cd",
+      "0",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "48923",
+      "--alias",
+      "qwen4-q4_t2",
+      "--ctx-size",
+      "163840",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--n-gpu-layers",
+      "99",
+      "--threads",
+      "4",
+      "--threads-batch",
+      "4",
+      "--cache-ram",
+      "0",
+      "--reasoning-format",
+      "deepseek",
+      "--offline",
+      "--no-context-shift",
+      "--timeout",
+      "14400",
+      "--api-key-file",
+      "/opt/qwen4study/loop/runs/.apikey"
+    ],
+    "n_ctx": 163840,
+    "slots": 1,
+    "model_path": "/opt/qwen4study/loop/q4/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+    "loop_line": "qwen4exp loop: 2 passes over layers [12, 28), LoopCD omega 0.000",
+    "build": "b1-4066b9d",
+    "ready_utc": "2026-12-12T01:21:25Z",
+    "load_seconds": 6.1
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the programming problem independently. Return a self-contained explanation and an executable Python solution."
+      },
+      {
+        "role": "user",
+        "content": "There is a sequence A = (A_1,\\ldots,A_N). You can perform the following two types of operations any number of times in any order:\n\n- Let K be the length of A just before the operation. Choose an integer i such that 1 \\leq i \\leq K-1, and swap the i-th and (i+1)-th elements of A.\n- Let K be the length of A just before the operation. Choose an integer i such that 1 \\leq i \\leq K and all the values from the 1-st through the i-th elements of A are equal, and delete all the elements from the 1-st through the i-th of A.\n\nFind the minimum total number of operations required to make A an empty sequence.\nYou are given T test cases; solve each of them.\n\nInput\n\nThe input is given from Standard Input in the following format:\nT\n\\mathrm{case}_1\n\\mathrm{case}_2\n\\vdots\n\\mathrm{case}_T\n\nEach case is given in the following format:\nN\nA_1 A_2 \\ldots A_N\n\nOutput\n\nPrint the answer for each test case in order, separated by newlines.\n\nConstraints\n\n\n- 1\\leq T\\leq 10^5\n- 2 \\leq N \\leq 2 \\times 10^5\n- 1 \\leq A_i \\leq N\n- The sum of N over all test cases is at most 2\\times 10^5.\n- All input values are integers.\n\nSample Input 1\n\n3\n5\n1 1 2 1 2\n4\n4 2 1 3\n11\n1 2 1 2 1 2 1 2 1 2 1\n\nSample Output 1\n\n3\n4\n8\n\nFor the 1st test case, A can be made empty by the following three operations:\n\n- Swap the 3rd and 4th elements of A. Now, A is (1,1,1,2,2).\n- Delete the 1st through 3rd elements of A. Now, A is (2,2).\n- Delete the 1st through 2nd elements of A. Now, A is an empty sequence.\n\nFor the 2nd test case, A can be made empty by deleting the 1st element four times. Also, it is impossible to make A empty in three or fewer operations.\n\nRead standard input and write standard output.\n\nExplain your approach and why it is correct, discuss tricky edge cases and time and space complexity. Finish with a complete Python implementation in a single fenced code block."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "max_tokens": 131072,
+    "stream": false,
+    "model": "qwen4-q4_t2",
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "submitted_utc": "2026-12-12T02:13:25Z"
+}

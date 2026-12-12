@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\nThe key observation: the set of black cells must be exactly some axis-aligned rectangle. Since there is at least one `#` (given by constraints), the rectangle is uniquely determined — it must contain every existing black cell, so the best (and only viable) candidate is the **bounding box** of all `#` cells.\n\nSo:\n1. Find `a = min` row index with a `#`, `b = max` row index with a `#`, `c = min` column index with a `#`, `d = max` column index with a `#`.\n2. Verify:\n   - Every cell **inside** the box `[a..b] × [c..d]` is either `#` or `?` (no `.` — a white cell inside can't become black).\n   - Every cell **outside** the box is either `.` or `?` (no `#` — a black cell outside can't become white).\n\nIf both checks pass, answer `Yes` (fill all `?` inside with black, all `?` outside with white); otherwise `No`.\n\n**Why this is correct:** Necessity — any valid rectangle must cover all existing `#` cells, hence must contain the bounding box; and it can't extend beyond it, because any black cell outside would have to become white, and any `.` inside the bounding box... more precisely: if a valid rectangle `[a'..b'] × [c'..d']` exists, it contains all `#` cells so `a ≤ a'`, `b' ≤ b`, `c ≤ c'`, `d' ≤ d`. If the bounding box were strictly larger than the rectangle, then a `#` on the boundary of the box would lie outside the rectangle — contradiction. Hence the rectangle equals the bounding box, and the two checks are exactly the conditions for the bounding box to be valid. Sufficiency is immediate by construction.\n\n**Edge cases:**\n- If there were no `#` at all (violates constraints, but safe handling), the bounding box is undefined; then the answer would be \"Yes\" only if the whole grid can be white — which is always achievable, so print `Yes`. I handle it explicitly to avoid an index error.\n- A `.` inside the bounding box → `No` (sample 2).\n- A `#` outside → `No`.\n- Single cell `#` → bounding box is that cell, answer `Yes` (sample 3).\n- Rows may be read carefully; `H` up to 1000 and `W` up to 1000, so up to 10⁶ cells.\n\n**Complexity:** Time `O(H·W)` — one pass to find the bounding box and one pass to validate. Space `O(H·W)` for storing the grid (can be reduced to `O(W)` per row if we did two passes over rows, but storing is fine here).\n\n## Implementation\n\n```python\nimport sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    H = int(data[0])\n    W = int(data[1])\n    grid = [data[2 + i].decode() for i in range(H)]\n\n    min_i = min_j = 10**9\n    max_i = max_j = -1\n\n    for i in range(H):\n        row = grid[i]\n        # positions of '#' in this row\n        start = row.find('#')\n        if start != -1:\n            if i < min_i:\n                min_i = i\n            if i > max_i:\n                max_i = i\n            end = row.rfind('#')\n            if start < min_j:\n                min_j = start\n            if end > max_j:\n                max_j = end\n\n    if max_i == -1:\n        # No black cells at all (not covered by constraints): all white works.\n        print(\"Yes\")\n        return\n\n    ok = True\n    for i in range(H):\n        row = grid[i]\n        if min_i <= i <= max_i:\n            # inside: rows must have no '.' within [min_j, max_j]\n            seg = row[min_j:max_j + 1]\n            if '.' in seg:\n                ok = False\n                break\n        else:\n            # outside: rows must have no '#' at all\n            if '#' in row:\n                ok = False\n                break\n\n    print(\"Yes\" if ok else \"No\")\n\nmain()\n```",
+        "reasoning_content": "Standard: find bounding box of '#' cells. Check all cells inside are not '.', and all cells outside are not '#'.\n\nEdge cases: no '#' — but constraints say at least one black cell exists. Still handle gracefully maybe print No or Yes.\n\nLet me write code.\n\nRead H, W, then H lines.\n\nCompute min_i, max_i, min_j, max_j of '#'. Then loop all cells.\n\nComplexity O(H*W).\n\nWrite solution."
+      }
+    }
+  ],
+  "created": 1797069964,
+  "model": "qwen4-q4_t2",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1087,
+    "prompt_tokens": 714,
+    "total_tokens": 1801,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-Npb7NhSyOihuXN7UYHHuTKPwgyGwEq5s",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 714,
+    "prompt_ms": 739.455,
+    "prompt_per_token_ms": 1.0356512605042016,
+    "prompt_per_second": 965.5759985394648,
+    "predicted_n": 1087,
+    "predicted_ms": 14215.861,
+    "predicted_per_token_ms": 13.090111418047883,
+    "predicted_per_second": 76.39354380293953
+  }
+}

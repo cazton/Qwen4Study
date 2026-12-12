@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\nThe key observation: for a fixed value `v`, the only indices that can ever be the *nearest* other occurrence of `v` from index `i` are the **immediately adjacent occurrences of `v`** in the sorted list of positions where `v` appears.\n\nSo:\n\n1. Build a map `value -> sorted list of indices` in one pass over `nums`.\n2. For a query index `i` with value `v = nums[i]`:\n   - If `len(positions[v]) < 2` → answer is `-1` (no other occurrence).\n   - Otherwise find `k = positions[v].index(i)` and consider its two neighbors in that list, taken cyclically: `p = positions[v][(k-1) % m]` and `n = positions[v][(k+1) % m]`. The answer is `min(circ(i,p), circ(i,n))`, where `circ(a,b) = min(|a-b|, len(nums) - |a-b|)`.\n\nTo avoid a linear scan for the index lookup (which could make it O(n·q) in the worst case), precompute an auxiliary array `pos_in_group[i] = k`, the rank of index `i` inside its own value group.\n\n### Why only adjacent occurrences matter\nIf the occurrences of `v` are `i_0 < i_1 < ... < i_{m-1}`, then for `i_k` any other occurrence `i_j` with `j < k-1` satisfies `i_j <= i_{k-1} < i_k`, so it's farther than `i_{k-1}` in the \"leftward\" direction; similarly `j > k+1` is farther than `i_{k+1}` in the rightward direction. Because the array is circular, the two remaining candidates are the predecessor (wrapping around from `i_0` to `i_{m-1}`) and the successor (wrapping from `i_{m-1}` to `i_0`) — which is exactly what `(k-1) % m` and `(k+1) % m` give.\n\n### Edge cases\n- **Value appears exactly once** → `-1`.\n- **`m == 2`**: predecessor and successor are the *same* index; the formula still works since `circ` handles both directions (`min(d, n-d)`), and taking the min twice is harmless.\n- **Distance can wrap around**: e.g. query index `5` with array size `7`, matching index `1` → distance `3` (5→6→0→1), handled by `min(|a-b|, n-|a-b|)`.\n- **Duplicate-heavy arrays**: precomputing ranks keeps it linear, avoiding O(n²).\n- Note the distance is never `0` since `j != i` is guaranteed by `m >= 2`.\n\n### Complexity\n- **Time:** O(n + q) — one pass to build groups, one pass to precompute ranks, O(1) per query.\n- **Space:** O(n) for the hash map and rank array.\n\n```python\nfrom typing import List\nfrom collections import defaultdict\nfrom bisect import bisect_left\n\n\nclass Solution:\n    def solveQueries(self, nums: List[int], queries: List[int]) -> List[int]:\n        n = len(nums)\n\n        # Map each value to the sorted list of indices where it occurs.\n        groups = defaultdict(list)\n        for i, v in enumerate(nums):\n            groups[v].append(i)\n\n        # For each index, store how many occurrences of its value come before it\n        # (i.e., its rank within its group). This makes per-query lookups O(1).\n        rank = [0] * n\n        for idxs in groups.values():\n            for k, i in enumerate(idxs):\n                rank[i] = k\n\n        def circ(a: int, b: int) -> int:\n            d = a - b\n            if d < 0:\n                d = -d\n            return d if d < n - d else n - d\n\n        answer = []\n        for i in queries:\n            idxs = groups[nums[i]]\n            m = len(idxs)\n            if m < 2:\n                answer.append(-1)\n                continue\n            k = rank[i]\n            prev_i = idxs[k - 1] if k > 0 else idxs[m - 1]\n            next_i = idxs[k + 1] if k + 1 < m else idxs[0]\n            answer.append(min(circ(i, prev_i), circ(i, next_i)))\n\n        return answer\n```\n\n### Quick check on the examples\n\n- `nums = [1,3,1,4,1,3,2]`, `queries = [0,3,5]`\n  - `1 -> [0,2,4]`: index 0 has rank 0, neighbors 4 (prev, wrap) and 2 → `min(min(4,3), min(2,5)) = min(3,2) = 2`. ✅\n  - `4 -> [3]`: single occurrence → `-1`. ✅\n  - `3 -> [1,5]`: index 5 has rank 1, neighbors 5 and 1 → `min(min(4,3), min(4,3)) = 3`. ✅\n  - Output: `[2,-1,3]`\n\n- `nums = [1,2,3,4]`, all values unique → `[-1,-1,-1,-1]`. ✅",
+        "reasoning_content": "Standard: group indices by value, for each value with >=2 indices, compute min circular distance between adjacent occurrences in the sorted list (cyclically). Then answer queries.\n\nFor a value appearing once → -1.\n\nFor a list of indices idxs (sorted), for position k: neighbors are idxs[k-1] (previous, circular) and idxs[(k+1) % m]. distance = min of circular distances.\n\nEdge: m == 2 → both neighbors are the same index, distance = |i-j| and n - |i-j|, min. Works with formula.\n\nImplement.\n\nCircular distance between a and b: d = abs(a-b); min(d, n-d).\n\nNote m >= 2 so distances valid.\n\nWrite code with defaultdict(list).\n\nComplexity O(n + q) time, O(n) space.\n\nLet me write final answer with explanation."
+      }
+    }
+  ],
+  "created": 1797052129,
+  "model": "qwen4-q4_t1",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1426,
+    "prompt_tokens": 510,
+    "total_tokens": 1936,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-2Kybf8vvDql7bhAIjghzr3KrWKy8cLCe",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 510,
+    "prompt_ms": 273.537,
+    "prompt_per_token_ms": 0.5363470588235294,
+    "prompt_per_second": 1864.4644051810178,
+    "predicted_n": 1426,
+    "predicted_ms": 13553.744,
+    "predicted_per_token_ms": 9.511399298245614,
+    "predicted_per_second": 105.13700125957816
+  }
+}

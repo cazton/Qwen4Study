@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\n**Key observation.** Since there is at least one `#` cell, if a valid rectangle exists, it must contain every `#` cell. Therefore the rectangle is forced to at least cover the *bounding box* of all `#` cells — the smallest rows `[a₀, b₀]` and columns `[c₀, d₀]` that contain every black cell.\n\nNow consider any candidate rectangle `[a,b] × [c,d]`:\n\n- It must contain all `#` cells ⇒ `[a,b] × [c,d] ⊇ [a₀,b₀] × [c₀,d₀]`.\n- It must not contain any `.` cell ⇒ `[a,b] × [c,d]` avoids all white cells.\n- All `?` cells must be inside it.\n\nIf we take the rectangle to be **exactly** the bounding box, this is the \"minimal\" choice, and it's optimal: enlarging the rectangle can only add more cells, which can only hurt (a `.` inside would become invalid) and helps nothing (a `?` inside the minimal box stays inside). So:\n\n**Answer is Yes ⟺** taking the bounding box `[a₀,b₀] × [c₀,d₀]` of all `#` cells:\n1. No `.` cell lies strictly inside... more precisely, no `.` cell lies inside the bounding box.\n2. Every `?` cell lies inside the bounding box.\n\n(All `#` cells are inside by construction.)\n\n**Correctness proof sketch.**\n- *Sufficiency:* if the conditions hold, painting every `?` inside the box black and every other cell white yields exactly the rectangle `[a₀,b₀] × [c₀,d₀]` as the black region — all `#` are covered, no `.` is black.\n- *Necessity:* if some valid rectangle exists, it contains the bounding box. A `.` inside the bounding box would be inside that rectangle and black — contradiction. A `?` outside the bounding box is outside the rectangle, so it must be white — but then it stays white, which is fine; wait — careful: a `?` outside the bounding box would be painted white, and that's allowed. Hmm, but is it? Let's re-check: the rectangle must be exactly the black set. A `?` outside the bounding box painted white is fine. So actually a `?` outside the box is *not* automatically a contradiction...\n\n  Let me re-examine. The rectangle is `[a,b]×[c,d]` ⊇ bounding box. Cells outside the rectangle are white; cells inside are black. A `?` outside the bounding box but inside the rectangle must be painted black — allowed. A `?` outside the rectangle is painted white — allowed. So the real conditions are only:\n  1. No `.` inside the bounding box (since the bounding box ⊆ rectangle).\n  2. No `?` **outside the bounding box** that... no, that's fine.\n\n  Wait, but the sample 1 has `?` at (3,1) and (3,5) outside the box and the answer is Yes, confirming this. But then what about a `?` outside the box — is it always fine? Yes: paint it white. So condition 2 as I stated is *wrong* in general? No — it's still equivalent, because we can always choose the rectangle to be exactly the bounding box, and then every `?` outside the box is white and every `?` inside is black. Hmm, but if there's a `?` outside the box, choosing the box as the rectangle makes it white — valid. So the condition \"all `?` inside the box\" is **not necessary**.\n\n  Let me redo this cleanly. The correct necessary and sufficient condition is simply:\n  - No `.` cell lies inside the bounding box of `#` cells.\n\n  Because: if that holds, set the rectangle to the bounding box; every `?` inside becomes black, every `?` outside becomes white — valid. Conversely, if a valid rectangle exists, it contains the bounding box, so no `.` can be in the bounding box.\n\n  Let me double check with sample 2: `?##`, `#.#`, `##?`. `#` positions: (1,2),(1,3),(2,1),(3,1),(3,2). Bounding box = rows 1..3, cols 1..3 = whole grid. Cell (2,2) is `.` inside the box ⇒ No. ✓\n\n  And the \"all `?` inside\" version would also give No here only if there were a `?` outside — there is none. Let's test a counterexample to the stricter version: grid `1 3` with `#.?`. Bounding box = row 1, col 1..1. `.` at (1,2) is inside the box ⇒ No. Correct, since the rectangle must include column 1 only... wait, the rectangle must contain (1,1) only, so (1,2) must be white — but it is `.` — fine, and (1,3) is `?` painted white. So answer should be **Yes**! Let's verify: rectangle = {(1,1)}, black cells = {(1,1)} which is a rectangle, (1,2) is already `.`, (1,3) `?` → white. Valid ⇒ Yes. So the strict version gives \"No\" incorrectly. Hence the **correct rule is only**: no `.` inside the bounding box of `#`.\n\nSo the final rule: compute min/max row and column of `#`; check that no `.` lies in that sub-rectangle.\n\n## Edge cases\n- Only one `#` cell: bounding box is that single cell; check it's not `.` (impossible), so answer is always Yes — correct, since we can always make a 1×1 rectangle.\n- `.` cells outside the box are irrelevant.\n- `?` cells anywhere are irrelevant (paint them to fit).\n- H=W=1 with `#` → Yes.\n\n## Complexity\nTime O(H·W) ≤ 10⁶, space O(H·W) for input storage (or O(W) per row if we do a two-pass streaming approach; storing all rows is fine at 1000×1000).\n\n```python\nimport sys\n\ndef main():\n    data = sys.stdin.read().split()\n    H = int(data[0]); W = int(data[1])\n    rows = data[2:2 + H]\n\n    minr = minc = 10**9\n    maxr = maxc = -1\n    for i, s in enumerate(rows):\n        for j, ch in enumerate(s):\n            if ch == '#':\n                if i < minr: minr = i\n                if i > maxr: maxr = i\n                if j < minc: minc = j\n                if j > maxc: maxc = j\n\n    ok = True\n    for i in range(minr, maxr + 1):\n        s = rows[i]\n        seg = s[minc:maxc + 1]\n        if '.' in seg:\n            ok = False\n            break\n\n    sys.stdout.write(\"Yes\\n\" if ok else \"No\\n\")\n\nmain()\n```",
+        "reasoning_content": "Simple: find bounding box of all '#' cells. Then check: all '?' cells must be inside the box, and all '.' cells must not be inside the box. That's necessary and sufficient.\n\nEdge case: there's at least one '#' so bounding box exists.\n\nLet me write it.\n\nCheck: for each cell, if it's '#' it must be inside box (trivially true by definition). If '.', must be outside box. If '?', must be inside box.\n\nComplexity O(H*W).\n\nSample 1: '#' at (1,2),(1,4),(2,3). Box rows 1..2, cols 2..4. '?' at (1,3) inside, (2,2) inside, (2,4) inside, (3,1) outside, (3,5) outside. '.' none inside box? (1,2) is '#'. Check row1: \".#?#.\" → positions: (1,1)='.', outside box (col 1 < 2) ok. (1,5)='.' outside ok. Row2: \".?#?.\" (2,1)='.' outside, (2,5)='.' outside. Row3: \"?...?\" all outside box (row 3 > 2) ok. Yes.\n\nWrite code."
+      }
+    }
+  ],
+  "created": 1797052298,
+  "model": "qwen4-q4_t2",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1890,
+    "prompt_tokens": 714,
+    "total_tokens": 2604,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-P7aYTIdgsXnYEWKibFuxN9UWzeArtiXo",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 714,
+    "prompt_ms": 536.955,
+    "prompt_per_token_ms": 0.7520378151260505,
+    "prompt_per_second": 1329.7203676285721,
+    "predicted_n": 1890,
+    "predicted_ms": 24799.758,
+    "predicted_per_token_ms": 13.128511381683431,
+    "predicted_per_second": 76.17009811144125
+  }
+}

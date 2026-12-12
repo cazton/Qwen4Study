@@ -1,0 +1,26 @@
+{
+  "seconds": 29.30117178699993,
+  "received_utc": "2026-12-12T01:24:15Z",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 2208,
+    "prompt_tokens": 457,
+    "total_tokens": 2665,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 457,
+    "prompt_ms": 344.067,
+    "prompt_per_token_ms": 0.7528818380743982,
+    "prompt_per_second": 1328.2296761967873,
+    "predicted_n": 2208,
+    "predicted_ms": 28935.613,
+    "predicted_per_token_ms": 13.110835070231083,
+    "predicted_per_second": 76.27279228540968
+  },
+  "attempt": 1,
+  "gpu": 3
+}

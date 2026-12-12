@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\nThe key observation: for a fixed value `v`, if the indices where `v` occurs are\n`i0 < i1 < i2 < ... < ik`, then the nearest occurrence of `v` to any index `ij` can **only** be one of its immediate neighbours in this sorted list (either `i(j-1)` or `i(j+1)`).\n\nWhy? Because on the circle, any two same-valued indices that are not adjacent in the sorted list are \"separated\" by at least one other occurrence of `v`, so the path between them passes through that occurrence, giving a distance at least as large as one of the adjacent gaps. Hence we only need to examine the gaps between consecutive occurrences (including the wrap-around gap between the last and the first occurrence).\n\n**Algorithm**\n\n1. `n = len(nums)`. Build a map `pos: value -> list of indices` (indices are naturally increasing as we scan left to right).\n2. For each value with index list `idxs`:\n   - If `len(idxs) < 2` → every index in the list answers `-1`.\n   - Otherwise, for each consecutive pair `(idxs[t], idxs[t+1])`, let\n     `d = idxs[t+1] - idxs[t]`, and `best = min(d, n - d)` (going clockwise vs. counter‑clockwise around the circle). Assign `best` to **both** indices.\n   - Handle the wrap-around pair `(idxs[-1], idxs[0])` the same way with\n     `d = idxs[0] + n - idxs[-1]`.\n3. Answer each query by a direct lookup in the precomputed `ans` array.\n\n## Correctness\n\n- Each index `i` gets a finite answer iff its value appears at least twice, and in that case the value assigned is the minimum over all adjacent gaps of `min(gap, n - gap)` — which, by the argument above, equals the true circular distance to the nearest equal element.\n- Every index of a repeated value is visited exactly once per adjacent pair it belongs to, and we take a running minimum implicitly (each assignment is the candidate from that pair; taking `min` on assignment keeps the best).\n- Queries only ask for the minimum distance, and the minimum over all `j` with `nums[j] == nums[i]` is attained at an adjacent occurrence, so nothing is missed.\n\n## Tricky edge cases\n\n- **Unique values** → must return `-1` (handled by the `len < 2` case).\n- **`n == 1`** → single element, value occurs once → `-1`.\n- **Value at the two ends of the array** (e.g. `nums = [3,1,1,3]`, query 0): the wrap-around gap must be considered: `d = 0 + 4 - 3 = 1`, answer `min(1, 3) = 1`.\n- **Value appearing exactly twice**: both the internal gap and the wrap-around gap are candidates; take the minimum.\n- Note `min(d, n-d)` never becomes 0 because indices in a list are distinct, so `1 <= d <= n-1` for both gap types.\n- Large value range (`nums[i] <= 10^6`) — a dict/hash map is fine, no need for a value-indexed array (though it would also work).\n\n## Complexity\n\n- **Time:** O(n + q) — one pass to group, one pass over all groups (total size `n`), one pass over queries.\n- **Space:** O(n) for the grouping map and the answer array.\n\n## Implementation\n\n```python\nfrom typing import List\n\n\nclass Solution:\n    def solveQueries(self, nums: List[int], queries: List[int]) -> List[int]:\n        n = len(nums)\n\n        # Group indices by value (indices come out in increasing order)\n        pos = {}\n        for i, v in enumerate(nums):\n            if v in pos:\n                pos[v].append(i)\n            else:\n                pos[v] = [i]\n\n        ans = [-1] * n\n\n        for idxs in pos.values():\n            if len(idxs) < 2:\n                continue  # stays -1\n\n            # consecutive pairs inside the array\n            for a, b in zip(idxs, idxs[1:]):\n                best = min(b - a, n - (b - a))\n                if ans[a] == -1 or best < ans[a]:\n                    ans[a] = best\n                if ans[b] == -1 or best < ans[b]:\n                    ans[b] = best\n\n            # wrap-around pair: last occurrence -> first occurrence\n            a, b = idxs[-1], idxs[0]\n            d = a + n - b  # circular distance going forward from a to b\n            best = min(d, n - d)\n            if ans[a] == -1 or best < ans[a]:\n                ans[a] = best\n            if ans[b] == -1 or best < ans[b]:\n                ans[b] = best\n\n        return [ans[q] for q in queries]\n```\n\n**Quick check**\n\n```python\ns = Solution()\nprint(s.solveQueries([1, 3, 1, 4, 1, 3, 2], [0, 3, 5]))  # [2, -1, 3]\nprint(s.solveQueries([1, 2, 3, 4], [0, 1, 2, 3]))        # [-1, -1, -1, -1]\nprint(s.solveQueries([3, 1, 1, 3], [0, 1]))              # [1, 1]\n```",
+        "reasoning_content": "Standard approach: group indices by value, for each value's index list compute min circular distance between adjacent occurrences (in circular sense, including wrap-around), store answer per index.\n\nFor each value v with index list idxs:\n- if len(idxs) < 2: all these indices get -1.\n- else for each consecutive pair (idxs[i], idxs[i+1]): d = idxs[i+1]-idxs[i], ans = min(d, n-d), assign to both indices. Also last-first pair wrap: d = idxs[0] + n - idxs[-1], ans = min(d, n-d), assign to idxs[0] and idxs[-1].\n\nEdge cases: n == 1 → all queries 0 → -1. Also if a value appears twice with distance n... e.g., n=2, indices 0,1: d = 1, min(1, 2-1)=1. Fine. Careful: when only one occurrence, -1. Also careful when min distance computed as n (same index) — can't happen since indices distinct and n-d could be 0 if d = n... d = idxs[i+1]-idxs[i] < n always, so n-d >= 1. For wrap pair: d = idxs[0]+n-idxs[-1] which is between 1 and n-1, min(d, n-d) fine.\n\nLet me write the code.\n\nTime complexity O(n + q), space O(n).\n\nWrite explanation."
+      }
+    }
+  ],
+  "created": 1797038467,
+  "model": "qwen4-q8_t1",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1609,
+    "prompt_tokens": 510,
+    "total_tokens": 2119,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-9J0Um8VIv3JcKFrqNDuQiHCByGYmHQZo",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 510,
+    "prompt_ms": 8226.931,
+    "prompt_per_token_ms": 16.13123725490196,
+    "prompt_per_second": 61.99152515075184,
+    "predicted_n": 1609,
+    "predicted_ms": 33926.019,
+    "predicted_per_token_ms": 21.09827052238806,
+    "predicted_per_second": 47.39724988068892
+  }
+}

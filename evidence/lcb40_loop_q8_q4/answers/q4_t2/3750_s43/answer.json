@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\nThe key observation: for an index `i` with value `v`, the nearest index holding `v` must be either the **previous** occurrence of `v` or the **next** occurrence of `v` in the array. There's no benefit in looking further away, because any other occurrence of `v` lies \"beyond\" one of these two in circular order.\n\nSo:\n\n1. Group all indices by value using a dictionary (`value -> sorted list of indices`, naturally sorted since we iterate left to right).\n2. For each value that occurs at least twice, walk through its index list. For each index `idx` with list neighbors `prev` and `nxt` (wrapping around the list: first element's `prev` is the last element, last element's `nxt` is the first), compute the circular distance to each neighbor:\n   - `d = |idx - other|`, answer candidate is `min(d, n - d)`.\n   - Take the minimum of the two candidates.\n3. Indices whose value occurs only once keep the default answer `-1`.\n4. Answer each query by lookup — O(1) per query.\n\n### Why this is correct\n- **Existence**: an answer exists iff the value appears at least twice (we need `j != i`), which is exactly when the index list has size ≥ 2.\n- **Minimality**: Sort the occurrences of `v` as `p0 < p1 < ... < pk-1`. In circular order, the \"next\" occurrence of `p_m` is `p_{m+1}` (or `p_0` for the last), and the \"previous\" is `p_{m-1}` (or `p_{k-1}`). Any other occurrence is either further clockwise or further counter-clockwise than one of these two, so the minimum circular distance is achieved by one of them. The formula `min(d, n-d)` correctly captures the shorter of the two circular arcs.\n\n### Edge cases\n- **Value appears once** → answer `-1` (handled by the default).\n- **`n == 1`** → all answers `-1`; `min(d, n-d)` never runs because no list has size ≥ 2.\n- **All elements equal**, e.g. `nums = [1,1]`: for index 0, `d = 1`, `n - d = 1` → answer 1 (both directions are length 1, correct).\n- **Wrap-around neighbors**: handled by `idx % k` and `(idx+1) % k` on the occurrence list, plus the `min(d, n-d)` wrap on the array itself.\n- Large values up to 10⁶ are fine with a hash map (no need for a dense array of size 10⁶, though that would also work).\n\n### Complexity\n- **Time**: O(n + q) — one pass to build the map, one pass over all occurrence lists (total size n), one pass over queries.\n- **Space**: O(n) for the index lists (the dictionary values together hold n indices) plus O(n) for the answer array.\n\n```python\nfrom typing import List\nfrom collections import defaultdict\n\n\nclass Solution:\n    def solveQueries(self, nums: List[int], queries: List[int]) -> List[int]:\n        n = len(nums)\n        pos = defaultdict(list)\n        for i, v in enumerate(nums):\n            pos[v].append(i)\n\n        ans = [-1] * n\n\n        for idxs in pos.values():\n            k = len(idxs)\n            if k < 2:\n                continue\n            for t in range(k):\n                i = idxs[t]\n                prev_i = idxs[(t - 1) % k]\n                next_i = idxs[(t + 1) % k]\n                best = n\n                d = i - prev_i\n                best = min(best, d if d < n - d else n - d)\n                d = next_i - i\n                best = min(best, d if d < n - d else n - d)\n                ans[i] = best\n\n        return [ans[q] for q in queries]\n```\n\n### Quick trace on Example 1\n`nums = [1,3,1,4,1,3,2]`, `n = 7`\n- value 1 → indices `[0,2,4]`: index 0 → prev 4 (d=4, 7-4=3 → 3), next 2 (d=2 → 2) → 2; index 2 → prev 0 (2), next 4 (2) → 2; index 4 → prev 2 (2), next 0 (4→3) → 2\n- value 3 → `[1,5]`: index 1 → prev 5 (d=4→3), next 5 (d=4→3) → 3; index 5 → 3\n- value 4 → `[3]` → -1; value 2 → `[6]` → -1\n\nQueries `[0,3,5]` → `[2,-1,3]` ✓",
+        "reasoning_content": "Standard: group indices by value, for each value with >=2 occurrences, compute circular distance between adjacent occurrences in the list. For each index, answer = min over neighbors (prev and next in the list) of circular distance.\n\nImplement: for each value, list of indices. If len < 2, skip. Else for each k, compute distances to previous and next with wraparound, take min, assign.\n\nDistance: d = |i - j|; min(d, n - d).\n\nEdge cases: single occurrence value -> -1. n=1. Duplicate values all same -> distance 1 for n>=2? e.g., nums=[1,1], queries=[0]: indices [0,1], distance |0-1|=1, n-d = 1, min = 1. Correct.\n\nLet me write code.\n\nTime O(n + q), space O(n).\n\nCareful with recursion none. Use defaultdict.\n\nWrite final."
+      }
+    }
+  ],
+  "created": 1797054999,
+  "model": "qwen4-q4_t2",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1340,
+    "prompt_tokens": 510,
+    "total_tokens": 1850,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-M9IZe058ZQ9QgBltaoinVun9vqEOhYVB",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 510,
+    "prompt_ms": 372.849,
+    "prompt_per_token_ms": 0.7310764705882353,
+    "prompt_per_second": 1367.8459644520974,
+    "predicted_n": 1340,
+    "predicted_ms": 17514.683,
+    "predicted_per_token_ms": 13.080420463032114,
+    "predicted_per_second": 76.45014186097458
+  }
+}

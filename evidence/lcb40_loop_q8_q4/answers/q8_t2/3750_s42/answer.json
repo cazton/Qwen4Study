@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\n### Key observation\n\nGroup the indices by value. If a value `v` occurs at indices `i₁ < i₂ < ... < i_m`, then for any occurrence `i_k`, the closest other occurrence **must** be one of its immediate neighbours in this sorted list (cyclically): `i_{k-1}` or `i_{k+1}`.\n\n*Why?* Any occurrence further away in the list lies on one side and is separated from `i_k` by at least one more occurrence, so it is strictly farther in linear distance — and the circular distance is `min(d, n - d)` where `d` is the linear distance; the nearer neighbour in the list always yields the smaller or equal answer on at least one side. Taking the minimum of the \"left neighbour\" distance and the \"right neighbour\" distance (each measured both ways around the circle) covers all cases, and when `m == 2` the two neighbours coincide, which is harmless.\n\nSo:\n1. Build `pos[value] = [indices]` in one pass over `nums`.\n2. For every value with at least 2 occurrences, for each occurrence compute\n   `min(circ(i, left), circ(i, right))` where `circ(a, b) = min(|a-b|, n - |a-b|)`.\n3. Values with a single occurrence keep answer `-1`.\n4. Answer each query by lookup.\n\nUsing indices `(k-1) % m` and `(k+1) % m` handles the wrap-around between the last and first occurrence of a value automatically.\n\n### Tricky edge cases\n\n* **Single occurrence** (`m == 1`): the modular formula would give distance `0` (itself), so we must explicitly skip such groups and keep `-1`.\n* **Exactly two occurrences**: `prev == nxt`; the formula still works because we take the minimum over both directions.\n* **Circular wrap**: distance must be `min(|i-j|, n - |i-j|)` — e.g. indices 0 and n-1 are distance 1, not n-1.\n* **`n == 1`**: every query answer is `-1`.\n* Queries may repeat indices / query indices whose value appears once — the precomputed table handles all of these uniformly.\n\n### Complexity\n\n* **Time:** `O(n + q)` — one pass to bucket indices, one pass to compute answers, one pass for queries.\n* **Space:** `O(n)` for the buckets and the answer table (plus `O(1)` extra per bucket reuse).\n\n---\n\n```python\nfrom typing import List\nfrom collections import defaultdict\n\n\nclass Solution:\n    def solveQueries(self, nums: List[int], queries: List[int]) -> List[int]:\n        n = len(nums)\n\n        # Bucket indices by value, indices naturally in increasing order.\n        pos = defaultdict(list)\n        for i, v in enumerate(nums):\n            pos[v].append(i)\n\n        # Precompute the answer for every index.\n        ans = [-1] * n\n        for idxs in pos.values():\n            m = len(idxs)\n            if m < 2:\n                continue  # unique value -> -1 for all its indices\n            for k in range(m):\n                cur = idxs[k]\n                best = n  # unreachable otherwise\n                for nb in (idxs[(k - 1) % m], idxs[(k + 1) % m]):\n                    d = abs(cur - nb)\n                    best = min(best, d, n - d)\n                ans[cur] = best\n\n        return [ans[q] for q in queries]\n```\n\n### Example walkthrough\n\n`nums = [1,3,1,4,1,3,2]`, `queries = [0,3,5]`\n\n* value `1` → indices `[0,2,4]`: index 0 → neighbours 4 (dist 4 → min(4,3)=3) and 2 (dist 2) → **2**; index 2 → 0 (2) and 4 (2) → 2; index 4 → 2 (2) and 0 (3) → 2.\n* value `3` → indices `[1,5]`: index 1 → 5: min(4, 3) = 3; index 5 → 1: 3.\n* value `4` → single occurrence → -1.\n* value `2` → single occurrence → -1.\n\nQueries: `0 → 2`, `3 → -1`, `5 → 3` ⇒ `[2, -1, 3]`, matching the expected output.",
+        "reasoning_content": "Standard approach: group indices by value, for each value with a list of indices, compute for consecutive pairs the min circular distance. Then for each query index, look at its position in the list, compute distances to prev and next neighbors circularly.\n\nLet me write:\n\n```python\nfrom typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def solveQueries(self, nums: List[int], queries: List[int]) -> List[int]:\n        n = len(nums)\n        pos = defaultdict(list)\n        for i, v in enumerate(nums):\n            pos[v].append(i)\n        # precompute answers per index\n        ans = [-1] * n\n        for idxs in pos.values():\n            m = len(idxs)\n            if m == 1:\n                continue\n            # for each occurrence, nearest is min of prev and next circularly\n            for k in range(m):\n                prev = idxs[(k - 1) % m]\n                nxt = idxs[(k + 1) % m]\n                best = min(abs(idxs[k] - prev), n - abs(idxs[k] - prev))\n                best = min(best, abs(idxs[k] - nxt), n - abs(idxs[k] - nxt))\n                ans[idxs[k]] = best\n        return [ans[q] for q in queries]\n```\n\nWait—careful: when m == 2, prev and nxt are the same index (both the other occurrence), which is fine. When m == 1, prev == nxt == itself, giving distance 0 which is wrong, so skip m==1 → -1. Correct.\n\nCorrectness: nearest same value index must be adjacent in the sorted list of occurrences (circularly), since any non-adjacent occurrence is farther.\n\nEdge cases: n=1 → all queries -1. Values with single occurrence → -1. Distances using circular wrap.\n\nComplexity: O(n + q) time, O(n) space.\n\nAlso can do the alternative approach where we only compute per-query using bisect. Both fine.\n\nLet me write explanation with proof sketch and tricky edge cases.\n\nAlso note: for m==2, the two directions to the same element: min of forward and backward — handled correctly since we take min over both.\n\nLet me also mention an alternative approach using bisect for query-only computation (avoids computing answers for indices never queried), same complexity.\n\nWrite final answer."
+      }
+    }
+  ],
+  "created": 1797038500,
+  "model": "qwen4-q8_t2",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1553,
+    "prompt_tokens": 510,
+    "total_tokens": 2063,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-p5SH6pIjVQq5EQFEhewFHp4XIY1si4pl",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 510,
+    "prompt_ms": 575.921,
+    "prompt_per_token_ms": 1.129256862745098,
+    "prompt_per_second": 885.5381206797459,
+    "predicted_n": 1553,
+    "predicted_ms": 54827.023,
+    "predicted_per_token_ms": 35.32669007731959,
+    "predicted_per_second": 28.307209019902466
+  }
+}

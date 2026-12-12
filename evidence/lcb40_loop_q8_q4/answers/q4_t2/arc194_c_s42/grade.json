@@ -1,0 +1,16 @@
+{
+  "scored": false,
+  "reason": "token allowance reached before a complete solution",
+  "seconds": 1875.5082531800008,
+  "usage": {
+    "completion_tokens": 131072,
+    "prompt_tokens": 883,
+    "total_tokens": 131955,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "finish": "length",
+  "extraction": "primary implementation v2",
+  "code_blocks": 0
+}

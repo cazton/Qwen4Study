@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\nA full house requires **two different values**: one appearing at least 3 times and another (different) value appearing at least 2 times.\n\nSo the algorithm is:\n\n1. Count how many times each value 1..13 occurs (a `Counter` or a size‑13 array).\n2. Find all values whose count is ≥ 3 (call the set `T`) and all values whose count is ≥ 2 (call the set `P`).\n3. Answer \"Yes\" iff there exist `x ∈ T` and `y ∈ P` with `x ≠ y`.\n\nEquivalently: take the value with the largest count as the \"triple\" candidate and check whether some *other* value has count ≥ 2.\n\n### Why this is correct\n\n- **Sufficiency:** If `x` appears at least 3 times and a different `y` appears at least 2 times, we can simply pick 3 copies of `x` and 2 copies of `y` — that's exactly 5 cards forming a full house.\n- **Necessity:** If a chosen 5 cards form a full house `x,x,x,y,y` with `x ≠ y`, then in the whole multiset `x` appears ≥ 3 times and `y` (≠ x) appears ≥ 2 times. So the condition must hold.\n\nNote that having one value 5+ times is **not** enough (e.g. `7 7 7 7 7 7 7`): we must be careful that the pair value is *different* from the triple value. That's why we test `x ≠ y` rather than just checking \"some value has ≥3 and some value has ≥2\" separately.\n\n### Tricky edge cases\n\n- **All seven cards identical** → No (sample 3). Handled by requiring `x ≠ y`.\n- **Four of a kind + two of another** (`13 13 13 13 1 1 ...`) → Yes; we just use 3 of the four, so the condition is \"≥3\", not \"exactly 3\".\n- **Three of a kind + two of another + two other distinct singles** → Yes.\n- **Two values with 3 each** (`1 1 1 2 2 2 ...`) → Yes (3 of one, 2 of the other).\n- **3+2 but the remaining 2 cards are unrelated** — irrelevant, we only choose 5 cards.\n- Values are bounded (1..13), but the code works for any integers.\n\n### Complexity\n\n- **Time:** O(n) with n = 7 (O(n + k) for counting plus a scan over the distinct values, k ≤ 13).\n- **Space:** O(k) ≤ O(13), effectively constant.\n\n## Implementation\n\n```python\nimport sys\nfrom collections import Counter\n\ndef main():\n    data = sys.stdin.read().split()\n    a = list(map(int, data[:7]))\n    cnt = Counter(a)\n\n    # candidate values for the \"triple\" part (count >= 3)\n    triples = [v for v, c in cnt.items() if c >= 3]\n    # candidate values for the \"pair\" part (count >= 2)\n    pairs = [v for v, c in cnt.items() if c >= 2]\n\n    possible = any(x != y for x in triples for y in pairs)\n    print(\"Yes\" if possible else \"No\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nExample runs:\n- `1 4 1 4 2 1 3` → counts {1:3, 4:2, 2:1, 3:1} → 1 (≥3) with 4 (≥2), different → **Yes**\n- `11 12 13 10 13 12 11` → counts {11:2,12:2,13:2,10:1} → no value ≥3 → **No**\n- `7 7 7 7 7 7 7` → only value 7 with count 7, no other value → **No**\n- `13 13 1 1 7 4 13` → counts {13:3, 1:2, 7:1, 4:1} → 13 with 1 → **Yes**",
+        "reasoning_content": "Simple counting problem.\n\nApproach: count occurrences of each value. Need a value with count >= 3 and another distinct value with count >= 2. Note: if one value has count >= 5, that doesn't count alone. Need distinct x with count>=3 and y with count>=2, x != y.\n\nCheck: counts sorted; there exists x with c>=3 and y != x with c>=2.\n\nEdge cases: all same (7 identical) -> No. Four of a kind + two of another -> Yes (use 3 of the four). Three of a kind + two of another + rest -> Yes.\n\nComplexity O(n).\n\nWrite code."
+      }
+    }
+  ],
+  "created": 1797069090,
+  "model": "qwen4-q8_t2",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1135,
+    "prompt_tokens": 427,
+    "total_tokens": 1562,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-jutExcriPhpFp879e3KhnFAfkQNIjLl6",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 427,
+    "prompt_ms": 408.596,
+    "prompt_per_token_ms": 0.9568992974238876,
+    "prompt_per_second": 1045.042046422383,
+    "predicted_n": 1135,
+    "predicted_ms": 14684.371,
+    "predicted_per_token_ms": 12.949180776014108,
+    "predicted_per_second": 77.22496251286486
+  }
+}

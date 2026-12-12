@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\n**Key observation.** Since there is at least one `#` cell, any valid final configuration is determined by a rectangle that must:\n1. contain **all** `#` cells, and\n2. contain **no** `.` cell (those are already white and must stay outside the black rectangle).\n\nThe *smallest* rectangle containing all `#` cells is exactly their **bounding box**: rows `a..b` where `a` = min row index containing a `#`, `b` = max such row, and similarly `c..d` for columns.\n\n**Claim.** The answer is `Yes` **iff** no `.` cell lies inside the bounding box of the `#` cells.\n\n*Necessity:* If some `.` cell lies inside the bounding box, then any rectangle containing all `#` cells must contain the whole bounding box (that's the minimal one), hence must contain that `.` cell — contradiction. So the answer is `No`.\n\n*Sufficiency:* If no `.` is inside the bounding box, choose the bounding box itself as the rectangle. Every cell inside is `#` or `?`; paint all `?` inside black. Every cell outside is `.` or `?`; paint all `?` outside white. Then the black cells are exactly the bounding box — a valid configuration. So `Yes`.\n\n**Algorithm.**\n1. Scan the grid, record `min_row, max_row, min_col, max_col` over all `#`.\n2. Scan again: if a cell is `.` and lies within those bounds → print `No`.\n3. Otherwise print `Yes`.\n\n## Tricky edge cases\n- **At least one `#` is guaranteed**, so the bounding box always exists (no need to handle an \"empty\" case).\n- `H = 1` or `W = 1` (e.g. the single-cell grid `#`): the logic still works; the rectangle may be a full row/column.\n- A `?` inside the box is never a problem — it just gets painted black. Same for `?` outside.\n- The rectangle may be the entire grid; that's allowed (`1 ≤ a ≤ b ≤ H`, `1 ≤ c ≤ d ≤ W`).\n- Grid up to 1000×1000 = 10⁶ cells: reading with `sys.stdin` and doing two linear scans is fine; avoid O(H·W) string concatenation or per-cell regex.\n\n## Complexity\n- **Time:** O(H·W) — two linear passes over the grid.\n- **Space:** O(H·W) for the input grid (O(1) extra beyond the input).\n\n## Implementation\n\n```python\nimport sys\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    H = int(data[0])\n    W = int(data[1])\n    rows = [data[2 + i].decode() for i in range(H)]\n\n    min_r, max_r = H, -1\n    min_c, max_c = W, -1\n\n    for i in range(H):\n        s = rows[i]\n        # positions of '#' in this row\n        start = s.find('#')\n        if start != -1:\n            end = s.rfind('#')\n            if i < min_r:\n                min_r = i\n            if i > max_r:\n                max_r = i\n            if start < min_c:\n                min_c = start\n            if end > max_c:\n                max_c = end\n\n    # guaranteed at least one '#', so max_r >= min_r and max_c >= min_c\n\n    ok = True\n    for i in range(min_r, max_r + 1):\n        s = rows[i]\n        seg = s[min_c:max_c + 1]\n        if '.' in seg:\n            ok = False\n            break\n\n    sys.stdout.write(\"Yes\\n\" if ok else \"No\\n\")\n\nmain()\n```",
+        "reasoning_content": "Simple: find bounding box of all '#' cells. Then check every '.' outside box -> No. Check every '?' — they can be painted either color; '?' inside box must be painted black, '?' outside box painted white. Wait but '?' inside the bounding box — we can paint them black. But the box must be fully black inside. Since '#' inside box is fine (already black), '?' inside can be black. The concern: does the rectangle need to be exactly the bounding box? The rectangle must contain all black cells, and must not contain any white ('.') cells. The minimal rectangle containing all '#' is the bounding box. If any '.' cell is inside the bounding box, then impossible (since any valid rectangle containing all '#' must contain the bounding box... wait, contains bounding box, so contains that '.' — impossible). Otherwise, set the rectangle = bounding box: all cells inside are '#' or '?' (paint '?' black), all outside are '.' or '?' (paint '?' white). Valid.\n\nEdge cases: at least one '#' guaranteed, so bounding box exists. H=1 or W=1 works.\n\nComplexity O(H*W).\n\nWrite code."
+      }
+    }
+  ],
+  "created": 1797063575,
+  "model": "qwen4-q4_t1",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1100,
+    "prompt_tokens": 714,
+    "total_tokens": 1814,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-iCcEWNYsyaTqxRFs8FlDhwB9FnU7astG",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 714,
+    "prompt_ms": 393.246,
+    "prompt_per_token_ms": 0.5507647058823529,
+    "prompt_per_second": 1815.6573747730429,
+    "predicted_n": 1100,
+    "predicted_ms": 10473.601,
+    "predicted_per_token_ms": 9.530119199272066,
+    "predicted_per_second": 104.93048188488372
+  }
+}

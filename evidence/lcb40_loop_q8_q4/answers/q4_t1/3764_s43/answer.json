@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "## Approach\n\n**Key observation:** The only coupling between rows is the global budget `k`. Each row is completely independent apart from how many elements it may contribute, so the problem decomposes into:\n\n1. **Within a row:** if we are allowed to take `c` elements from row `i`, the best choice is clearly the `c` largest values in that row. Here `c` is at most `limits[i]` (and trivially at most `m`).\n2. **Across rows:** we must pick a total of at most `k` elements, and any element we pick must be among the \"row's top `limits[i]`\" candidates.\n\nSo: build a candidate pool containing the top `min(limits[i], m)` values of every row, then take the `k` largest values from that pool.\n\n**Why this is correct (exchange argument):**\n\n- *Claim 1:* In any optimal solution, the elements taken from row `i` are exactly the largest `t_i = |taken ∩ row i|` elements of that row. If a chosen element in row `i` is not among the `t_i` largest, swap it for an unchosen larger one in the same row — the count constraints and the total count `k` are unchanged, and the sum doesn't decrease.\n- *Claim 2:* Since `t_i ≤ limits[i]`, every taken element is contained in the candidate pool (top `min(limits[i], m)` of row `i`).\n- *Claim 3:* Given the pool, taking the `k` largest pool elements maximizes the sum (greedy on a set of freely selectable numbers — sorting and taking a prefix is optimal, and taking fewer than `k` never helps since values are non‑negative).\n\nFormally this works because the feasible sets form a **transversal matroid** (row‑capacity + cardinality constraints), and the greedy algorithm is optimal on matroids.\n\n## Edge cases\n\n- `k = 0` → answer `0` (an empty prefix sums to 0, handled automatically, but nice to short‑circuit).\n- `limits[i] = 0` → the whole row contributes nothing (guard against `sorted(row)[:0]` being wasteful but still correct).\n- All zeros in `grid` → answer `0`; constraints allow 0 values.\n- `limits[i] > m` isn't possible per constraints, but `min(limits[i], m)` makes it safe anyway.\n- `sum(limits) ≥ k` is guaranteed, so `k` never exceeds pool size — but `candidates[:k]` is safe regardless.\n- Large input (500 × 500 = 250,000 cells) — a single `sort` of ≤ 250,000 ints is fine.\n\n## Complexity\n\n- **Time:** `O(n·m·log(n·m))` — sorting each row plus one global sort of at most `n·m` candidates. (Using `heapq.nlargest(k, pool)` gives `O(n·m + k log k)`, which is often faster for small `k`.)\n- **Space:** `O(n·m)` worst case for the pool (can be reduced to `O(k)` by trimming each row's contribution to at most `k` elements).\n\n## Implementation\n\n```python\nfrom typing import List\nimport heapq\n\n\nclass Solution:\n    def maxSum(self, grid: List[List[int]], limits: List[int], k: int) -> int:\n        if k == 0:\n            return 0\n\n        # Step 1: build the pool of allowed candidates:\n        # top min(limits[i], m) values of each row.\n        pool = []\n        for row, lim in zip(grid, limits):\n            take = min(lim, len(row))\n            if take <= 0:\n                continue\n            if take >= len(row):\n                pool.extend(row)\n            else:\n                # only the `take` largest matter; cap by k as well (at most k\n                # elements can ever be used globally)\n                pool.extend(nlargest_rows := sorted(row, reverse=True)[:min(take, k)])\n\n        if not pool:\n            return 0\n\n        # Step 2: greedily take the k largest candidates overall.\n        if k >= len(pool):\n            return sum(pool)\n        return sum(heapq.nlargest(k, pool))\n```\n\nNote: the walrus expression above is only stylistic; the essential logic is:\n\n```python\nclass Solution:\n    def maxSum(self, grid: List[List[int]], limits: List[int], k: int) -> int:\n        if k == 0:\n            return 0\n        pool = []\n        for row, lim in zip(grid, limits):\n            take = min(lim, len(row), k)      # never need more than k per row\n            if take > 0:\n                pool.extend(sorted(row, reverse=True)[:take])\n        if not pool:\n            return 0\n        return sum(heapq.nlargest(min(k, len(pool)), pool))\n```\n\nBoth versions run in `O(n·m log(n·m))` time (or `O(n·m + k log k)` for the `nlargest` variant) and `O(min(k, n·m))` extra space, returning `7` for Example 1 and `21` for Example 2.",
+        "reasoning_content": "Simple: for each row, sort descending, take top min(limit[i], m) elements, put all into a pool, sort descending, take top k.\n\nComplexity: sorting total n*m elements: O(n*m log(n*m)). Fine for 500x500 = 250,000.\n\nLet me write solution with heapq.nlargest maybe. Simpler: collect candidates list, sort descending, sum first k.\n\nEdge cases: k=0 → sum 0. limits[i]=0 → row contributes nothing. All zeros.\n\nLet me write code.\n\nI'll explain the greedy exchange argument correctness.\n\nImplementation:\n\n```python\nfrom typing import List\n\nclass Solution:\n    def maxSum(self, grid: List[List[int]], limits: List[int], k: int) -> int:\n        candidates = []\n        for row, lim in zip(grid, limits):\n            take = min(lim, len(row))\n            if take > 0:\n                row_sorted = sorted(row, reverse=True)\n                candidates.extend(row_sorted[:take])\n        if k == 0:\n            return 0\n        candidates.sort(reverse=True)\n        return sum(candidates[:k])\n```\n\nAlternative using nlargest: heapq.nlargest(k, candidates) — O(N log k). Could mention.\n\nAlso mention potential optimization: since we only need top k, use heapq.nlargest which is O(N log k).\n\nLet me also discuss a DP approach alternative (not needed) but mention why greedy works: matroid / exchange argument — the feasible sets form a transversal matroid, greedy is optimal.\n\nWrite full explanation.\n\nComplexity: O(n*m log(n*m)) time, O(n*m) space (or O(min(k, n*m))).\n\nActually candidates size ≤ sum(min(limits[i], m)) ≤ n*m ≤ 250,000. Fine.\n\nI could reduce space by keeping only top min(k, ...) per row, then combining: total still bounded.\n\nLet me finalize."
+      }
+    }
+  ],
+  "created": 1797052268,
+  "model": "qwen4-q4_t1",
+  "system_fingerprint": "b1-4066b9d",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 1629,
+    "prompt_tokens": 457,
+    "total_tokens": 2086,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-UP7ral6th9gd0oBoUtFne6odJ5cknEIG",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 457,
+    "prompt_ms": 252.07,
+    "prompt_per_token_ms": 0.5515754923413566,
+    "prompt_per_second": 1812.9884555877336,
+    "predicted_n": 1629,
+    "predicted_ms": 15487.453,
+    "predicted_per_token_ms": 9.513177518427518,
+    "predicted_per_second": 105.11734886297961
+  }
+}

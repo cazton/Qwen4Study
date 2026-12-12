@@ -1,0 +1,82 @@
+{
+  "job": [
+    "q8_t2",
+    "abc392_g",
+    43
+  ],
+  "attempt": 1,
+  "gpu": 0,
+  "readiness": {
+    "gpu": 0,
+    "arm": "q8_t2",
+    "args": [
+      "/opt/qwen4study/loop/engine/llama-server",
+      "--model",
+      "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+      "--loop-file",
+      "/opt/qwen4study/loop/looped-qwen4-loop.gguf",
+      "--loop",
+      "2",
+      "--loop-cd",
+      "0",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "48920",
+      "--alias",
+      "qwen4-q8_t2",
+      "--ctx-size",
+      "163840",
+      "--parallel",
+      "1",
+      "--jinja",
+      "--n-gpu-layers",
+      "99",
+      "--threads",
+      "4",
+      "--threads-batch",
+      "4",
+      "--cache-ram",
+      "0",
+      "--reasoning-format",
+      "deepseek",
+      "--offline",
+      "--no-context-shift",
+      "--timeout",
+      "14400",
+      "--api-key-file",
+      "/opt/qwen4study/loop/runs/.apikey"
+    ],
+    "n_ctx": 163840,
+    "slots": 1,
+    "model_path": "/opt/qwen4study/loop/q8/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+    "loop_line": "qwen4exp loop: 2 passes over layers [12, 28), LoopCD omega 0.000",
+    "build": "b1-4066b9d",
+    "ready_utc": "2026-12-12T08:38:45Z",
+    "load_seconds": 6.1
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the programming problem independently. Return a self-contained explanation and an executable Python solution."
+      },
+      {
+        "role": "user",
+        "content": "For integers A, B, C ( A < B < C ), if they satisfy B-A = C-B, then (A, B, C) is called a fine triplet.\nYou are given a set of N distinct positive integers S = \\{ S_1, S_2, \\dots, S_N \\}. Find the number of fine triplets (A, B, C) with A, B, C \\in S.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\nS_1 S_2 \\dots S_N\n\nOutput\n\nPrint the number of fine triplets as an integer.\n\nConstraints\n\n\n- All input values are integers.\n- 1 \\le N \\le 10^6\n- 1 \\le S_i \\le 10^6\n- The elements of S are distinct.\n\nSample Input 1\n\n5\n8 3 1 5 2\n\nSample Output 1\n\n3\n\nHere, S = \\{8,3,1,5,2\\}.\nThe fine triplets to be counted are the following three:\n\n- (1,2,3)\n- (1,3,5)\n- (2,5,8)\n\nSample Input 2\n\n7\n300000 100000 499998 499999 200000 400000 500000\n\nSample Output 2\n\n5\n\nSample Input 3\n\n10\n13 1 16 15 12 4 7 10 2 19\n\nSample Output 3\n\n10\n\nRead standard input and write standard output.\n\nExplain your approach and why it is correct, discuss tricky edge cases and time and space complexity. Finish with a complete Python implementation in a single fenced code block."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 43,
+    "reasoning_effort": "high",
+    "max_tokens": 131072,
+    "stream": false,
+    "model": "qwen4-q8_t2",
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    }
+  },
+  "submitted_utc": "2026-12-12T08:49:17Z"
+}
