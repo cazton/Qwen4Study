@@ -1,8 +1,37 @@
+# Downloaded test data, staged runtimes and new runs are never committed
 cache/
 runs/
-.venv/
 LiveCodeBench/
+*.jsonl
+*.gguf
+*.safetensors
+*.zip
+*.tar.gz
+*.tgz
+
+# Local environments and secrets
+.venv/
+venv/
+.env
+.env.*
+*.env
+.apikey
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Logs and transient files
+*.log
+*.pending
 __pycache__/
 *.pyc
-*.pending
+.pytest_cache/
+
+# Editor and OS files
 .DS_Store
+.idea/
+.vscode/
+*.swp
