@@ -166,6 +166,10 @@ For two problems, independent brute-force oracles confirm the wrong answers. On 
 
 Problem statements and test data belong to their publishers. The frozen requests keep each statement exactly as sent so the prompt hashes can be checked. Test cases are fetched from their sources and are not redistributed here.
 
+## Corrections welcome
+
+If you find a mistake in the method, the code or the numbers, please open an issue or a pull request. We will check it, rerun what is needed and correct the results here.
+
 ## License
 
 Code: [MIT](LICENSE), © 2026 Chander Dhall Methodworks, LLC. Saved model outputs in `evidence/` are provided for verification.
